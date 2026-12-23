@@ -54,9 +54,11 @@
     submit.disabled = true;
     say("در حال ذخیره اطلاعات اجرا...");
     try {
+      const payload = new FormData(form);
+      payload.set("is_active", field("is_active").checked ? "true" : "false");
       const response = await fetch(API + "/home-banner/", {
         method: "POST",
-        body: new FormData(form),
+        body: payload,
         credentials: "include",
         headers: { "X-CSRFToken": csrf }
       });
