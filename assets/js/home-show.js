@@ -62,7 +62,7 @@
       if (!banner) { setEmpty(); return; }
       if (title) title.textContent = banner.title || "اجرای بعدی طلوع";
       if (titleBottom) titleBottom.textContent = banner.title || "اجرای بعدی طلوع";
-      if (venue) venue.textContent = banner.venue || "محل برگزاری اعلام نشده";
+      if (venue) venue.textContent = banner.venue || "سالن اصلی تئاتر";
       if (poster && banner.image) {
         poster.style.backgroundImage = 'url("' + banner.image.replace(/["\\]/g, "") + '")';
       }
