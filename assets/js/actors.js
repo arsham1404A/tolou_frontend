@@ -15,7 +15,7 @@
   if(!players.length){root.textContent="فهرست هنرمندان خالی است.";return;}
   const clean=s=>String(s||"").replace(/^(جناب آقای|سرکار خانم|آقای|خانم)\s*/,"").trim();
   const esc=s=>String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-  let active=0,filter="همه",query="";
+  let active=0,filter="همه",query="",renderToken=0,motionTimer=0;
   root.className="ultimate-squad";
   root.innerHTML=`
     <div class="squad-topline"><span>TOLOU • ULTIMATE SQUAD</span><span class="live-pill"><i></i> CLUB SELECTION</span></div>
@@ -27,37 +27,41 @@
       <button class="stage-arrow stage-prev" type="button" aria-label="نفر قبلی">‹</button>
       <div class="character-platform"><i></i><i></i><i></i></div>
       <div class="character-entry" id="characterEntry">
-        <div class="character-aura"></div><div class="character-art"><img id="playerImage" alt=""><span id="playerFallback">T</span></div>
+        <div class="character-aura"></div><div class="character-art"><img id="playerImage" alt=""><span id="playerFallback" hidden>؟</span></div>
         <div class="character-nameplate"><small id="playerGroup">TOLOU TEAM</small><h2 id="playerName"></h2><p id="playerRole"></p></div>
       </div>
       <button class="stage-arrow stage-next" type="button" aria-label="نفر بعدی">›</button>
       <div class="stage-hint">CHARACTER LOCKED IN <span id="stageHintRole"></span></div>
-      <div class="character-profile" id="playerBio"></div>
     </div><aside class="squad-roster"><div class="roster-head"><div><small>THE CLUB</small><h3>فهرست انتخاب</h3></div><span id="rosterTotal">00</span></div><div class="roster-list" id="rosterList"></div></aside></div>
+    <section class="actor-bio-panel"><div class="actor-bio-heading"><small>ARTIST PROFILE</small><h3>بیوگرافی هنرمند</h3></div><p id="playerBio">برای مشاهدهٔ سوابق، یک هنرمند را انتخاب کنید.</p></section>
     <div class="squad-bottom"><span>✦ THE TOLOU FAMILY</span><span>یک گروه، روایت‌های بی‌شمار</span></div>`;
   search.hidden=true;count.hidden=true;
   const $=selector=>root.querySelector(selector.startsWith("#")||selector.startsWith(".")?selector:"#"+selector);
   const filters=["همه",...new Set(players.map(p=>p.group).filter(Boolean))];
   const visible=()=>players.filter(p=>(filter==="همه"||p.group===filter)&&(clean(p.name)+" "+(p.role||"")+" "+(p.group||"")+" "+(p.bio||"")).toLowerCase().includes(query));
   function playEntry(){
-    const stage=$(".squad-stage"),entry=$("characterEntry");
-    stage.classList.remove("switching","actor-motion-active");
-    entry.classList.remove("character-arrival");
-    void entry.offsetWidth;
+    const stage=$(".squad-stage");
+    window.clearTimeout(motionTimer);
+    stage.classList.remove("actor-motion-active");
+    void stage.offsetWidth;
     stage.classList.add("actor-motion-active");
-    window.setTimeout(()=>stage.classList.remove("actor-motion-active"),2050);
+    motionTimer=window.setTimeout(()=>stage.classList.remove("actor-motion-active"),2050);
   }
-  function buildActorMotion(image){
+  function clearMotionLayers(){
+    $(".character-art").querySelectorAll(".actor-motion-layer").forEach(layer=>layer.remove());
+  }
+  function buildActorMotion(src,token){
+    if(token!==renderToken||!src)return;
     const art=$(".character-art");
-    art.querySelectorAll(".actor-motion-layer").forEach(layer=>layer.remove());
-    if(!image || !image.src || image.style.display==="none") return;
-    const head=document.createElement("img");
-    head.className="actor-motion-layer actor-head-layer";
-    head.src=image.src; head.alt=""; head.setAttribute("aria-hidden","true");
-    const torso=document.createElement("img");
-    torso.className="actor-motion-layer actor-torso-layer";
-    torso.src=image.src; torso.alt=""; torso.setAttribute("aria-hidden","true");
-    art.append(head,torso);
+    clearMotionLayers();
+    ["actor-head-layer","actor-torso-layer"].forEach(className=>{
+      const layer=document.createElement("img");
+      layer.className="actor-motion-layer "+className;
+      layer.alt="";layer.setAttribute("aria-hidden","true");
+      layer.onload=()=>{if(token!==renderToken)layer.remove()};
+      layer.onerror=()=>layer.remove();
+      layer.src=src;art.append(layer);
+    });
   }
   function render(){
     const rows=visible();active=Math.min(active,Math.max(0,rows.length-1));
@@ -67,14 +71,26 @@
     const fr=$("squadFilters");fr.innerHTML="";
     filters.forEach(name=>{const b=document.createElement("button");b.type="button";b.textContent=name;b.className=name===filter?"active":"";b.onclick=()=>{filter=name;active=0;render()};fr.append(b)});
     const list=$("rosterList");list.innerHTML="";
-    rows.forEach((p,i)=>{const b=document.createElement("button");b.type="button";b.className="roster-item"+(i===active?" selected":"");b.innerHTML='<span class="roster-number">'+String(i+1).padStart(2,"0")+'</span><span class="roster-avatar roster-initial">'+esc(clean(p.name).slice(0,1))+'</span><span class="roster-copy"><b></b><small></small></span><span class="roster-chevron">‹</span>';b.querySelector("b").textContent=clean(p.name);b.querySelector("small").textContent=p.role||p.group||"عضو طلوع";b.onclick=()=>{active=i;render()};list.append(b)});
-    const p=rows[active],img=$("playerImage"),entry=$("characterEntry");
-    if(!p){$("playerName").textContent="موردی پیدا نشد";$("playerRole").textContent="فیلتر یا عبارت جست‌وجو را تغییر بده";$("playerBio").textContent="";img.style.display="none";$("playerFallback").textContent="؟";return}
-    $("playerName").textContent=clean(p.name);$("playerGroup").textContent=p.group||"TOLOU TEAM";$("playerRole").textContent=p.role||p.group||"عضو گروه طلوع";$("playerBio").textContent=p.bio||"از همراهان گروه فرهنگی هنری مذهبی طلوع.";
-    img.style.display=p.image?"block":"none";img.src=p.image||"";img.alt=clean(p.name);img.onerror=()=>{img.style.display="none";buildActorMotion(null)};img.onload=()=>buildActorMotion(img);$("playerFallback").textContent=clean(p.name).slice(0,1);
+    rows.forEach((p,i)=>{const b=document.createElement("button");b.type="button";b.className="roster-item"+(i===active?" selected":"");const avatar=p.image?'<span class="roster-avatar roster-photo"><img loading="lazy" src="'+esc(p.image)+'" alt=""></span>':'<span class="roster-avatar roster-initial">'+esc(clean(p.name).slice(0,1))+'</span>';b.innerHTML='<span class="roster-number">'+String(i+1).padStart(2,"0")+'</span>'+avatar+'<span class="roster-copy"><b></b><small></small></span><span class="roster-chevron">‹</span>';b.querySelector("b").textContent=clean(p.name);b.querySelector("small").textContent=p.role||p.group||"عضو طلوع";b.onclick=()=>{active=i;render()};list.append(b)});
+    const p=rows[active],img=$("playerImage"),fallback=$("playerFallback"),token=++renderToken;
+    clearMotionLayers();img.onload=null;img.onerror=null;img.removeAttribute("src");
+    if(!p){
+      $("playerName").textContent="موردی پیدا نشد";$("playerRole").textContent="فیلتر یا عبارت جست‌وجو را تغییر بده";
+      $("playerBio").textContent="برای مشاهدهٔ بیوگرافی، یک هنرمند را انتخاب کنید.";
+      img.style.display="none";fallback.hidden=true;return;
+    }
+    $("playerName").textContent=clean(p.name);$("playerGroup").textContent=p.group||"TOLOU TEAM";
+    $("playerRole").textContent=p.role||p.group||"عضو گروه طلوع";
+    $("playerBio").textContent=p.bio||"بیوگرافی این هنرمند هنوز ثبت نشده است.";
     $("stageHintRole").textContent=p.group||"";
-    $("squadSearch").setAttribute("aria-label","جست‌وجوی هنرمندان");
-    playEntry();
+    fallback.textContent=clean(p.name).slice(0,1);fallback.hidden=!!p.image;
+    img.style.display=p.image?"block":"none";img.alt=clean(p.name);
+    if(p.image){
+      img.onload=()=>{if(token!==renderToken)return;fallback.hidden=true;buildActorMotion(p.image,token)};
+      img.onerror=()=>{if(token!==renderToken)return;img.style.display="none";fallback.hidden=false;clearMotionLayers()};
+      img.src=p.image;
+    }
+    $("squadSearch").setAttribute("aria-label","جست‌وجوی هنرمندان");playEntry();
   }
   $("squadSearch").addEventListener("input",e=>{query=e.target.value.toLowerCase();active=0;render()});
   root.querySelector(".stage-prev").onclick=()=>{const n=visible().length;if(n){active=(active-1+n)%n;render()}};
