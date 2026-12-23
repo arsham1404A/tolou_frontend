@@ -161,7 +161,7 @@ border: none;
             text-shadow: 0 0 10px rgba(229, 197, 131, 0.5);
         }
     </style>
-</head>
+<link rel="stylesheet" href="assets/css/motion.css"></head>
 <body>
 
     <div class="container" id="mainContainer">
@@ -238,5 +238,5 @@ const API_BASE="https://tolou-app.onrender.com/api";
 async function getCsrf(){const r=await fetch(API_BASE+"/session/",{credentials:"include"});if(!r.ok)throw Error("ارتباط با سرور برقرار نشد.");const d=await r.json();return d.csrfToken}
 document.getElementById("issueForm").addEventListener("submit",async e=>{e.preventDefault();const form=e.currentTarget,msg=document.getElementById("formMessage"),btn=form.querySelector('button[type="submit"]');msg.style.display="block";msg.textContent="در حال ارسال...";if(btn)btn.disabled=true;try{const csrf=await getCsrf(),data=new FormData(form);const priority=data.get("priority")||"عادی";data.set("description","["+priority+"] "+data.get("description"));const r=await fetch(API_BASE+"/technical-issues/",{method:"POST",body:data,credentials:"include",headers:{"X-CSRFToken":csrf}});const d=await r.json();if(!r.ok)throw Error(d.error||"ارسال اطلاعات ناموفق بود.");msg.textContent=d.message||"عملیات با موفقیت انجام شد.";form.reset();if("issue"==="login"){msg.textContent="ورود موفق بود؛ انتقال به پروفایل...";setTimeout(()=>location.href="profile.html",700)}}catch(err){msg.textContent=err.message||"خطا در ارتباط با سرور."}finally{if(btn)btn.disabled=false}});
 </script>
-</body>
+<script src="assets/js/motion.js" defer></script></body>
 </html>
