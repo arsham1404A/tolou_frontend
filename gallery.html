@@ -219,7 +219,7 @@
             box-shadow: 0 8px 25px rgba(0,0,0,0.5);
         }
     </style>
-</head>
+<link rel="stylesheet" href="assets/css/motion.css"></head>
 <body>
 
     <!-- هدر اختصاصی گالری -->
@@ -250,5 +250,5 @@ async function loadAlbums(){const grid=document.getElementById("albumsGrid");try
 function filterAlbums(){const q=document.getElementById("searchInput").value.toLowerCase().trim();document.querySelectorAll(".album-card").forEach(c=>c.style.display=c.querySelector("h3").textContent.toLowerCase().includes(q)?"flex":"none")}
 loadAlbums();
 </script>
-</body>
+<script src="assets/js/motion.js" defer></script></body>
 </html>
