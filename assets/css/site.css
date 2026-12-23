@@ -75,3 +75,5 @@ body.home-v2:before{
 .bottom-footer{border-top-color:rgba(116,255,164,.16)}
 a:focus-visible,button:focus-visible{outline:2px solid var(--green);outline-offset:4px}
 @media(hover:hover){.quick-icon{transition:transform .25s,filter .25s}.quick-card:hover .quick-icon{transform:translateY(-3px) scale(1.08);filter:drop-shadow(0 0 9px rgba(69,223,137,.38))}}
+
+.show-manager-card{border:1px solid rgba(69,223,137,.32)!important;background:linear-gradient(145deg,#132219,#0b120d)!important;box-shadow:0 12px 35px rgba(0,0,0,.2)}.show-manager-card h2{color:#8df0ad!important}.show-manager-card .field-label{display:block;margin:7px 0 3px;color:#b5c9b9}.show-manager-card input:not([type=checkbox]){background:#080f0a!important;border:1px solid rgba(69,223,137,.25)!important;color:#effff2!important}.show-manager-card input[type=file]{padding:7px}.show-manager-card button{background:linear-gradient(120deg,#a8f0bd,#45df89)!important;color:#06150b!important;font-weight:700}.show-manager-card button:disabled{opacity:.55}.show-manager-card [type=checkbox]{accent-color:#45df89}
