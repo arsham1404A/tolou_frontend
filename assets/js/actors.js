@@ -1,7 +1,7 @@
 (() => {
   const root=document.getElementById("actors"),search=document.getElementById("search"),count=document.getElementById("count");
-  if(!root||!search||!count||typeof TOLU_ACTORS === "undefined")return;
-  const players=TOLU_ACTORS.actors||[];
+  if(!root||!search||!count||!window.TOLU_ACTORS)return;
+  const players=window.TOLU_ACTORS.actors||[];
   const clean=s=>String(s||"").replace(/^(جناب آقای|سرکار خانم|آقای|خانم)\s*/,"").trim();
   const initials=s=>clean(s).split(/\s+/).slice(0,2).map(x=>x[0]||"").join("")||"T";
   const esc=s=>String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
