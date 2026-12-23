@@ -1,1 +1,300 @@
-<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ورود اعضا | طلوع</title><link rel="icon" href="assets/logo.png"><link rel="stylesheet" href="assets/css/site.css"></head><body><header><a class="brand" href="index.html"><img src="assets/logo.png" alt="">گروه فرهنگی هنری مذهبی طلوع</a><button id="menu">☰</button><nav id="nav"><a href="index.html">خانه</a><a href="actors.html">هنرمندان</a><a href="history.html">تاریخچه</a><a href="gallery.html">گالری</a><a href="plays.html">نمایشنامه‌ها</a><a href="shows.html">اجراها</a><a href="login.html">ورود اعضا</a></nav></header><main class="wrap"><div class="heading"><small>سامانهٔ طلوع</small><h1>ورود اعضا</h1><p>بخش ویژهٔ اعضا و عوامل گروه طلوع.</p></div><article class="notice"><h2>این بخش در مرحلهٔ انتقال است</h2><p>ورود واقعی نیازمند اتصال به سامانهٔ احراز هویت Django است.</p><a class="btn" href="index.html">بازگشت به صفحهٔ اصلی</a></article></main><footer>گروه فرهنگی هنری مذهبی طلوع<small>روایت هنر، فرهنگ و همراهی</small></footer><script src="assets/js/site.js"></script></body></html>
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ورود عوامل | سامانه تئاتر طلوع</title>
+    <link href="https://cdn.jsdelivr.net/npm/vazirmatn@33.0.3/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Vazirmatn', Tahoma, sans-serif;
+        }
+
+        body {
+            background-color: #000000;
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* افکت انیمیشن ذرات یا پس‌زمینه متحرک درخشان */
+        body::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(82, 183, 136, 0.08) 0%, transparent 60%);
+            animation: rotateBg 20s linear infinite;
+            z-index: 0;
+        }
+
+        @keyframes rotateBg {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .auth-container {
+            display: flex;
+            width: 950px;
+            height: 540px;
+            background: rgba(9, 14, 11, 0.95);
+            border: 1px solid rgba(82, 183, 136, 0.4);
+            border-radius: 20px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.95), 0 0 30px rgba(82, 183, 136, 0.15);
+            overflow: hidden;
+            z-index: 1;
+            animation: fadeInCard 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        @keyframes fadeInCard {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* سمت راست: پس‌زمینه عکس و انیمیشن آرام */
+        .auth-brand {
+            flex: 1.1;
+            background-color: #122B20;
+            background-image: linear-gradient(135deg, rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.8)), 
+                              url('assets/images/bg.jpg');
+            background-position: center;
+            background-size: cover;
+            background-repeat: no-repeat;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            border-left: 1px solid rgba(82, 183, 136, 0.25);
+            position: relative;
+        }
+
+        .brand-header {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            animation: slideDown 0.8s ease-out;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .brand-logo {
+            width: 50px;
+            height: 50px;
+            object-fit: contain;
+            background: #ffffff;
+            border: 1px solid #52B788;
+            border-radius: 12px;
+            padding: 3px;
+        }
+
+        .brand-header h1 {
+            font-size: 16px;
+            font-weight: 700;
+            color: #ffffff;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.9);
+        }
+
+        .brand-quote {
+            margin: auto 0;
+            border-right: 3px solid #E5C583;
+            padding-right: 18px;
+            animation: fadeIn 1.2s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .brand-quote p {
+            font-size: 19px;
+            font-weight: 400;
+            line-height: 1.9;
+            color: #F1FAEE;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.95);
+        }
+
+        .brand-footer {
+            font-size: 11px;
+            color: #94A3B8;
+        }
+ /* سمت چپ: فرم ورود عوامل با انیمیشن ورود */
+        .auth-form-side {
+            flex: 1;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            background: #090E0B;
+            animation: slideUp 0.8s ease-out;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .form-header {
+            margin-bottom: 25px;
+        }
+
+        .form-header h2 {
+            font-size: 24px;
+            color: #E5C583;
+            margin-bottom: 6px;
+        }
+
+        .form-header p {
+            font-size: 13px;
+            color: #94A3B8;
+        }
+
+        .input-group {
+            margin-bottom: 18px;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 13px;
+            color: #52B788;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .text-input {
+            width: 100%;
+            padding: 12px 16px;
+            background: #000000;
+            border: 1px solid rgba(82, 183, 136, 0.3);
+            border-radius: 12px;
+            color: #ffffff;
+            font-size: 14px;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .text-input:focus {
+            border-color: #52B788;
+            box-shadow: 0 0 12px rgba(82, 183, 136, 0.3);
+            transform: translateY(-1px);
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 13px;
+            background: linear-gradient(135deg, #2D6A4F, #52B788);
+            color: #000000;
+            border: none;
+            border-radius: 12px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+            box-shadow: 0 4px 15px rgba(45, 106, 79, 0.4);
+        }
+
+        .submit-btn:hover {
+            background: linear-gradient(135deg, #40916C, #52B788);
+            box-shadow: 0 6px 20px rgba(82, 183, 136, 0.6);
+            transform: translateY(-2px);
+            color: #ffffff;
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 22px;
+            color: #94A3B8;
+            text-decoration: none;
+            font-size: 13px;
+            transition: color 0.3s;
+        }
+
+        .back-link:hover {
+            color: #E5C583;
+        }
+
+        /* پیام‌های خطا یا موفقیت */
+        .msg {
+            padding: 10px 14px;
+            border-radius: 10px;
+            font-size: 13px;
+            margin-bottom: 18px;
+            text-align: center;
+            animation: shake 0.5s ease-in-out;
+        }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-6px); }
+            40%, 80% { transform: translateX(6px); }
+        }
+        .msg.error { background: rgba(220, 38, 38, 0.2); border: 1px solid rgba(220, 38, 38, 0.4); color: #F87171; }
+        .msg.success { background: rgba(82, 183, 136, 0.2); border: 1px solid rgba(82, 183, 136, 0.4); color: #52B788; }
+    </style>
+</head>
+<body>
+
+    <div class="auth-container">
+        <!-- سمت راست: برند و نقل‌قول با افکت گرافیکی -->
+        <div class="auth-brand">
+            <div class="brand-header">
+                <img src="assets/images/logo.png" alt="لوگو" class="brand-logo">
+                <h1>گروه فرهنگی هنری طلوع</h1>
+            </div>
+            <div class="brand-quote">
+                <p>تئاتر، تجلی‌گاه رویش اندیشه‌ها و هنر ماندگار است.</p>
+            </div>
+            <div class="brand-footer">
+                سامانه جامع مدیریت و پشت‌صحنه گروه طلوع © 2026
+            </div>
+        </div>
+
+        <!-- سمت چپ: فرم ورود عوامل -->
+        <div class="auth-form-side">
+            <div class="form-header">
+                <h2>ورود پشت‌صحنه ⚡️</h2>
+                <p>مخصوص بازیگران، کارگردان و عوامل اجرایی گروه</p>
+            </div>
+ <!-- نمایش پیام‌های جنگو -->
+            
+
+            <div id="formMessage" class="msg" style="display:none"></div><form id="loginForm" method="POST">
+                
+                <div class="input-group">
+                    <label for="phone_number">شماره همراه</label>
+                    <input type="text" id="phone_number" name="phone_number" class="text-input" placeholder="09123456789" required autocomplete="tel">
+                </div>
+                <div class="input-group">
+                    <label for="password">رمز عبور اختصاصی</label>
+                    <input type="password" id="password" name="password" class="text-input" placeholder="رمز عبور خود را وارد کنید" required autocomplete="current-password">
+                </div>
+                <button type="submit" class="submit-btn">ورود به پنل عوامل 🎭</button>
+            </form>
+
+            <a href="index.html" class="back-link">← بازگشت به صفحه اصلی سامانه</a>
+        </div>
+    </div>
+
+<script>
+const API_BASE="https://tolou-app.onrender.com/api";
+async function getCsrf(){const r=await fetch(API_BASE+"/session/",{credentials:"include"});if(!r.ok)throw Error("ارتباط با سرور برقرار نشد.");const d=await r.json();return d.csrfToken}
+document.getElementById("loginForm").addEventListener("submit",async e=>{e.preventDefault();const form=e.currentTarget,msg=document.getElementById("formMessage"),btn=form.querySelector('button[type="submit"]');msg.style.display="block";msg.textContent="در حال ارسال...";if(btn)btn.disabled=true;try{const csrf=await getCsrf(),data=new FormData(form);const r=await fetch(API_BASE+"/auth/login/",{method:"POST",body:data,credentials:"include",headers:{"X-CSRFToken":csrf}});const d=await r.json();if(!r.ok)throw Error(d.error||"ارسال اطلاعات ناموفق بود.");msg.textContent=d.message||"عملیات با موفقیت انجام شد.";form.reset();if("login"==="login"){msg.textContent="ورود موفق بود؛ انتقال به پروفایل...";setTimeout(()=>location.href="profile.html",700)}}catch(err){msg.textContent=err.message||"خطا در ارتباط با سرور."}finally{if(btn)btn.disabled=false}});
+</script>
+</body>
+</html>
