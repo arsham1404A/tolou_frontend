@@ -38,7 +38,7 @@
     </div><aside class="squad-roster"><div class="roster-head"><div><small>THE CLUB</small><h3>فهرست انتخاب</h3></div><span id="rosterTotal">00</span></div><div class="roster-list" id="rosterList"></div></aside></div>
     <div class="squad-bottom"><span>✦ THE TOLOU FAMILY</span><span>یک گروه، روایت‌های بی‌شمار</span></div>`;
   search.hidden=true;count.hidden=true;
-  const $=id=>root.querySelector("#"+id);
+  const $=selector=>root.querySelector(selector.startsWith("#")||selector.startsWith(".")?selector:"#"+selector);
   const filters=["همه",...new Set(players.map(p=>p.group).filter(Boolean))];
   const visible=()=>players.filter(p=>(filter==="همه"||p.group===filter)&&(clean(p.name)+" "+(p.role||"")+" "+(p.group||"")+" "+(p.bio||"")).toLowerCase().includes(query));
   function render(){
