@@ -101,7 +101,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--green);outline-offs
 .footer-social-block a{font-size:10px;border:1px solid rgba(116,255,164,.16);padding:7px 12px;border-radius:3px}
 .footer-bottomline{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;padding-top:14px;border-top:1px solid rgba(116,255,164,.12);color:#718477;font-size:9px}
 .footer-bottomline b{color:var(--green);font-size:13px;margin-right:5px}
-#posterStatusLabel{color:var(--green-soft);font-weight:700;letter-spacing:.2px}
+#showStatusLabel{color:var(--green-soft);font-weight:700;letter-spacing:.2px}
 @media(max-width:620px){.footer-inner{grid-template-columns:1fr 1fr;gap:24px 18px;padding-top:30px}.footer-brand-block{grid-column:1/-1}.footer-links-block nav{gap:9px 10px}.footer-bottomline{font-size:8px}}
 @media(max-width:380px){.footer-inner{grid-template-columns:1fr}.footer-brand-block{grid-column:auto}.footer-bottomline{gap:8px;flex-wrap:wrap}}
 
