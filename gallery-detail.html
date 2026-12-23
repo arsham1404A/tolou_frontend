@@ -1,0 +1,304 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>گالری طلوع</title>
+    <link href="https://cdn.jsdelivr.net/npm/vazirmatn@33.0.3/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Vazirmatn', Tahoma, sans-serif;
+        }
+        body {
+            background-color: #000000;
+            color: #ffffff;
+            min-height: 100vh;
+            padding-bottom: 40px;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 35px;
+            background: #090E0B;
+            border-bottom: 1px solid rgba(0, 255, 204, 0.3);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.8);
+        }
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .logo-area img {
+            width: 40px;
+            height: 40px;
+            object-fit: contain;
+            border-radius: 10px;
+            border: 1px solid #00ffcc;
+            background: transparent;
+            padding: 2px;
+            box-shadow: 0 0 10px rgba(0, 255, 204, 0.4);
+        }
+        .logo-area h1 {
+            font-size: 16px;
+            font-weight: 800;
+            color: #00ffcc;
+            text-shadow: 0 0 8px rgba(0, 255, 204, 0.5);
+        }
+        .back-btn {
+            color: #E5C583;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 600;
+            border: 1px solid rgba(229, 197, 131, 0.4);
+            padding: 6px 14px;
+            border-radius: 8px;
+            transition: 0.3s;
+        }
+        .back-btn:hover {
+            background: #E5C583;
+            color: #000;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 30px auto;
+            padding: 0 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .album-title-box {
+            text-align: center;
+            margin-bottom: 5px;
+        }
+        .album-title-box h2 {
+            color: #E5C583;
+            font-size: 24px;
+            margin-bottom: 6px;
+        }
+        .album-title-box p {
+            color: #94A3B8;
+            font-size: 13px;
+        }
+
+        /* نوار ابزار هوشمند (مخصوص عوامل و بازیگران) */
+        .tools-wrapper {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .tool-box {
+            background: rgba(9, 14, 11, 0.95);
+            border: 1px solid rgba(0, 255, 204, 0.35);
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.7);
+        }
+
+        .tool-box.ai-box {
+            border-color: rgba(168, 85, 247, 0.5);
+            box-shadow: 0 8px 25px rgba(168, 85, 247, 0.15);
+        }
+
+        .tool-box h3 {
+            font-size: 15px;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .ai-box h3 { color: #d8b4fe; }
+        .photographer-box h3 { color: #00ffcc; }
+
+        .tool-box p {
+            font-size: 12px;
+            color: #94A3B8;
+            margin-bottom: 14px;
+            line-height: 1.6;
+        }
+
+        .tool-form {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .file-input, .text-input {
+            width: 100%;
+            padding: 9px 12px;
+            background: #000;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 10px;
+            color: #fff;
+            font-size: 12px;
+            outline: none;
+        }
+        .file-input:focus, .text-input:focus {
+            border-color: #00ffcc;
+        }
+ .btn-ai {
+            background: linear-gradient(135deg, #7e22ce, #a855f7);
+            color: #fff;
+            border: none;
+            padding: 10px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .btn-ai:hover {
+            box-shadow: 0 0 15px rgba(168, 85, 247, 0.6);
+            transform: translateY(-1px);
+        }
+
+        .btn-upload {
+            background: linear-gradient(135deg, #059669, #00ffcc);
+            color: #000;
+            border: none;
+            padding: 10px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .btn-upload:hover {
+            box-shadow: 0 0 15px rgba(0, 255, 204, 0.6);
+            transform: translateY(-1px);
+        }
+
+        .reset-ai-link {
+            display: inline-block;
+            margin-top: 8px;
+            font-size: 12px;
+            color: #E5C583;
+            text-decoration: none;
+        }
+
+        /* گرید عکس‌های آلبوم */
+        .photos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 20px;
+        }
+        .photo-card {
+            background: #090E0B;
+            border: 1px solid rgba(0, 255, 204, 0.25);
+            border-radius: 16px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            cursor: pointer;
+        }
+        .photo-card:hover {
+            border-color: #00ffcc;
+            background: #122B20;
+            transform: translateY(-4px);
+            box-shadow: 0 0 20px rgba(0, 255, 204, 0.3);
+        }
+        .photo-img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-bottom: 1px solid rgba(0, 255, 204, 0.2);
+            transition: transform 0.3s;
+        }
+        .photo-card:hover .photo-img {
+            transform: scale(1.03);
+        }
+        .photo-caption {
+            padding: 15px;
+            text-align: center;
+            font-size: 13px;
+            color: #CBD5E1;
+        }
+
+        .no-photo {
+            text-align: center;
+            color: #94A3B8;
+            font-size: 14px;
+            grid-column: 1 / -1;
+            padding: 50px;
+            background: #090E0B;
+            border: 1px dashed rgba(0, 255, 204, 0.3);
+            border-radius: 16px;
+        }
+
+        /* پنجره تمام‌صفحه (LightBox Modal) */
+        .lightbox-modal {
+            display: none;
+            position: fixed;
+            z-index: 9999;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.92);
+            backdrop-filter: blur(8px);
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            padding: 20px;
+        }
+        .lightbox-content {
+            max-width: 90%;
+            max-height: 80vh;
+            border: 2px solid #00ffcc;
+            border-radius: 12px;
+            box-shadow: 0 0 30px rgba(0, 255, 204, 0.5);
+            object-fit: contain;
+        }
+        .lightbox-caption {
+            color: #E5C583;
+            margin-top: 15px;
+            font-size: 15px;
+            text-align: center;
+        }
+        .lightbox-close {
+            position: absolute;
+            top: 25px;
+            left: 35px;
+            color: #fff;
+            font-size: 35px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .lightbox-close:hover {
+            color: #00ffcc;
+        }
+ .msg {
+            padding: 12px 16px;
+            border-radius: 10px;
+            font-size: 13px;
+            text-align: center;
+            background: rgba(0, 255, 204, 0.15);
+            border: 1px solid #00ffcc;
+            color: #00ffcc;
+        }
+    </style>
+</head>
+<body>
+<header><div class="logo-area"><img src="assets/images/logo.png" alt="لوگو طلوع"><h1>گالری طلوع</h1></div><a href="gallery.html" class="back-btn">← بازگشت به آلبوم‌ها</a></header>
+<div class="container"><div class="album-title-box"><h2 id="albumTitle">در حال دریافت آلبوم...</h2><p id="albumDescription">تصاویر و لحظات ثبت شده این آلبوم</p></div><div class="photos-grid" id="photosGrid"><div class="no-photo">در حال بارگذاری تصاویر...</div></div></div>
+<div id="lightboxModal" class="lightbox-modal" onclick="closeLightbox()"><span class="lightbox-close">&times;</span><img class="lightbox-content" id="lightboxImg"><div class="lightbox-caption" id="lightboxCaption"></div></div>
+<script>
+const API_BASE="https://tolou-app.onrender.com/api";
+function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function openLightbox(src,caption){document.getElementById("lightboxModal").style.display="flex";document.getElementById("lightboxImg").src=src;document.getElementById("lightboxCaption").textContent=caption||""}
+function closeLightbox(){document.getElementById("lightboxModal").style.display="none"}
+async function loadAlbum(){const id=new URLSearchParams(location.search).get("id"),grid=document.getElementById("photosGrid");if(!id||!/^\d+$/.test(id)){grid.innerHTML='<div class="no-photo">شناسهٔ آلبوم معتبر نیست.</div>';return}try{const r=await fetch(API_BASE+"/gallery/"+encodeURIComponent(id)+"/");if(!r.ok)throw Error("HTTP "+r.status);const d=await r.json();document.getElementById("albumTitle").textContent=d.album.title;document.title="گالری طلوع | "+d.album.title;grid.innerHTML=d.photos?.length?d.photos.map(p=>'<div class="photo-card" data-src="'+esc(p.image)+'" data-caption="'+esc(p.caption||d.album.title)+'">'+(p.image?'<img src="'+esc(p.image)+'" alt="تصویر گالری" class="photo-img">':'')+(p.caption?'<div class="photo-caption">'+esc(p.caption)+'</div>':'')+'</div>').join(""):'<div class="no-photo">هنوز عکسی به این آلبوم اضافه نشده است.</div>';grid.querySelectorAll(".photo-card").forEach(card=>card.addEventListener("click",()=>openLightbox(card.dataset.src,card.dataset.caption)))}catch(e){grid.innerHTML='<div class="no-photo">دریافت تصاویر آلبوم ممکن نشد.</div>';console.error(e)}}
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeLightbox()});loadAlbum();
+</script>
+</body>
+</html>
