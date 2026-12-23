@@ -31,12 +31,12 @@
       <div class="poster-top"><span>پیشنهاد ویژهٔ طلوع</span><span class="poster-line"></span><span>اجرای پیش‌رو</span></div>
       <div class="poster-main">
         <span class="poster-kicker">گروه فرهنگی هنری مذهبی طلوع تقدیم می‌کند</span>
-        <h2>پوستر اجرای<br><strong>بعدی</strong></h2>
-        <div class="loading-poster"><span class="loading-dot"></span> در حال محاسبه...</div>
+        <h2 id="nextShowTitle">پوستر اجرای بعدی</h2>
+        <div class="loading-poster" aria-live="polite"><span class="loading-dot" id="countdownDot"></span><span id="countdownText">در حال دریافت اطلاعات اجرا...</span></div>
       </div>
-      <div class="poster-bottom"><strong>تست یا زهرا</strong><span>سالن اصلی تئاتر</span></div>
+      <div class="poster-bottom"><strong id="nextShowTitleBottom">اجرای بعدی طلوع</strong><span id="nextShowVenue">محل برگزاری</span></div>
     </div>
-    <div class="show-note"><span class="note-icon">✦</span><div><b>منتظر حضور گرمتان هستیم</b><small>به‌زودی اطلاعات کامل اجرای بعدی منتشر می‌شود.</small></div><a href="reservation.html" aria-label="رزرو اجرا">←</a></div>
+    <div class="show-note"><span class="note-icon">✦</span><div><b>منتظر حضور گرمتان هستیم</b><small id="nextShowDate">به‌زودی اطلاعات کامل اجرای بعدی منتشر می‌شود.</small></div><a href="reservation.html" aria-label="رزرو اجرا">←</a></div>
   </section>
 
   <a class="actors-feature" href="actors.html">
@@ -56,8 +56,8 @@
   </section>
 
   <section class="social-row">
-    <a class="social-card instagram" href="https://www.instagram.com/" target="_blank" rel="noopener"><span>📸</span><b>اینستاگرام گروه</b><small>ما را دنبال کنید</small><i>↗</i></a>
-    <a class="social-card eitaa" href="https://eitaa.com/" target="_blank" rel="noopener"><span>💬</span><b>کانال ایتا</b><small>خبرها و اطلاعیه‌ها</small><i>↗</i></a>
+    <a class="social-card instagram" href="https://www.instagram.com/group_tolue?lqvp=Y3Z4Z3dqeWR0dXhp" target="_blank" rel="noopener"><span>📸</span><b>اینستاگرام گروه</b><small>ما را دنبال کنید</small><i>↗</i></a>
+    <a class="social-card eitaa" href="https://eitaa.com/group_tolue" target="_blank" rel="noopener"><span>💬</span><b>کانال ایتا</b><small>خبرها و اطلاعیه‌ها</small><i>↗</i></a>
   </section>
 </main>
 <footer class="bottom-footer">
@@ -69,4 +69,5 @@
 const toggle=document.getElementById('navToggle'),nav=document.getElementById('topLinks');
 toggle?.addEventListener('click',()=>{const open=nav.classList.toggle('is-open');toggle.setAttribute('aria-expanded',String(open));});
 </script>
+<script src="assets/js/home-show.js" defer></script>
 </body></html>
