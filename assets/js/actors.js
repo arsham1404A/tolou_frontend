@@ -29,6 +29,7 @@
     </div><aside class="squad-roster"><div class="roster-head"><div><small>THE CLUB</small><h3>فهرست انتخاب</h3></div><span id="rosterTotal">00</span></div><div class="roster-list" id="rosterList"></div></aside></div>
     <div class="squad-bottom"><span>✦ THE TOLOU FAMILY</span><span>یک گروه، روایت‌های بی‌شمار</span></div>`;
   root.replaceWith(shell);
+  shell.classList.add("actors-page");
   const $=id=>shell.querySelector("#"+id),card=$("fifaCard"),roster=$("rosterList"),filtersRoot=$("squadFilters"),searchBox=$("squadSearch");
   function player(){return visible[active]||null}
   function renderFilters(){filtersRoot.innerHTML="";filters.forEach(group=>{const b=document.createElement("button");b.type="button";b.textContent=group;b.className=group===filter?"active":"";b.addEventListener("click",()=>{filter=group;render()});filtersRoot.append(b)})}
