@@ -55,6 +55,8 @@
     say("در حال ذخیره اطلاعات اجرا...");
     try {
       const payload = new FormData(form);
+      const localDate = field("show_date").value;
+      if (localDate) payload.set("show_date", new Date(localDate).toISOString());
       payload.set("is_active", field("is_active").checked ? "true" : "false");
       const response = await fetch(API + "/home-banner/", {
         method: "POST",
