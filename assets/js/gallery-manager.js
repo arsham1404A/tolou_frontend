@@ -29,6 +29,9 @@
     const button=createForm.querySelector('button[type="submit"]');button.disabled=true;
     const files=createForm.elements.namedItem("images").files;
     if(!files.length){say("ابتدا تصاویر آلبوم را انتخاب کنید.",true);button.disabled=false;return}
+    if(files.length>80||Array.from(files).some(file=>file.size>12*1024*1024)){
+      say("حداکثر ۸۰ تصویر و حداکثر ۱۲ مگابایت برای هر تصویر مجاز است.",true);button.disabled=false;return;
+    }
     say("در حال ساخت آلبوم و بارگذاری "+files.length+" تصویر...");
     try{
       const data=await fetch(API+"/gallery/create/",{method:"POST",body:new FormData(createForm),credentials:"include",headers:{"X-CSRFToken":csrf}}).then(json);
@@ -42,6 +45,9 @@
     const button=uploadForm.querySelector('button[type="submit"]');button.disabled=true;
     const albumId=select.value,files=uploadForm.elements.namedItem("images").files;
     if(!albumId||!files.length){say("آلبوم و حداقل یک تصویر را انتخاب کنید.",true);button.disabled=false;return}
+    if(Array.from(files).some(file=>file.size>12*1024*1024)){
+      say("هر تصویر باید حداکثر ۱۲ مگابایت باشد.",true);button.disabled=false;return;
+    }
     let done=0;
     try{
       for(const file of files){
