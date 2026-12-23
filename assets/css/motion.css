@@ -177,3 +177,31 @@ body>.topbar{z-index:8}
 @media(max-width:800px){.ultimate-squad .squad-stage{min-height:560px}.ultimate-squad .character-entry{width:90%;height:500px}.ultimate-squad .character-platform{width:220px;height:62px}}
 @media(max-width:430px){.ultimate-squad .squad-stage{min-height:500px}.ultimate-squad .character-entry{width:100%;height:450px}.ultimate-squad .character-nameplate{bottom:1%;padding-top:26px}.ultimate-squad .character-platform{bottom:8%;width:190px;height:55px}}
 @media(prefers-reduced-motion:reduce){.ultimate-squad .character-arrival,.ultimate-squad .character-arrival .character-art img,.ultimate-squad .character-aura{animation:none!important}}
+
+
+/* Fixed-frame actor portrait motion: only clipped portrait regions move. */
+.ultimate-squad .character-entry{transform:none!important;opacity:1!important;filter:none!important}
+.ultimate-squad .character-entry.character-arrival{animation:none!important}
+.ultimate-squad .character-art>img#playerImage{transition:none!important;animation:none!important}
+.ultimate-squad .actor-motion-layer{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:contain!important;object-position:center bottom!important;pointer-events:none!important;z-index:3!important;filter:drop-shadow(0 18px 22px rgba(0,0,0,.62)) drop-shadow(0 0 24px rgba(69,223,137,.2))!important}
+.ultimate-squad .actor-head-layer{clip-path:inset(0 0 57% 0);transform-origin:50% 43%;opacity:0}
+.ultimate-squad .actor-torso-layer{clip-path:inset(39% 0 0 0);transform-origin:50% 48%;opacity:0}
+.ultimate-squad .actor-motion-active .actor-head-layer{animation:tolouHeadGesture 2s ease-in-out both}
+.ultimate-squad .actor-motion-active .actor-torso-layer{animation:tolouTorsoGesture 2s ease-in-out both}
+@keyframes tolouHeadGesture{
+  0%,100%{opacity:0;transform:translateY(0) rotate(0)}
+  12%{opacity:1}
+  38%{opacity:1;transform:translateY(-3px) rotate(-1.1deg)}
+  66%{opacity:1;transform:translateY(1px) rotate(.7deg)}
+  88%{opacity:1;transform:translateY(0) rotate(0)}
+}
+@keyframes tolouTorsoGesture{
+  0%,100%{opacity:0;transform:translateY(0) rotate(0)}
+  12%{opacity:1}
+  42%{opacity:1;transform:translateY(-2px) rotate(.35deg)}
+  70%{opacity:1;transform:translateY(1px) rotate(-.25deg)}
+  88%{opacity:1;transform:translateY(0) rotate(0)}
+}
+@media(prefers-reduced-motion:reduce){
+ .ultimate-squad .actor-motion-active .actor-head-layer,.ultimate-squad .actor-motion-active .actor-torso-layer{animation:none!important;opacity:0!important}
+}
