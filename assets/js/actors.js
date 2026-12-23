@@ -57,8 +57,8 @@
     $("statOne").textContent=String((p.bio||"").length).padStart(2,"0");$("statTwo").textContent=String((p.role||"").split(/[،؛ ]+/).filter(Boolean).length).padStart(2,"0");$("statThree").textContent=String(players.filter(x=>x.group===p.group).length).padStart(2,"0");
   }
   $("squadSearch").addEventListener("input",e=>{query=e.target.value.toLowerCase();active=0;render()});
-  $(".stage-prev").onclick=()=>{const n=visible().length;if(n){active=(active-1+n)%n;render()}};
-  $(".stage-next").onclick=()=>{const n=visible().length;if(n){active=(active+1)%n;render()}};
+  root.querySelector(".stage-prev").onclick=()=>{const n=visible().length;if(n){active=(active-1+n)%n;render()}};
+  root.querySelector(".stage-next").onclick=()=>{const n=visible().length;if(n){active=(active+1)%n;render()}};
   $("fifaCard").onclick=()=>$("fifaCard").classList.toggle("flipped");
   $("fifaCard").onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();$("fifaCard").classList.toggle("flipped")}};
   render();
