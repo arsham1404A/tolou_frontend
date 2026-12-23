@@ -1,6 +1,7 @@
 (() => {
   const root=document.getElementById("actors"),search=document.getElementById("search"),count=document.getElementById("count");
-  const players=window.TOLU_ACTORS && Array.isArray(window.TOLU_ACTORS.actors) ? window.TOLU_ACTORS.actors : [];
+  let players=[];
+  try { const localData=JSON.parse(document.getElementById("tolou-actors-data")?.textContent || "{}"); players=Array.isArray(localData.actors)?localData.actors:[]; } catch (_) {}
   if(!root||!search||!count||!players.length){if(root)root.innerHTML="<p>فهرست هنرمندان فعلاً در دسترس نیست.</p>";return;}
   const clean=s=>String(s||"").replace(/^(جناب آقای|سرکار خانم|آقای|خانم)\s*/,"").trim();
   const initials=s=>clean(s).split(/\s+/).slice(0,2).map(x=>x[0]||"").join("")||"T";
