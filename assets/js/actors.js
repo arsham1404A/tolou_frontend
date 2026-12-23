@@ -41,10 +41,23 @@
   const visible=()=>players.filter(p=>(filter==="همه"||p.group===filter)&&(clean(p.name)+" "+(p.role||"")+" "+(p.group||"")+" "+(p.bio||"")).toLowerCase().includes(query));
   function playEntry(){
     const stage=$(".squad-stage"),entry=$("characterEntry");
-    stage.classList.remove("switching");entry.classList.remove("character-arrival");
+    stage.classList.remove("switching","actor-motion-active");
+    entry.classList.remove("character-arrival");
     void entry.offsetWidth;
-    stage.classList.add("switching");entry.classList.add("character-arrival");
-    window.setTimeout(()=>stage.classList.remove("switching"),2050);
+    stage.classList.add("actor-motion-active");
+    window.setTimeout(()=>stage.classList.remove("actor-motion-active"),2050);
+  }
+  function buildActorMotion(image){
+    const art=$(".character-art");
+    art.querySelectorAll(".actor-motion-layer").forEach(layer=>layer.remove());
+    if(!image || !image.src || image.style.display==="none") return;
+    const head=document.createElement("img");
+    head.className="actor-motion-layer actor-head-layer";
+    head.src=image.src; head.alt=""; head.setAttribute("aria-hidden","true");
+    const torso=document.createElement("img");
+    torso.className="actor-motion-layer actor-torso-layer";
+    torso.src=image.src; torso.alt=""; torso.setAttribute("aria-hidden","true");
+    art.append(head,torso);
   }
   function render(){
     const rows=visible();active=Math.min(active,Math.max(0,rows.length-1));
@@ -58,7 +71,7 @@
     const p=rows[active],img=$("playerImage"),entry=$("characterEntry");
     if(!p){$("playerName").textContent="موردی پیدا نشد";$("playerRole").textContent="فیلتر یا عبارت جست‌وجو را تغییر بده";$("playerBio").textContent="";img.style.display="none";$("playerFallback").textContent="؟";return}
     $("playerName").textContent=clean(p.name);$("playerGroup").textContent=p.group||"TOLOU TEAM";$("playerRole").textContent=p.role||p.group||"عضو گروه طلوع";$("playerBio").textContent=p.bio||"از همراهان گروه فرهنگی هنری مذهبی طلوع.";
-    img.style.display=p.image?"block":"none";img.src=p.image||"";img.alt=clean(p.name);img.onerror=()=>{img.style.display="none"};$("playerFallback").textContent=clean(p.name).slice(0,1);
+    img.style.display=p.image?"block":"none";img.src=p.image||"";img.alt=clean(p.name);img.onerror=()=>{img.style.display="none";buildActorMotion(null)};img.onload=()=>buildActorMotion(img);$("playerFallback").textContent=clean(p.name).slice(0,1);
     $("stageHintRole").textContent=p.group||"";
     $("squadSearch").setAttribute("aria-label","جست‌وجوی هنرمندان");
     playEntry();
