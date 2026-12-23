@@ -66,7 +66,14 @@
       if (banner.showDate) {
         const d = new Date(banner.showDate);
         if (dateLabel && Number.isFinite(d.getTime())) dateLabel.textContent = "زمان اجرا: " + new Intl.DateTimeFormat("fa-IR", { dateStyle: "long", timeStyle: "short" }).format(d);
-        startCountdown(banner.showDate);
+        if (isPastShow) {
+          if (countdown) countdown.textContent = "این اجرا به پایان رسیده است؛ منتظر اعلام اجرای تازه باشید.";
+          if (dot) dot.hidden = true;
+          if (dateLabel) dateLabel.textContent = "تاریخ آخرین اجرا: " + new Intl.DateTimeFormat("fa-IR", { dateStyle: "long", timeStyle: "short" }).format(d);
+          if (timer) clearInterval(timer);
+        } else {
+          startCountdown(banner.showDate);
+        }
       } else {
         if (statusLabel) statusLabel.textContent = "اجرای ثبت‌شده";
         if (dateLabel) dateLabel.textContent = "تاریخ و ساعت اجرا هنوز اعلام نشده است.";
