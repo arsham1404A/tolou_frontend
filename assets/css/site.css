@@ -104,3 +104,21 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--green);outline-offs
 #posterStatusLabel{color:var(--green-soft);font-weight:700;letter-spacing:.2px}
 @media(max-width:620px){.footer-inner{grid-template-columns:1fr 1fr;gap:24px 18px;padding-top:30px}.footer-brand-block{grid-column:1/-1}.footer-links-block nav{gap:9px 10px}.footer-bottomline{font-size:8px}}
 @media(max-width:380px){.footer-inner{grid-template-columns:1fr}.footer-brand-block{grid-column:auto}.footer-bottomline{gap:8px;flex-wrap:wrap}}
+
+
+/* TOLOU FOOTER — editorial / theatrical finish */
+.social-row{position:relative;padding:22px;border:1px solid rgba(69,223,137,.16);border-radius:18px;background:linear-gradient(135deg,rgba(19,35,23,.9),rgba(7,14,9,.96));box-shadow:0 24px 70px rgba(0,0,0,.24);overflow:hidden}
+.social-row:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 8% 0%,rgba(69,223,137,.13),transparent 35%),linear-gradient(120deg,transparent 45%,rgba(69,223,137,.035));}
+.social-card{z-index:1;min-height:92px;border-radius:12px;padding:17px 20px;gap:15px;background:rgba(8,16,10,.72);border-color:rgba(155,255,183,.13)}
+.social-card>span{width:44px;height:44px;display:grid;place-items:center;border-radius:12px;background:rgba(69,223,137,.1);border:1px solid rgba(69,223,137,.18)}
+.social-card b{font-size:13px;color:#eaffef}.social-card small{font-size:10px;color:#9eb9a5}
+.social-card i{width:30px;height:30px;display:grid;place-items:center;border-radius:50%;background:rgba(69,223,137,.1)}
+.bottom-footer{position:relative;isolation:isolate;overflow:hidden;padding:38px clamp(20px,7vw,110px) 25px;background:linear-gradient(180deg,#0b140e,#060a07);border-top:1px solid rgba(69,223,137,.22);gap:24px}
+.bottom-footer:before{content:"";position:absolute;z-index:-1;inset:0;background:radial-gradient(ellipse at 50% 0%,rgba(38,153,77,.14),transparent 58%)}
+.footer-orbit{position:absolute;left:clamp(20px,8vw,130px);top:20px;width:78px;height:78px;border:1px solid rgba(69,223,137,.18);border-radius:50%;display:grid;place-items:center;color:rgba(202,255,220,.25);font:10px Georgia,serif;letter-spacing:2px}
+.footer-orbit i{position:absolute;top:-7px;right:9px;color:#45df89;font-style:normal;font-size:16px}
+.footer-logo{font-size:25px;letter-spacing:1px}.bottom-footer nav{gap:0;flex-wrap:wrap;border:1px solid rgba(69,223,137,.13);border-radius:999px;padding:7px;background:rgba(255,255,255,.025)}
+.bottom-footer nav a{padding:5px 13px;border-left:1px solid rgba(69,223,137,.12);transition:color .2s,background .2s;border-radius:999px}
+.bottom-footer nav a:last-child{border-left:0}.bottom-footer nav a:hover{color:#061109;background:#45df89}
+.bottom-footer>span{color:#78917e;font-size:9px;letter-spacing:.2px}
+@media(max-width:620px){.social-row{padding:12px;border-radius:14px}.social-card{min-height:86px;padding:11px;border-radius:10px}.social-card>span{width:36px;height:36px}.footer-orbit{width:52px;height:52px;top:17px;left:17px;font-size:7px}.bottom-footer{padding-top:30px}.bottom-footer nav{border-radius:14px;justify-content:center}.bottom-footer nav a{padding:5px 9px;font-size:9px}}
