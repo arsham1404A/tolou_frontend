@@ -205,3 +205,5 @@ body>.topbar{z-index:8}
 @media(prefers-reduced-motion:reduce){
  .ultimate-squad .actor-motion-active .actor-head-layer,.ultimate-squad .actor-motion-active .actor-torso-layer{animation:none!important;opacity:0!important}
 }
+
+.ultimate-squad .actor-motion-active #playerImage{opacity:0!important}
