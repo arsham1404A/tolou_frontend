@@ -287,7 +287,7 @@
             color: #00ffcc;
         }
     </style>
-</head>
+<link rel="stylesheet" href="assets/css/motion.css"></head>
 <body>
 <header><div class="logo-area"><img src="assets/images/logo.png" alt="لوگو طلوع"><h1>گالری طلوع</h1></div><a href="gallery.html" class="back-btn">← بازگشت به آلبوم‌ها</a></header>
 <div class="container">
@@ -316,5 +316,5 @@ document.getElementById("photoUploadForm").addEventListener("submit",async e=>{e
 document.getElementById("resetPhotos").addEventListener("click",async()=>{try{await loadPhotos();document.getElementById("pageMessage").style.display="none"}catch(e){message(e.message)}});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeLightbox()});init();
 </script>
-</body>
+<script src="assets/js/motion.js" defer></script></body>
 </html>
