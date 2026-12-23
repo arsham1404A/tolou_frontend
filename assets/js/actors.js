@@ -1,9 +1,7 @@
-(async () => {
+(() => {
   const root=document.getElementById("actors"),search=document.getElementById("search"),count=document.getElementById("count");
-  if(!root||!search||!count)return;
-  let rosterData;
-  try { const response=await fetch("assets/data/actors.json",{cache:"no-store"}); if(!response.ok) throw new Error("actors data"); rosterData=await response.json(); } catch(error) { root.innerHTML="<p>دریافت فهرست هنرمندان ناموفق بود.</p>"; return; }
-  const players=rosterData.actors||[];
+  const players=window.TOLU_ACTORS && Array.isArray(window.TOLU_ACTORS.actors) ? window.TOLU_ACTORS.actors : [];
+  if(!root||!search||!count||!players.length){if(root)root.innerHTML="<p>فهرست هنرمندان فعلاً در دسترس نیست.</p>";return;}
   const clean=s=>String(s||"").replace(/^(جناب آقای|سرکار خانم|آقای|خانم)\s*/,"").trim();
   const initials=s=>clean(s).split(/\s+/).slice(0,2).map(x=>x[0]||"").join("")||"T";
   const esc=s=>String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
