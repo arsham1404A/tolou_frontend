@@ -207,3 +207,31 @@ body>.topbar{z-index:8}
 }
 
 .ultimate-squad .actor-motion-active #playerImage{opacity:0!important}
+
+/* Softer, stable actor selection and visible biographies */
+.ultimate-squad{box-shadow:0 18px 48px #0006;border-color:rgba(69,223,137,.14);background:linear-gradient(145deg,#0d1911,#08100a)}
+.ultimate-squad .orbit-a{animation-duration:70s;opacity:.55}
+.ultimate-squad .orbit-b{animation-duration:95s;opacity:.35}
+.ultimate-squad .squad-stage{perspective:900px;background:radial-gradient(ellipse at 50% 45%,rgba(49,154,83,.12),transparent 54%),linear-gradient(180deg,#0c1910,#08110b)}
+.ultimate-squad .character-entry{transform:none!important;opacity:1!important;filter:none!important;transition:opacity .25s ease}
+.ultimate-squad .character-entry.character-arrival{animation:none!important}
+.ultimate-squad .character-art{isolation:isolate}
+.ultimate-squad .character-art #playerImage{transition:opacity .22s ease;filter:drop-shadow(0 12px 18px rgba(0,0,0,.45)) drop-shadow(0 0 15px rgba(69,223,137,.14))}
+.ultimate-squad .character-art #playerFallback[hidden]{display:none!important}
+.ultimate-squad .actor-motion-layer{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:contain!important;object-position:center bottom!important;pointer-events:none!important;z-index:4!important;filter:drop-shadow(0 12px 18px rgba(0,0,0,.42))!important}
+.ultimate-squad .actor-head-layer{clip-path:inset(0 0 57% 0);transform-origin:50% 43%;opacity:0}
+.ultimate-squad .actor-torso-layer{clip-path:inset(39% 0 0 0);transform-origin:50% 48%;opacity:0}
+.ultimate-squad .actor-motion-active .actor-head-layer{animation:tolouHeadGestureSoft 2s ease-in-out both}
+.ultimate-squad .actor-motion-active .actor-torso-layer{animation:tolouTorsoGestureSoft 2s ease-in-out both}
+@keyframes tolouHeadGestureSoft{0%,100%{opacity:0;transform:translateY(0) rotate(0)}18%,82%{opacity:.82}42%{opacity:.82;transform:translateY(-1.5px) rotate(-.45deg)}65%{opacity:.82;transform:translateY(.5px) rotate(.3deg)}}
+@keyframes tolouTorsoGestureSoft{0%,100%{opacity:0;transform:translateY(0) rotate(0)}18%,82%{opacity:.68}44%{opacity:.68;transform:translateY(-1px) rotate(.15deg)}66%{opacity:.68;transform:translateY(.5px) rotate(-.1deg)}}
+.actor-bio-panel{display:grid;grid-template-columns:180px 1fr;gap:16px;align-items:start;margin:18px 0 4px;padding:18px 20px;border:1px solid rgba(69,223,137,.18);border-radius:14px;background:linear-gradient(120deg,rgba(18,42,26,.8),rgba(8,18,11,.88))}
+.actor-bio-heading small{color:#75d996;font:9px Georgia,serif;letter-spacing:1.5px}
+.actor-bio-heading h3{margin:5px 0;color:#eaffef;font-size:16px}
+.actor-bio-panel p{margin:0;color:#bdd1c1;font-size:12px;line-height:2.1}
+.roster-photo img{width:100%;height:100%;display:block;object-fit:cover;border-radius:50%}
+.ultimate-squad .roster-avatar{overflow:hidden}
+.ultimate-squad .roster-item{transition:background .22s ease,border-color .22s ease,transform .22s ease}
+.ultimate-squad .roster-item:hover{transform:translateX(-2px)}
+@media(max-width:700px){.actor-bio-panel{grid-template-columns:1fr;gap:6px}.ultimate-squad .orbit-a,.ultimate-squad .orbit-b{opacity:.22}}
+@media(prefers-reduced-motion:reduce){.ultimate-squad .actor-motion-active .actor-head-layer,.ultimate-squad .actor-motion-active .actor-torso-layer{animation:none!important;opacity:0!important}}
