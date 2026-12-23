@@ -235,3 +235,30 @@ body>.topbar{z-index:8}
 .ultimate-squad .roster-item:hover{transform:translateX(-2px)}
 @media(max-width:700px){.actor-bio-panel{grid-template-columns:1fr;gap:6px}.ultimate-squad .orbit-a,.ultimate-squad .orbit-b{opacity:.22}}
 @media(prefers-reduced-motion:reduce){.ultimate-squad .actor-motion-active .actor-head-layer,.ultimate-squad .actor-motion-active .actor-torso-layer{animation:none!important;opacity:0!important}}
+
+/* Calm transitions and flicker-free portrait swaps */
+.ultimate-squad{animation:none!important;box-shadow:0 12px 34px rgba(0,0,0,.32);border-color:rgba(69,223,137,.12)}
+.ultimate-squad .squad-stage{perspective:none;transition:background .35s ease,border-color .35s ease}
+.ultimate-squad .orbit-a,.ultimate-squad .orbit-b{animation-duration:100s!important;opacity:.18}
+.ultimate-squad .character-entry{transform:none!important;opacity:1!important;filter:none!important;transition:none!important;animation:none!important}
+.ultimate-squad .character-art{transform:none!important;transition:none!important}
+.ultimate-squad .character-art #playerImage{opacity:1;transition:opacity .32s ease!important;animation:none!important;transform:none!important;will-change:opacity}
+.ultimate-squad .character-art #playerFallback{transition:opacity .25s ease}
+.ultimate-squad .actor-changing .character-nameplate{animation:actorNameSoft .32s ease both}
+.ultimate-squad .actor-changing .character-aura{animation:actorAuraSoft .5s ease both}
+@keyframes actorNameSoft{0%{opacity:.55;transform:translateY(4px)}100%{opacity:1;transform:translateY(0)}}
+@keyframes actorAuraSoft{0%{opacity:.25;transform:translateX(-50%) scale(.96)}100%{opacity:1;transform:translateX(-50%) scale(1)}}
+.ultimate-squad .stage-arrow,.ultimate-squad .roster-item,.ultimate-squad .squad-filters button{transition:background-color .2s ease,border-color .2s ease,color .2s ease,opacity .2s ease}
+.ultimate-squad .roster-item:hover{transform:none!important}
+.ultimate-squad .character-art .actor-motion-layer{display:none!important}
+.actor-bio-panel{margin-top:16px;padding:20px;border-radius:16px;border-color:rgba(69,223,137,.16);background:rgba(8,19,12,.72)}
+.actor-bio-panel p{font-size:13px;line-height:2.2}
+@media(max-width:700px){
+ .ultimate-squad .squad-stage{min-height:470px}
+ .ultimate-squad .character-entry{height:420px;width:94%}
+ .ultimate-squad .orbit-a,.ultimate-squad .orbit-b{animation:none!important;opacity:.12}
+ .ultimate-squad .stage-arrow{transform:none!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .ultimate-squad *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
