@@ -9,6 +9,7 @@
   const countdown = el("countdownText");
   const dot = el("countdownDot");
   const poster = el("nextShowPoster");
+  const statusLabel = el("showStatusLabel");
   let timer = null;
 
   function setEmpty() {
@@ -31,7 +32,10 @@
     const update = () => {
       const remaining = target - Date.now();
       if (remaining <= 0) {
-        countdown.textContent = "زمان اجرای نمایش فرا رسیده است";
+        if (statusLabel) statusLabel.textContent = "آخرین اجرا";
+        if (countdown) countdown.textContent = "آخرین اجرای ثبت‌شدهٔ گروه طلوع";
+        if (dateLabel) dateLabel.textContent = "این اجرا به پایان رسیده است.";
+        if (poster) poster.classList.add("is-past-show");
         if (dot) dot.hidden = true;
         if (timer) clearInterval(timer);
         return;
@@ -60,8 +64,8 @@
       const data = await response.json();
       const banner = data.banner;
       if (!banner) { setEmpty(); return; }
-      if (title) title.textContent = banner.title || "اجرای بعدی طلوع";
-      if (titleBottom) titleBottom.textContent = banner.title || "اجرای بعدی طلوع";
+      if (title) title.textContent = banner.title || "اجرای طلوع";
+      if (titleBottom) titleBottom.textContent = banner.title || "اجرای طلوع";
       if (venue) venue.textContent = banner.venue || "سالن اصلی تئاتر";
       if (poster && banner.image) {
         poster.style.backgroundImage = 'url("' + banner.image.replace(/["\\]/g, "") + '")';
@@ -71,7 +75,16 @@
         if (dateLabel && Number.isFinite(d.getTime())) {
           dateLabel.textContent = "زمان اجرا: " + new Intl.DateTimeFormat("fa-IR", { dateStyle: "long", timeStyle: "short" }).format(d);
         }
-        startCountdown(banner.showDate);
+        if (Date.parse(banner.showDate) <= Date.now()) {
+          if (statusLabel) statusLabel.textContent = "آخرین اجرا";
+          if (countdown) countdown.textContent = "آخرین اجرای ثبت‌شدهٔ گروه طلوع";
+          if (dateLabel) dateLabel.textContent = "این اجرا به پایان رسیده است.";
+          if (poster) poster.classList.add("is-past-show");
+          if (dot) dot.hidden = true;
+        } else {
+          if (statusLabel) statusLabel.textContent = "اجرای پیش‌رو";
+          startCountdown(banner.showDate);
+        }
       } else {
         if (dateLabel) dateLabel.textContent = "تاریخ و ساعت اجرا هنوز اعلام نشده است.";
         if (countdown) countdown.textContent = "منتظر اعلام زمان اجرا باشید";
