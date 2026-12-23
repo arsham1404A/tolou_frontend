@@ -86,7 +86,7 @@
             color: #fff;
         }
     </style>
-</head>
+<link rel="stylesheet" href="assets/css/motion.css"></head>
 <body>
 
     <div class="container">
@@ -103,5 +103,5 @@ function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&l
 async function loadShows(){const grid=document.getElementById("showsGrid");try{const r=await fetch(API_BASE+"/past-shows/");if(!r.ok)throw Error("HTTP "+r.status);const d=await r.json();grid.innerHTML=d.shows?.length?d.shows.map(s=>'<div class="show-card">'+(s.image?'<img src="'+esc(s.image)+'" alt="'+esc(s.title)+'" class="show-img">':'')+'<div class="show-info"><h3>'+esc(s.title)+'</h3>'+(s.showDate?'<p>📅 تاریخ اجرا: '+new Date(s.showDate).toLocaleString("fa-IR")+'</p>':'')+'</div></div>').join(""):'<p style="text-align:center;color:#94A3B8;grid-column:1/-1">هنوز اجرایی در آرشیو ثبت نشده است.</p>'}catch(e){grid.innerHTML='<p style="text-align:center;color:#94A3B8;grid-column:1/-1">دریافت آرشیو اجراها ناموفق بود.</p>';console.error(e)}}
 loadShows();
 </script>
-</body>
+<script src="assets/js/motion.js" defer></script></body>
 </html>
