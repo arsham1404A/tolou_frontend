@@ -139,7 +139,7 @@
             text-shadow: 0 0 8px rgba(229, 197, 131, 0.4);
         }
     </style>
-</head>
+<link rel="stylesheet" href="assets/css/motion.css"></head>
 <body>
 
     <div class="container" id="tiltCard">
@@ -204,5 +204,5 @@
 function copyCardNumber(){const n=document.getElementById("cardNumber").textContent;navigator.clipboard.writeText(n).then(()=>{const b=document.querySelector(".copy-btn");b.innerHTML="شماره کارت کپی شد! ✅";b.style.background="linear-gradient(135deg, #E5C583, #d4a373)";setTimeout(()=>{b.innerHTML="📋 کپی کردن شماره کارت";b.style.background="linear-gradient(135deg, #059669, #52B788)"},3000)}).catch(()=>alert("کپی کردن با خطا مواجه شد."))}
 const container=document.getElementById("tiltCard");document.addEventListener("mousemove",e=>{const x=(window.innerWidth/2-e.pageX)/20,y=(window.innerHeight/2-e.pageY)/20;container.style.transform='rotateY('+x+'deg) rotateX('+(-y)+'deg)'});document.addEventListener("mouseleave",()=>{container.style.transform="rotateY(0deg) rotateX(0deg)";container.style.transition="transform .5s ease"});container.addEventListener("mouseenter",()=>container.style.transition="none");
 </script>
-</body>
+<script src="assets/js/motion.js" defer></script></body>
 </html>
