@@ -1,1 +1,324 @@
-<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>تست بازیگری و عضویت | طلوع</title><link rel="icon" href="assets/logo.png"><link rel="stylesheet" href="assets/css/site.css"></head><body><header><a class="brand" href="index.html"><img src="assets/logo.png" alt="">گروه فرهنگی هنری مذهبی طلوع</a><button id="menu">☰</button><nav id="nav"><a href="index.html">خانه</a><a href="actors.html">هنرمندان</a><a href="history.html">تاریخچه</a><a href="gallery.html">گالری</a><a href="plays.html">نمایشنامه‌ها</a><a href="shows.html">اجراها</a><a href="login.html">ورود اعضا</a></nav></header><main class="wrap"><div class="heading"><small>سامانهٔ طلوع</small><h1>تست بازیگری و عضویت</h1><p>فرصتی برای معرفی توانایی‌ها و علاقه‌مندی‌های هنری.</p></div><article class="notice"><h2>این بخش در مرحلهٔ انتقال است</h2><p>فرم ثبت درخواست پس از اتصال امن به بک‌اند فعال می‌شود.</p><a class="btn" href="index.html">بازگشت به صفحهٔ اصلی</a></article></main><footer>گروه فرهنگی هنری مذهبی طلوع<small>روایت هنر، فرهنگ و همراهی</small></footer><script src="assets/js/site.js"></script></body></html>
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تئاتر طلوع | تست بازیگری و عضویت</title>
+    <link href="https://cdn.jsdelivr.net/npm/vazirmatn@33.0.3/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Vazirmatn', Tahoma, sans-serif;
+        }
+        body {
+            background-color: #000;
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 50px 20px;
+            background: url('assets/images/bg.jpg') no-repeat center center/cover;
+            position: relative;
+            perspective: 1000px; /* بستر افکت سه‌بعدی */
+            overflow-x: hidden;
+        }
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at center, rgba(9, 14, 11, 0.78) 0%, rgba(0, 0, 0, 0.94) 100%);
+            backdrop-filter: blur(8px);
+            z-index: 1;
+        }
+
+        .container {
+            position: relative;
+            z-index: 2;
+            background: rgba(9, 14, 11, 0.95);
+            border: 1px solid rgba(229, 197, 131, 0.4);
+            padding: 40px 35px;
+            border-radius: 24px;
+            max-width: 580px;
+            width: 100%;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.95), 0 0 25px rgba(229, 197, 131, 0.15);
+            transform-style: preserve-3d;
+            transition: transform 0.1s ease-out, box-shadow 0.3s ease;
+            animation: fadeInScale 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: translateY(30px) scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .container:hover {
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.95), 0 0 35px rgba(229, 197, 131, 0.25);
+            border-color: #E5C583;
+        }
+
+        h2 {
+            font-size: 22px;
+            color: #E5C583;
+            text-align: center;
+            margin-bottom: 22px;
+            text-shadow: 0 0 12px rgba(229, 197, 131, 0.4);
+            transform: translateZ(20px);
+        }
+
+        /* استایل بخش شرایط */
+        .terms-box {
+            background: #122B20;
+            border: 1px solid rgba(82, 183, 136, 0.5);
+            padding: 22px;
+            border-radius: 14px;
+            font-size: 14px;
+            color: #CBD5E1;
+            line-height: 1.9;
+            margin-bottom: 20px;
+            max-height: 230px;
+            overflow-y: auto;
+            transform: translateZ(10px);
+        }
+
+        .terms-box ul {
+            margin-right: 20px;
+            margin-top: 8px;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+            font-size: 14px;
+            color: #fff;
+            cursor: pointer;
+            transform: translateZ(10px);
+        }
+
+        .checkbox-group input {
+            width: 18px;
+            height: 18px;
+            accent-color: #52B788;
+            cursor: pointer;
+        }
+
+        /* استایل فرم اطلاعات */
+        #form-section {
+            display: none;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+            transform: translateZ(10px);
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            color: #CBD5E1;
+            margin-bottom: 7px;
+            font-weight: 600;
+        }
+ .form-group input, 
+        .form-group select {
+            width: 100%;
+            background: #122B20;
+            border: 1px solid rgba(82, 183, 136, 0.5);
+            color: #fff;
+            padding: 12px 15px;
+            border-radius: 12px;
+            font-size: 14px;
+            outline: none;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .form-group input[type="file"] {
+            padding: 10px;
+            background: #0B1913;
+            cursor: pointer;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            border-color: #E5C583;
+            box-shadow: 0 0 15px rgba(229, 197, 131, 0.4);
+            background: #18382b;
+            transform: translateY(-2px);
+        }
+
+        .action-btn {
+            width: 100%;
+            background: linear-gradient(135deg, #059669, #52B788);
+            color: #000;
+            border: none;
+            padding: 14px;
+            border-radius: 12px;
+            font-weight: 800;
+            font-size: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+            box-shadow: 0 5px 20px rgba(82, 183, 136, 0.4);
+            transform: translateZ(15px);
+        }
+
+        .action-btn:disabled {
+            background: #1e3328;
+            color: #64748b;
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+
+        .action-btn:hover:not(:disabled) {
+            background: #E5C583;
+            color: #000;
+            box-shadow: 0 0 25px rgba(229, 197, 131, 0.7);
+            transform: translateY(-3px) translateZ(15px);
+        }
+
+        .notice-text {
+            text-align: center;
+            font-size: 12px;
+            color: #94A3B8;
+            margin-top: 18px;
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 18px;
+            color: #94A3B8;
+            text-decoration: none;
+            font-size: 13px;
+            transition: 0.3s;
+            transform: translateZ(10px);
+        }
+        .back-link:hover {
+            color: #E5C583;
+            text-shadow: 0 0 10px rgba(229, 197, 131, 0.5);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="mainContainer">
+        <!-- مرحله اول: شرایط عضویت -->
+        <div id="terms-section">
+            <h2>شرایط عضویت در گروه تئاتر طلوع 📜</h2>
+            <div class="terms-box">
+                <p>برای پیوستن به خانواده بزرگ تئاتر طلوع، رعایت موارد زیر الزامی است:</p>
+                <ul>
+                    <li>التزام عملی به موازین اخلاقی و ارزش‌های گروه</li>
+                    <li>علاقه‌مندی واقعی به کار تیمی و روحیه جمعی</li>
+                    <li>تعهد کامل به حضور منظم در تمرینات و برنامه‌ها</li>
+                    <li>مسئولیت‌پذیری و انضباط در اجرای پروژه‌ها</li>
+                </ul>
+            </div>
+
+            <label class="checkbox-group">
+                <input type="checkbox" id="agree-checkbox" onchange="toggleNextButton()">
+                شرایط بالا را مطالعه کرده و با تمام موارد موافقم.
+            </label>
+
+            <button type="button" id="next-btn" class="action-btn" disabled onclick="showFormSection()">مرحله بعد و تکمیل فرم ⚡️</button>
+        </div>
+
+        <!-- مرحله دوم: فرم اطلاعات و ویدیو -->
+        <div id="form-section">
+            <h2>فرم ثبت‌نام و تست بازیگری 🎭</h2>
+            
+            <div id="formMessage" class="msg" style="display:none"></div><form id="auditionForm" method="POST" enctype="multipart/form-data">
+                
+                
+                <div class="form-group">
+                    <label>نام و نام خانوادگی:</label>
+                    <input type="text" name="full_name" required placeholder="مثال: علی رضایی">
+                </div>
+
+                <div class="form-group">
+                    <label>شماره تماس:</label>
+                    <input type="text" name="phone" required placeholder="09123456789">
+                </div>
+ <div class="form-group" style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                    <div>
+                        <label>جنسیت:</label>
+                        <select name="gender">
+                            <option value="male">آقا</option>
+                            <option value="female">خانم</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label>علاقه‌مندی:</label>
+                        <select name="interest">
+                            <option value="بازیگری">بازیگری</option>
+                            <option value="نورپردازی">نورپردازی</option>
+                            <option value="صوت و صدا">صوت و صدا</option>
+                            <option value="صحنه و دکور">صحنه و دکور</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>ارسال ویدیو (تست / نمونه کار):</label>
+                    <input type="file" name="video_file" accept="video/*" required>
+                </div>
+
+                <button type="submit" class="action-btn">ارسال نهایی درخواست 🚀</button>
+            </form>
+
+            <p class="notice-text">در صورت تایید با شما تماس گرفته خواهد شد.</p>
+        </div>
+
+        <a href="index.html" class="back-link">← بازگشت به صفحه اصلی</a>
+    </div>
+
+    <!-- اسکریپت‌های کنترل مراحل و افکت سه‌بعدی -->
+    <script>
+        function toggleNextButton() {
+            const checkbox = document.getElementById("agree-checkbox");
+            const nextBtn = document.getElementById("next-btn");
+            nextBtn.disabled = !checkbox.checked;
+        }
+
+        function showFormSection() {
+            document.getElementById("terms-section").style.display = "none";
+            document.getElementById("form-section").style.display = "block";
+        }
+
+        // افکت سه‌بعدی Tilt Effect
+        const container = document.getElementById('mainContainer');
+
+        document.addEventListener('mousemove', (e) => {
+            const xAxis = (window.innerWidth / 2 - e.pageX) / 25;
+            const yAxis = (window.innerHeight / 2 - e.pageY) / 25;
+            
+            container.style.transform =` rotateY(${xAxis}deg)` `rotateX``(${-yAxis}deg);`
+        });
+
+        document.addEventListener('mouseleave', () => {
+            container.style.transform = `rotateY(0deg) rotateX(0deg);`
+            container.style.transition = 'transform 0.5s ease';
+        });
+
+        container.addEventListener('mouseenter', () => {
+            container.style.transition = 'none';
+        });
+    </script>
+
+<script>
+const API_BASE="https://tolou-app.onrender.com/api";
+async function getCsrf(){const r=await fetch(API_BASE+"/session/",{credentials:"include"});if(!r.ok)throw Error("ارتباط با سرور برقرار نشد.");const d=await r.json();return d.csrfToken}
+document.getElementById("auditionForm").addEventListener("submit",async e=>{e.preventDefault();const form=e.currentTarget,msg=document.getElementById("formMessage"),btn=form.querySelector('button[type="submit"]');msg.style.display="block";msg.textContent="در حال ارسال...";if(btn)btn.disabled=true;try{const csrf=await getCsrf(),data=new FormData(form);const r=await fetch(API_BASE+"/auditions/",{method:"POST",body:data,credentials:"include",headers:{"X-CSRFToken":csrf}});const d=await r.json();if(!r.ok)throw Error(d.error||"ارسال اطلاعات ناموفق بود.");msg.textContent=d.message||"عملیات با موفقیت انجام شد.";form.reset();if("audition"==="login"){msg.textContent="ورود موفق بود؛ انتقال به پروفایل...";setTimeout(()=>location.href="profile.html",700)}}catch(err){msg.textContent=err.message||"خطا در ارتباط با سرور."}finally{if(btn)btn.disabled=false}});
+</script>
+</body>
+</html>
