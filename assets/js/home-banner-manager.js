@@ -26,7 +26,6 @@
     }
     field("id").value = banner.id || "";
     field("title").value = banner.title || "";
-    field("venue").value = banner.venue || "";
     field("show_date").value = banner.showDate ? toLocalDateTime(banner.showDate) : "";
     field("image").required = false;
     say("اطلاعات اجرای فعال دریافت شد. برای جایگزینی پوستر، تصویر جدید انتخاب کنید.");
