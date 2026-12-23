@@ -1,1 +1,254 @@
-<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>گالری تصاویر | طلوع</title><link rel="icon" href="assets/logo.png"><link rel="stylesheet" href="assets/css/site.css"></head><body><header><a class="brand" href="index.html"><img src="assets/logo.png" alt="">گروه فرهنگی هنری مذهبی طلوع</a><button id="menu">☰</button><nav id="nav"><a href="index.html">خانه</a><a href="actors.html">هنرمندان</a><a href="history.html">تاریخچه</a><a href="gallery.html">گالری</a><a href="plays.html">نمایشنامه‌ها</a><a href="shows.html">اجراها</a><a href="login.html">ورود اعضا</a></nav></header><main class="wrap"><div class="heading"><small>سامانهٔ طلوع</small><h1>گالری تصاویر</h1><p>قاب‌هایی از تمرین‌ها، پشت‌صحنه و اجراهای طلوع.</p></div><article class="notice"><h2>این بخش در مرحلهٔ انتقال است</h2><p>آلبوم‌ها و تصاویر به‌صورت پویا از API دریافت خواهند شد.</p><a class="btn" href="index.html">بازگشت به صفحهٔ اصلی</a></article></main><footer>گروه فرهنگی هنری مذهبی طلوع<small>روایت هنر، فرهنگ و همراهی</small></footer><script src="assets/js/site.js"></script></body></html>
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>گالری طلوع | آرشیو تصاویر</title>
+    <link href="https://cdn.jsdelivr.net/npm/vazirmatn@33.0.3/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Vazirmatn', Tahoma, sans-serif;
+        }
+        body {
+            background-color: #000000;
+            color: #ffffff;
+            min-height: 100vh;
+            padding-bottom: 60px;
+            overflow-x: hidden;
+        }
+
+        /* پس‌زمینه انیمیشنی ملایم سایبرپانک */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 50% 20%, rgba(82, 183, 136, 0.05) 0%, transparent 70%);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* هدر سایبرپانکی بالا */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 35px;
+            background: rgba(9, 14, 11, 0.95);
+            border-bottom: 1px solid rgba(82, 183, 136, 0.35);
+            box-shadow: 0 4px 25px rgba(0, 0, 0, 0.9);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            animation: slideRight 0.8s ease-out;
+        }
+        @keyframes slideRight {
+            from { opacity: 0; transform: translateX(-20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        .logo-area img {
+            width: 42px;
+            height: 42px;
+            object-fit: contain;
+            border-radius: 12px;
+            border: 1px solid #52B788;
+            background: transparent;
+            padding: 2px;
+            box-shadow: 0 0 12px rgba(82, 183, 136, 0.5);
+        }
+        .logo-area h1 {
+            font-size: 17px;
+            font-weight: 800;
+            color: #52B788;
+            text-shadow: 0 0 10px rgba(82, 183, 136, 0.6);
+            letter-spacing: 0.5px;
+        }
+        .back-btn {
+            color: #E5C583;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+            border: 1px solid rgba(229, 197, 131, 0.4);
+            padding: 7px 16px;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            animation: slideLeft 0.8s ease-out;
+        }
+        @keyframes slideLeft {
+            from { opacity: 0; transform: translateX(20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        .back-btn:hover {
+            background: #E5C583;
+            color: #000;
+            box-shadow: 0 0 15px rgba(229, 197, 131, 0.7);
+            transform: translateY(-2px);
+        }
+
+        .container {
+            max-width: 1150px;
+            margin: 40px auto;
+            padding: 0 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 35px;
+        }
+
+        /* فیلد جستجوی زنده (Live Search) با افکت فوکوس مدرن */
+        .search-box {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+            margin: 0 auto;
+            animation: fadeInDown 0.8s ease-out;
+        }
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .search-input {
+ width: 100%;
+            padding: 14px 22px;
+            background: rgba(9, 14, 11, 0.95);
+            border: 1px solid rgba(82, 183, 136, 0.4);
+            border-radius: 35px;
+            color: #fff;
+            font-size: 14px;
+            outline: none;
+            transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.6);
+        }
+        .search-input:focus {
+            border-color: #52B788;
+            box-shadow: 0 0 20px rgba(82, 183, 136, 0.4);
+            background: rgba(18, 43, 32, 0.4);
+            transform: scale(1.01);
+        }
+
+        /* گرید آلبوم‌ها با انیمیشن ورود آبشاری */
+        .albums-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+        }
+        .album-card {
+            background: rgba(9, 14, 11, 0.9);
+            border: 1px solid rgba(82, 183, 136, 0.3);
+            border-radius: 18px;
+            overflow: hidden;
+            text-decoration: none;
+            color: #fff;
+            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            opacity: 0;
+            transform: translateY(25px);
+            animation: fadeInCards 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            will-change: transform;
+        }
+
+        @keyframes fadeInCards {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .album-card:hover {
+            border-color: #52B788;
+            background: #122B20;
+            box-shadow: 0 15px 35px rgba(82, 183, 136, 0.3);
+        }
+
+        .album-cover-wrapper {
+            overflow: hidden;
+            height: 215px;
+            background: #000;
+            position: relative;
+        }
+        .album-cover {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .album-card:hover .album-cover {
+            transform: scale(1.1);
+        }
+
+        .album-info {
+            padding: 22px;
+            text-align: center;
+        }
+        .album-info h3 {
+            font-size: 16px;
+            color: #E5C583;
+            margin-bottom: 8px;
+            font-weight: 700;
+            transition: color 0.3s;
+        }
+        .album-card:hover .album-info h3 {
+            color: #52B788;
+        }
+        .album-info p {
+            font-size: 12px;
+            color: #94A3B8;
+        }
+
+        .no-album {
+            text-align: center;
+            color: #94A3B8;
+            font-size: 14px;
+            grid-column: 1 / -1;
+            padding: 60px;
+            background: rgba(9, 14, 11, 0.9);
+            border: 1px dashed rgba(82, 183, 136, 0.4);
+            border-radius: 18px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.5);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- هدر اختصاصی گالری -->
+    <header>
+        <div class="logo-area">
+            <img src="assets/images/logo.png" alt="لوگو طلوع">
+            <h1>گالری طلوع</h1>
+        </div>
+        <a href="index.html" class="back-btn">← بازگشت به خانه</a>
+    </header>
+
+    <div class="container">
+        <!-- فیلد جستجوی زنده (Live Search) -->
+        <div class="search-box">
+            <input type="text" id="searchInput" class="search-input" placeholder="🔍 جستجوی سریع در آلبوم‌ها..." oninput="filterAlbums()">
+        </div>
+
+        <div class="albums-grid" id="albumsGrid"><div class="no-album">در حال دریافت آلبوم‌ها...</div></div></div>
+    </div>
+
+    <!-- کدهای پیشرفته و بهینه‌سازی شده جاوا اسکریپت -->
+    
+
+<script>
+const API_BASE="https://tolou-app.onrender.com/api";
+function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+async function loadAlbums(){const grid=document.getElementById("albumsGrid");try{const r=await fetch(API_BASE+"/gallery/");if(!r.ok)throw Error("HTTP "+r.status);const d=await r.json();if(!d.albums?.length){grid.innerHTML='<div class="no-album">تصویری در آرشیو ثبت نشده است.</div>';return;}grid.innerHTML=d.albums.map((a,i)=>'<a href="gallery-detail.html?id='+encodeURIComponent(a.id)+'" class="album-card" style="animation-delay:'+((i+1)*100)+'ms"><div class="album-cover-wrapper">'+(a.cover?'<img src="'+esc(a.cover)+'" alt="'+esc(a.title)+'" class="album-cover" onerror="this.style.display=\'none\'">':'<div style="display:flex;align-items:center;justify-content:center;height:100%;color:#94A3B8;font-size:13px">بدون تصویر کاور</div>')+'</div><div class="album-info"><h3>'+esc(a.title)+'</h3><p>تعداد تصاویر: '+esc(a.photoCount)+'</p></div></a>').join("");document.querySelectorAll(".album-card").forEach(card=>{card.addEventListener("mousemove",e=>{const r=card.getBoundingClientRect(),x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2;card.style.transform='translateY(-8px) rotateX('+(-y/15)+'deg) rotateY('+(x/15)+'deg)'});card.addEventListener("mouseleave",()=>card.style.transform="translateY(0) rotateX(0) rotateY(0)")});}catch(e){grid.innerHTML='<div class="no-album">دریافت آلبوم‌ها ممکن نشد. لطفاً بعداً دوباره تلاش کنید.</div>';console.error(e)}}
+function filterAlbums(){const q=document.getElementById("searchInput").value.toLowerCase().trim();document.querySelectorAll(".album-card").forEach(c=>c.style.display=c.querySelector("h3").textContent.toLowerCase().includes(q)?"flex":"none")}
+loadAlbums();
+</script>
+</body>
+</html>
