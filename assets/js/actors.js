@@ -25,7 +25,7 @@
         </div><div class="fifa-card-back"><span>PLAYER PROFILE</span><h3 id="backName"></h3><p id="playerBio"></p><div class="back-seal">✦ TOLOU ✦</div><small>FAMILY • ART • STAGE</small></div>
       </article></div>
       <button class="stage-arrow stage-next" type="button" aria-label="نفر بعدی">›</button>
-      <div class="stage-hint">برای دیدن پشت کارت، کارت را لمس کن</div>
+      <button class="flip-trigger" id="flipTrigger" type="button" aria-label="چرخاندن کارت هنرمند">⟳ چرخاندن کارت</button><div class="stage-hint">برای دیدن پشت کارت، کارت را لمس کن</div>
     </div><aside class="squad-roster"><div class="roster-head"><div><small>THE CLUB</small><h3>فهرست انتخاب</h3></div><span id="rosterTotal">00</span></div><div class="roster-list" id="rosterList"></div></aside></div>
     <div class="squad-bottom"><span>✦ THE TOLOU FAMILY</span><span>یک گروه، روایت‌های بی‌شمار</span></div>`;
   root.replaceWith(shell);
@@ -45,7 +45,9 @@
   function render(){const q=query.toLocaleLowerCase();visible=players.filter(p=>(filter==="همه"||p.group===filter)&&(clean(p.name)+" "+(p.role||"")+" "+(p.group||"")+" "+(p.bio||"")).toLocaleLowerCase().includes(q));active=0;renderFilters();renderRoster();updateCard()}
   searchBox.addEventListener("input",()=>{query=searchBox.value;render()});
   $(".stage-prev").addEventListener("click",()=>select(active-1));$(".stage-next").addEventListener("click",()=>select(active+1));
-  card.addEventListener("click",()=>card.classList.toggle("flipped"));card.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();card.classList.toggle("flipped")}});
+  const flipCard=()=>{card.classList.toggle("flipped");card.setAttribute("aria-pressed",String(card.classList.contains("flipped")));};
+  card.addEventListener("click",flipCard);
+  $("flipTrigger").addEventListener("click",e=>{e.preventDefault();e.stopPropagation();flipCard();});card.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();card.classList.toggle("flipped")}});
   $(".squad-stage").addEventListener("pointermove",e=>{if(e.pointerType!=="mouse"||innerWidth<700)return;const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;card.style.transform="rotateY("+(x*13)+"deg) rotateX("+(-y*10)+"deg)"+(card.classList.contains("flipped")?" rotateY(180deg)":"")});
   $(".squad-stage").addEventListener("pointerleave",()=>{card.style.transform=card.classList.contains("flipped")?"rotateY(180deg)":"rotateY(0deg)"});
   document.addEventListener("keydown",e=>{if(!shell.isConnected||/INPUT|TEXTAREA/.test(document.activeElement.tagName))return;if(e.key==="ArrowLeft")select(active+1);if(e.key==="ArrowRight")select(active-1)});
