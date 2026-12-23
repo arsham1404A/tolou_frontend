@@ -1,1 +1,107 @@
-<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>اجراهای گذشته | طلوع</title><link rel="icon" href="assets/logo.png"><link rel="stylesheet" href="assets/css/site.css"></head><body><header><a class="brand" href="index.html"><img src="assets/logo.png" alt="">گروه فرهنگی هنری مذهبی طلوع</a><button id="menu">☰</button><nav id="nav"><a href="index.html">خانه</a><a href="actors.html">هنرمندان</a><a href="history.html">تاریخچه</a><a href="gallery.html">گالری</a><a href="plays.html">نمایشنامه‌ها</a><a href="shows.html">اجراها</a><a href="login.html">ورود اعضا</a></nav></header><main class="wrap"><div class="heading"><small>سامانهٔ طلوع</small><h1>اجراهای گذشته</h1><p>مروری بر اجراها و برنامه‌های پیشین گروه.</p></div><article class="notice"><h2>این بخش در مرحلهٔ انتقال است</h2><p>اطلاعات اجراها، پوسترها و رسانه‌های مرتبط در مرحلهٔ API متصل خواهند شد.</p><a class="btn" href="index.html">بازگشت به صفحهٔ اصلی</a></article></main><footer>گروه فرهنگی هنری مذهبی طلوع<small>روایت هنر، فرهنگ و همراهی</small></footer><script src="assets/js/site.js"></script></body></html>
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سامانه جامع تئاتر طلوع | آخرین اجراها و آرشیو</title>
+    <link href="https://cdn.jsdelivr.net/npm/vazirmatn@33.0.3/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Vazirmatn', Tahoma, sans-serif;
+        }
+        body {
+            background-color: #000000;
+            color: #ffffff;
+            min-height: 100vh;
+            padding: 30px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .container {
+            max-width: 1000px;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+        .page-title {
+            font-size: 20px;
+            color: #E5C583;
+            text-align: center;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        .shows-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+        .show-card {
+            background: #090E0B;
+            border: 1px solid rgba(82, 183, 136, 0.3);
+            border-radius: 16px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: 0.3s;
+        }
+        .show-card:hover {
+            border-color: #52B788;
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.6);
+        }
+        .show-img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+        .show-info {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .show-info h3 {
+            font-size: 16px;
+            color: #52B788;
+        }
+        .show-info p {
+            font-size: 12px;
+            color: #94A3B8;
+        }
+        .back-link {
+            color: #94A3B8;
+            text-decoration: none;
+            font-size: 13px;
+            text-align: center;
+            margin-top: 20px;
+            transition: color 0.3s;
+        }
+        .back-link:hover {
+            color: #fff;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2 class="page-title">🎬 آرشیو آخرین اجراها و تیزرها</h2>
+
+        <div class="shows-grid" id="showsGrid"><p style="text-align:center;color:#94A3B8;grid-column:1/-1">در حال دریافت آرشیو اجراها...</p></div>
+
+        <a href="index.html" class="back-link">← بازگشت به صفحه اصلی</a>
+    </div>
+
+<script>
+const API_BASE="https://tolou-app.onrender.com/api";
+function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+async function loadShows(){const grid=document.getElementById("showsGrid");try{const r=await fetch(API_BASE+"/past-shows/");if(!r.ok)throw Error("HTTP "+r.status);const d=await r.json();grid.innerHTML=d.shows?.length?d.shows.map(s=>'<div class="show-card">'+(s.image?'<img src="'+esc(s.image)+'" alt="'+esc(s.title)+'" class="show-img">':'')+'<div class="show-info"><h3>'+esc(s.title)+'</h3>'+(s.showDate?'<p>📅 تاریخ اجرا: '+new Date(s.showDate).toLocaleString("fa-IR")+'</p>':'')+'</div></div>').join(""):'<p style="text-align:center;color:#94A3B8;grid-column:1/-1">هنوز اجرایی در آرشیو ثبت نشده است.</p>'}catch(e){grid.innerHTML='<p style="text-align:center;color:#94A3B8;grid-column:1/-1">دریافت آرشیو اجراها ناموفق بود.</p>';console.error(e)}}
+loadShows();
+</script>
+</body>
+</html>
