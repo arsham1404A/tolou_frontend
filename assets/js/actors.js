@@ -116,7 +116,6 @@
   }
 
   searchBox.addEventListener("input",()=>{query=searchBox.value;render();});
-  $("stagePrev").addEventListener?.("click",()=>select(active-1));
   shell.querySelector(".stage-prev").addEventListener("click",()=>select(active-1));
   shell.querySelector(".stage-next").addEventListener("click",()=>select(active+1));
   card.addEventListener("click",()=>card.classList.toggle("flipped"));
