@@ -114,7 +114,7 @@
         }
         .back-home:hover { color: #00ff66; }
     </style>
-</head>
+<link rel="stylesheet" href="assets/css/motion.css"></head>
 <body>
 
     <h1 class="header-title">🎭 آرشیو نمایشنامه‌های گروه طلوع</h1>
@@ -132,5 +132,5 @@ function toggleTeaser(id){const p=document.getElementById("poster-"+id);if(p)p.c
 function toggleDesc(id,btn){const el=document.getElementById("full-desc-"+id);if(!el)return;const open=el.style.display==="block";el.style.display=open?"none":"block";btn.innerHTML=open?"<span>توضیحات بیشتر</span> ▼":"<span>بستن توضیحات</span> ▲"}
 loadPlays();
 </script>
-</body>
+<script src="assets/js/motion.js" defer></script></body>
 </html>
