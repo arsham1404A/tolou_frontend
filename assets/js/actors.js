@@ -15,7 +15,7 @@
   if(!players.length){root.textContent="فهرست هنرمندان خالی است.";return;}
   const clean=s=>String(s||"").replace(/^(جناب آقای|سرکار خانم|آقای|خانم)\s*/,"").trim();
   const esc=s=>String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-  let active=0,filter="همه",query="",renderToken=0,motionTimer=0;
+  let active=0,filter="همه",query="",renderToken=0,motionTimer=0,imageLoadToken=0;
   root.className="ultimate-squad";
   root.innerHTML=`
     <div class="squad-topline"><span>TOLOU • ULTIMATE SQUAD</span><span class="live-pill"><i></i> CLUB SELECTION</span></div>
@@ -42,26 +42,28 @@
   function playEntry(){
     const stage=$(".squad-stage");
     window.clearTimeout(motionTimer);
-    stage.classList.remove("actor-motion-active");
+    stage.classList.remove("actor-motion-active","actor-changing");
     void stage.offsetWidth;
-    stage.classList.add("actor-motion-active");
-    motionTimer=window.setTimeout(()=>stage.classList.remove("actor-motion-active"),2050);
+    stage.classList.add("actor-changing");
+    motionTimer=window.setTimeout(()=>stage.classList.remove("actor-changing"),360);
   }
-  function clearMotionLayers(){
-    $(".character-art").querySelectorAll(".actor-motion-layer").forEach(layer=>layer.remove());
+  function showFallback(name){
+    const img=$("playerImage"),fallback=$("playerFallback");
+    img.style.opacity="0";img.style.display="none";
+    fallback.textContent=clean(name).slice(0,1)||"؟";fallback.hidden=false;
   }
-  function buildActorMotion(src,token){
-    if(token!==renderToken||!src)return;
-    const art=$(".character-art");
-    clearMotionLayers();
-    ["actor-head-layer","actor-torso-layer"].forEach(className=>{
-      const layer=document.createElement("img");
-      layer.className="actor-motion-layer "+className;
-      layer.alt="";layer.setAttribute("aria-hidden","true");
-      layer.onload=()=>{if(token!==renderToken)layer.remove()};
-      layer.onerror=()=>layer.remove();
-      layer.src=src;art.append(layer);
-    });
+  function loadPortrait(path,token,name){
+    const img=$("playerImage"),fallback=$("playerFallback");
+    if(!path){img.onload=null;img.onerror=null;img.removeAttribute("src");showFallback(name);return;}
+    fallback.hidden=true;img.style.opacity="0";img.style.display="block";
+    const preload=new Image(),localToken=++imageLoadToken;
+    preload.onload=()=>{
+      if(token!==renderToken||localToken!==imageLoadToken)return;
+      img.onload=null;img.onerror=null;img.src=preload.src;img.alt=clean(name);
+      requestAnimationFrame(()=>{if(token===renderToken&&localToken===imageLoadToken)img.style.opacity="1";});
+    };
+    preload.onerror=()=>{if(token===renderToken&&localToken===imageLoadToken)showFallback(name);};
+    preload.src=path;
   }
   function render(){
     const rows=visible();active=Math.min(active,Math.max(0,rows.length-1));
@@ -73,7 +75,7 @@
     const list=$("rosterList");list.innerHTML="";
     rows.forEach((p,i)=>{const b=document.createElement("button");b.type="button";b.className="roster-item"+(i===active?" selected":"");const avatar=p.image?'<span class="roster-avatar roster-photo"><img loading="lazy" src="'+esc(p.image)+'" alt=""></span>':'<span class="roster-avatar roster-initial">'+esc(clean(p.name).slice(0,1))+'</span>';b.innerHTML='<span class="roster-number">'+String(i+1).padStart(2,"0")+'</span>'+avatar+'<span class="roster-copy"><b></b><small></small></span><span class="roster-chevron">‹</span>';b.querySelector("b").textContent=clean(p.name);b.querySelector("small").textContent=p.role||p.group||"عضو طلوع";b.onclick=()=>{active=i;render()};list.append(b)});
     const p=rows[active],img=$("playerImage"),fallback=$("playerFallback"),token=++renderToken;
-    clearMotionLayers();img.onload=null;img.onerror=null;img.removeAttribute("src");
+    imageLoadToken++;img.onload=null;img.onerror=null;img.style.opacity="0";img.style.display="none";img.removeAttribute("src");
     if(!p){
       $("playerName").textContent="موردی پیدا نشد";$("playerRole").textContent="فیلتر یا عبارت جست‌وجو را تغییر بده";
       $("playerBio").textContent="برای مشاهدهٔ بیوگرافی، یک هنرمند را انتخاب کنید.";
@@ -83,13 +85,7 @@
     $("playerRole").textContent=p.role||p.group||"عضو گروه طلوع";
     $("playerBio").textContent=p.bio||"بیوگرافی این هنرمند هنوز ثبت نشده است.";
     $("stageHintRole").textContent=p.group||"";
-    fallback.textContent=clean(p.name).slice(0,1);fallback.hidden=!!p.image;
-    img.style.display=p.image?"block":"none";img.alt=clean(p.name);
-    if(p.image){
-      img.onload=()=>{if(token!==renderToken)return;fallback.hidden=true;buildActorMotion(p.image,token)};
-      img.onerror=()=>{if(token!==renderToken)return;img.style.display="none";fallback.hidden=false;clearMotionLayers()};
-      img.src=p.image;
-    }
+    loadPortrait(p.image,token,p.name);
     $("squadSearch").setAttribute("aria-label","جست‌وجوی هنرمندان");playEntry();
   }
   $("squadSearch").addEventListener("input",e=>{query=e.target.value.toLowerCase();active=0;render()});
