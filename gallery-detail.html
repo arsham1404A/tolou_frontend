@@ -357,7 +357,7 @@
 </style>
 <link rel="stylesheet" href="assets/css/motion.css"></head>
 <body>
-<header><div class="logo-area"><img src="assets/images/logo_transparent.png" alt="لوگو طلوع" onerror="this.onerror=null;this.src='assets/logo.png'"><h1>گالری طلوع</h1></div><a href="gallery.html" class="back-btn">← بازگشت به آلبوم‌ها</a></header>
+<header><div class="logo-area"><img src="assets/logo.png" alt="لوگو طلوع" onerror="this.onerror=null;this.src='assets/logo.png'"><h1>گالری طلوع</h1></div><a href="gallery.html" class="back-btn">← بازگشت به آلبوم‌ها</a></header>
 <div class="container">
  <div class="album-title-box"><h2 id="albumTitle">در حال دریافت آلبوم...</h2><p id="albumDescription">تصاویر و لحظات ثبت شده این آلبوم</p></div>
  <div id="memberTools" class="tools-wrapper" style="display:none">
@@ -367,7 +367,7 @@
  <div id="pageMessage" class="msg" style="display:none"></div>
  <div class="photos-grid" id="photosGrid"><div class="no-photo">در حال بارگذاری تصاویر...</div></div>
 </div>
-<div id="lightboxModal" class="lightbox-modal" onclick="if(event.target===this)closeLightbox()"><button class="lightbox-close" type="button" aria-label="بستن" onclick="closeLightbox()">&times;</button><button class="lightbox-nav lightbox-prev" type="button" aria-label="تصویر قبلی" onclick="event.stopPropagation();changeLightbox(-1)">&#8249;</button><div class="lightbox-stage"><img class="lightbox-content" id="lightboxImg" alt="نمایش کامل تصویر"></div><button class="lightbox-nav lightbox-next" type="button" aria-label="تصویر بعدی" onclick="event.stopPropagation();changeLightbox(1)">&#8250;</button><div class="lightbox-footer"><span class="lightbox-caption" id="lightboxCaption"></span><span class="lightbox-counter" id="lightboxCounter"></span></div></div>
+<div id="lightboxModal" class="lightbox-modal" aria-hidden="true" onclick="if(event.target===this)closeLightbox()"><button class="lightbox-close" type="button" aria-label="بستن" onclick="closeLightbox()">&times;</button><button class="lightbox-nav lightbox-prev" type="button" aria-label="تصویر قبلی" onclick="event.stopPropagation();changeLightbox(-1)">&#8249;</button><div class="lightbox-stage"><img class="lightbox-content" id="lightboxImg" alt="نمایش کامل تصویر"></div><button class="lightbox-nav lightbox-next" type="button" aria-label="تصویر بعدی" onclick="event.stopPropagation();changeLightbox(1)">&#8250;</button><div class="lightbox-footer"><span class="lightbox-caption" id="lightboxCaption"></span><span class="lightbox-counter" id="lightboxCounter"></span></div></div>
 <script>
 const API_BASE="https://tolou-app.onrender.com/api";
 let albumId=null,csrfToken="",albumTitle="";
@@ -380,10 +380,11 @@ function changeLightbox(step){if(!lightboxPhotos.length)return;lightboxIndex=(li
 function closeLightbox(){document.getElementById("lightboxModal").style.display="none";document.getElementById("lightboxModal").setAttribute("aria-hidden","true");document.body.style.overflow=""}
 function renderPhotos(photos,emptyText){
  const grid=document.getElementById("photosGrid");
- lightboxPhotos=(photos||[]).filter(p=>p.image);
+ lightboxPhotos=(photos||[]).filter(photo=>photo.image);
  grid.innerHTML=lightboxPhotos.length
- ? lightboxPhotos.map((p,i)=>'<button type="button" class="photo-card" data-index="'+i+'" aria-label="نمایش تصویر '+(i+1)+'"><img src="'+esc(p.image)+'" alt="تصویر گالری '+(i+1)+'" class="photo-img" loading="lazy"></button>').join("")
+ ? lightboxPhotos.map((photo,index)=>'<button type="button" class="photo-card" data-index="'+index+'" aria-label="نمایش تصویر '+(index+1)+'"><img src="'+esc(photo.image)+'" alt="تصویر '+(index+1)+'" class="photo-img" loading="lazy"></button>').join("")
  : '<div class="no-photo">'+esc(emptyText)+'</div>';
+ grid.querySelectorAll(".photo-card").forEach(card=>card.addEventListener("click",()=>openLightbox(Number(card.dataset.index))));
 }
 document.addEventListener("keydown",e=>{if(document.getElementById("lightboxModal").style.display!=="flex")return;if(e.key==="Escape")closeLightbox();if(e.key==="ArrowLeft")changeLightbox(1);if(e.key==="ArrowRight")changeLightbox(-1)});
 const lightboxElement=document.getElementById("lightboxModal");
