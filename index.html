@@ -82,6 +82,15 @@
 .home-fixed-bar a:active{transform:translateY(-2px);color:#72f5a2}.home-fixed-bar a span{font-size:21px;line-height:1}.home-fixed-bar a small{font-size:10px;white-space:nowrap}
 body{padding-bottom:calc(78px + env(safe-area-inset-bottom))}
 @media(min-width:800px){.home-fixed-bar{max-width:680px;left:50%;right:auto;transform:translateX(-50%);bottom:14px;border:1px solid #59e68f55;border-radius:18px}.home-fixed-bar a small{font-size:11px}}
+
+/* Floating mobile dock: always visible on the home page */
+.home-fixed-bar{position:fixed;z-index:1000;left:50%;right:auto;bottom:calc(12px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(620px,calc(100% - 24px));min-height:66px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));border:1px solid rgba(89,230,143,.42);border-radius:20px;background:rgba(5,15,9,.86);box-shadow:0 12px 38px rgba(0,0,0,.48),0 0 22px rgba(69,223,137,.09);backdrop-filter:blur(20px) saturate(1.25);-webkit-backdrop-filter:blur(20px) saturate(1.25)}
+.home-fixed-bar a{border-radius:13px;padding:4px 2px;min-height:48px}
+.home-fixed-bar a:active{background:rgba(69,223,137,.12)}
+body{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
+@media(min-width:800px){.home-fixed-bar{bottom:18px;width:min(680px,calc(100% - 40px));border-radius:22px}}
+@media(max-width:380px){.home-fixed-bar{width:calc(100% - 16px);gap:0;padding-left:4px;padding-right:4px}.home-fixed-bar a small{font-size:9px}.home-fixed-bar a span{font-size:19px}}
+
 </style>
 
 <script>
