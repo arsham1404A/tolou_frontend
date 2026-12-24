@@ -66,10 +66,7 @@
       <a class="footer-logo" href="index.html">طلوع <small>گروه فرهنگی هنری مذهبی</small></a>
       <p>هنر، روایت و ایمان؛ در کنار هم روی صحنهٔ طلوع.</p>
     </div>
-    <div class="footer-links-block">
-      <span class="footer-heading">دسترسی سریع</span>
-      <nav><a href="history.html">تاریخچه</a><a href="reservation.html">رزرو اجرا</a><a href="index.html">صفحه اصلی</a><a href="support.html">کمک به گروه</a></nav>
-    </div>
+
     <div class="footer-social-block">
       <span class="footer-heading">همراه طلوع باشید</span>
       <div><a href="https://www.instagram.com/group_tolue?lqvp=Y3Z4Z3dqeWR0dXhp" target="_blank" rel="noopener">اینستاگرام ↗</a><a href="https://eitaa.com/group_tolue" target="_blank" rel="noopener">ایتا ↗</a></div>
@@ -77,6 +74,8 @@
     <div class="footer-bottomline"><span>© تمامی حقوق برای گروه طلوع محفوظ است.</span><span>روایت ادامه دارد <b>✦</b></span></div>
   </div>
 </footer>
+<nav class="fixed-menu" aria-label="منوی اصلی"><a href="index.html">⌂<span>خانه</span></a><a href="plays.html">🎭<span>نمایشنامه‌ها</span></a><a href="actors.html">♙<span>هنرمندان</span></a><a href="gallery.html">▧<span>آلبوم</span></a><a href="reservation.html">▤<span>رزرو</span></a></nav>
+<style>.fixed-menu{position:fixed;z-index:999;bottom:0;left:0;right:0;display:flex;justify-content:space-around;background:#071510ee;backdrop-filter:blur(14px);border-top:1px solid #65d89a55;padding:8px 0 calc(8px + env(safe-area-inset-bottom));direction:rtl}.fixed-menu a{display:flex;flex-direction:column;align-items:center;gap:4px;color:#d9f9e4;text-decoration:none;font-size:20px;min-width:55px}.fixed-menu a span{font-size:11px}body{padding-bottom:75px}</style>
 <script>
 const toggle=document.getElementById('navToggle'),nav=document.getElementById('topLinks');
 toggle?.addEventListener('click',()=>{const open=nav.classList.toggle('is-open');toggle.setAttribute('aria-expanded',String(open));});
