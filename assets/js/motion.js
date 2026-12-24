@@ -1,13 +1,8 @@
-(()=>{if(window.__TOLOU_MOTION__)return;window.__TOLOU_MOTION__=true;const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;document.body.classList.add("tolou-motion-ready");if(reduced)return;
-const canvas=document.createElement("canvas");canvas.id="tolou-motion-canvas";document.body.prepend(canvas);const ctx=canvas.getContext("2d");let w=0,h=0,raf=0,last=0,points=[];
-function resize(){const d=Math.min(devicePixelRatio||1,1.35);w=innerWidth;h=innerHeight;canvas.width=w*d;canvas.height=h*d;canvas.style.width=w+"px";canvas.style.height=h+"px";ctx.setTransform(d,0,0,d,0,0);points=Array.from({length:Math.min(32,Math.round(w/38))},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.5+.35,v:Math.random()*.2+.05,a:Math.random()*.27+.08,p:Math.random()*6.28}))}
-function paint(t){if(document.hidden){raf=0;return}if(t-last>40){last=t;ctx.clearRect(0,0,w,h);for(const p of points){p.y-=p.v;if(p.y<0){p.y=h;p.x=Math.random()*w}p.p+=.01;ctx.beginPath();ctx.arc(p.x+Math.sin(p.p)*5,p.y,p.r,0,Math.PI*2);ctx.fillStyle="rgba(102,245,153,"+(p.a+Math.sin(p.p)*.04)+")";ctx.fill()}}raf=requestAnimationFrame(paint)}
-resize();addEventListener("resize",resize,{passive:true});raf=requestAnimationFrame(paint);
-const cursor=document.createElement("div");cursor.className="motion-cursor-glow";document.body.append(cursor);
-addEventListener("pointermove",e=>{cursor.style.left=e.clientX+"px";cursor.style.top=e.clientY+"px";document.body.style.setProperty("--mx",e.clientX/innerWidth*100+"%");document.body.style.setProperty("--my",e.clientY/innerHeight*100+"%")},{passive:true});
-const reveal=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add("motion-visible");reveal.unobserve(e.target)}}),{threshold:.08,rootMargin:"0px 0px -25px 0px"});
-document.querySelectorAll("main section,main article,.heading,.container,.panel-card,.show-card,.play-card,.gallery-item,.actor,.quick-card,.social-card,.actors-feature,.poster-image").forEach((el,i)=>{if(!el.classList.contains("ultimate-squad")){el.dataset.motionReveal="";el.style.transitionDelay=Math.min(i%5,4)*45+"ms";reveal.observe(el)}});
-document.querySelectorAll(".panel-card,.quick-card,.social-card,.show-card,.play-card,.actor,.container,.poster-image,.actors-hero").forEach(el=>{el.dataset.motionTilt="";el.addEventListener("pointermove",e=>{if(e.pointerType==="touch"||innerWidth<700)return;const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;el.style.transform="perspective(900px) rotateY("+(x*5)+"deg) rotateX("+(-y*4)+"deg) translateY(-2px)";el.classList.add("motion-active")});el.addEventListener("pointerleave",()=>{el.style.transform="";el.classList.remove("motion-active")})});
-document.addEventListener("visibilitychange",()=>{if(document.hidden){if(raf)cancelAnimationFrame(raf);raf=0}else if(!raf){last=0;raf=requestAnimationFrame(paint)}});
-
+(()=>{if(window.__TOLOU_MOTION__)return;window.__TOLOU_MOTION__=true;
+const reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+if(reduce||!("IntersectionObserver"in window))return;
+const nodes=document.querySelectorAll("main section,main article,.heading,.container,.panel-card,.show-card,.play-card,.gallery-item,.actor,.quick-card,.social-card,.actors-feature,.poster-image");
+if(!nodes.length)return;
+const io=new IntersectionObserver(entries=>{for(const entry of entries){if(entry.isIntersecting){entry.target.classList.add("motion-visible");io.unobserve(entry.target)}}},{threshold:.04,rootMargin:"0px 0px 40px 0px"});
+nodes.forEach(node=>{if(!node.classList.contains("ultimate-squad")){node.dataset.motionReveal="";io.observe(node)}});
 })();
