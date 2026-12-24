@@ -303,7 +303,46 @@
         .lightbox-prev{right:18px}.lightbox-next{left:18px}
         .lightbox-footer{position:fixed;bottom:12px;left:0;right:0;display:flex;align-items:center;justify-content:center;gap:18px;color:#ddd;font-size:13px}
         .lightbox-counter{color:#E5C583;font-variant-numeric:tabular-nums}
-        @media(max-width:640px){.photos-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.photo-card{border-radius:7px}.lightbox-modal{padding:60px 8px 76px}.lightbox-nav{width:38px;height:48px;font-size:26px;background:#111b}.lightbox-prev{right:5px}.lightbox-next{left:5px}.lightbox-content{max-width:100%;max-height:100%}.lightbox-close{top:9px;left:9px;width:40px;height:40px}.lightbox-footer{bottom:15px}}
+        /* چیدمان الهام‌گرفته از اپ Photos آیفون: گرید تصویری بدون کارت و کپشن */
+        body{background:#000;color:#f5f5f7;padding-bottom:0}
+        header{background:rgba(18,18,20,.96);border-bottom:1px solid #252527;box-shadow:none;padding:14px max(16px,calc((100vw - 1200px)/2))}
+        .logo-area img{border:0;box-shadow:none;background:transparent}
+        .logo-area h1{color:#f5f5f7;text-shadow:none}
+        .back-btn{color:#f5f5f7;border:1px solid #3a3a3c;border-radius:20px;padding:7px 13px}
+        .back-btn:hover{background:#2c2c2e;color:#fff}
+        .container{max-width:1200px;margin:22px auto 0;padding:0 3px;gap:18px}
+        .album-title-box{text-align:right;padding:0 12px;margin:0}
+        .album-title-box h2{color:#fff;font-size:26px;font-weight:750;margin:0 0 3px}
+        .album-title-box p{color:#8e8e93;font-size:13px}
+        .photos-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;align-items:start}
+        .photo-card{position:relative;display:block;min-width:0;aspect-ratio:1/1;padding:0;margin:0;background:#111;border:0;border-radius:0;overflow:hidden;cursor:zoom-in}
+        .photo-card:hover{border:0;background:#111;transform:none;box-shadow:none}
+        .photo-img{display:block;width:100%;height:100%;object-fit:cover;border:0;transition:opacity .18s ease,transform .25s ease}
+        .photo-card:hover .photo-img{transform:scale(1.025);opacity:.92}
+        .photo-caption{display:none!important}
+        .lightbox-modal{padding:64px 76px 76px;background:rgba(0,0,0,.98);touch-action:pan-y}
+        .lightbox-content{border:0;border-radius:0;box-shadow:none}
+        .lightbox-close,.lightbox-nav{background:#242426dd;border:1px solid #ffffff25;backdrop-filter:blur(16px)}
+        .lightbox-close:hover,.lightbox-nav:hover{background:#3a3a3c;color:#fff}
+        .lightbox-caption{display:none}
+        .lightbox-footer{bottom:18px}
+        @media(max-width:900px){.photos-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+        @media(max-width:640px){
+          header{padding:10px 13px}
+          .logo-area{gap:8px}.logo-area img{width:32px;height:32px}
+          .logo-area h1{font-size:14px}.back-btn{font-size:11px;padding:6px 10px}
+          .container{margin:18px auto 0;padding:0;gap:14px}
+          .album-title-box{padding:0 14px}
+          .album-title-box h2{font-size:23px}
+          .photos-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:2px}
+          .photo-card{border-radius:0}
+          .lightbox-modal{padding:60px 8px 76px}
+          .lightbox-nav{width:38px;height:48px;font-size:26px}
+          .lightbox-prev{right:5px}.lightbox-next{left:5px}
+          .lightbox-content{max-width:100%;max-height:100%}
+          .lightbox-close{top:9px;left:9px;width:40px;height:40px}
+          .lightbox-footer{bottom:15px}
+        }
 
     </style>
 <link rel="stylesheet" href="assets/css/motion.css"></head>
@@ -336,7 +375,7 @@ lightboxElement.addEventListener("touchstart",e=>{touchStartX=e.changedTouches[0
 lightboxElement.addEventListener("touchend",e=>{const delta=e.changedTouches[0].screenX-touchStartX;if(Math.abs(delta)>45)changeLightbox(delta<0?1:-1)},{passive:true});
 async function getSession(){const r=await fetch(API_BASE+"/session/",{credentials:"include"});if(!r.ok)throw Error("وضعیت ورود قابل بررسی نیست.");return r.json()}
 async function loadPhotos(){const r=await fetch(API_BASE+"/gallery/"+albumId+"/");if(!r.ok)throw Error("دریافت تصاویر آلبوم ناموفق بود.");const d=await r.json();albumTitle=d.album.title;document.getElementById("albumTitle").textContent=albumTitle;document.title="گالری طلوع | "+albumTitle;renderPhotos(d.photos,"هنوز عکسی به این آلبوم اضافه نشده است.")}
-const localAlbums={paradise:{title:"بانوی بهشت",description:"آرشیو تصاویر اجرای نمایش بانوی بهشت",photos:[{"image":"assets/plays/paradise/IMG_20261223_032428_293.jpg","caption":"بانوی بهشت"},{"image":"assets/plays/paradise/IMG_20261223_032513_659.jpg","caption":"بانوی بهشت"},{"image":"assets/plays/paradise/IMG_20261225_010915_743.jpg","caption":"بانوی بهشت"},{"image":"assets/plays/paradise/IMG_20261225_010923_325.jpg","caption":"بانوی بهشت"},{"image":"assets/plays/paradise/IMG_20261225_010934_980.jpg","caption":"بانوی بهشت"},{"image":"assets/plays/paradise/IMG_20261225_010939_970.jpg","caption":"بانوی بهشت"},{"image":"assets/plays/paradise/IMG_20261225_010942_801.jpg","caption":"بانوی بهشت"},{"image":"assets/plays/paradise/IMG_20261225_010948_574.jpg","caption":"بانوی بهشت"},{"image":"assets/plays/paradise/IMG_20261225_010955_258.jpg","caption":"بانوی بهشت"},{"image":"assets/plays/paradise/IMG_20261225_011018_752.jpg","caption":"بانوی بهشت"},{"image":"assets/plays/paradise/IMG_20261225_011022_188.jpg","caption":"بانوی بهشت"},{"image":"assets/plays/paradise/IMG_20261225_011028_342.jpg","caption":"بانوی بهشت"},{"image":"assets/plays/paradise/IMG_20261225_011047_041.jpg","caption":"بانوی بهشت"},{"image":"assets/plays/paradise/mohammad-salehfar.jpg","caption":"بانوی بهشت"}]}};
+const localAlbums={paradise:{title:"بانوی بهشت",description:"آرشیو تصاویر اجرای نمایش بانوی بهشت",photos:[{"image":"assets/plays/paradise/IMG_20261223_032428_293.jpg","caption":""},{"image":"assets/plays/paradise/IMG_20261223_032513_659.jpg","caption":""},{"image":"assets/plays/paradise/IMG_20261225_010915_743.jpg","caption":""},{"image":"assets/plays/paradise/IMG_20261225_010923_325.jpg","caption":""},{"image":"assets/plays/paradise/IMG_20261225_010934_980.jpg","caption":""},{"image":"assets/plays/paradise/IMG_20261225_010939_970.jpg","caption":""},{"image":"assets/plays/paradise/IMG_20261225_010942_801.jpg","caption":""},{"image":"assets/plays/paradise/IMG_20261225_010948_574.jpg","caption":""},{"image":"assets/plays/paradise/IMG_20261225_010955_258.jpg","caption":""},{"image":"assets/plays/paradise/IMG_20261225_011018_752.jpg","caption":""},{"image":"assets/plays/paradise/IMG_20261225_011022_188.jpg","caption":""},{"image":"assets/plays/paradise/IMG_20261225_011028_342.jpg","caption":""},{"image":"assets/plays/paradise/IMG_20261225_011047_041.jpg","caption":""},{"image":"assets/plays/paradise/mohammad-salehfar.jpg","caption":""}]}};
 async function init(){const params=new URLSearchParams(location.search);const localKey=params.get("local");if(localKey&&localAlbums[localKey]){const album=localAlbums[localKey];albumId=null;albumTitle=album.title;document.getElementById("memberTools").style.display="none";document.getElementById("albumTitle").textContent=album.title;document.getElementById("albumDescription").textContent=album.description;document.title="گالری طلوع | "+album.title;renderPhotos(album.photos,"هنوز عکسی به این آلبوم اضافه نشده است.");return}albumId=params.get("id");if(!albumId||!/^\\d+$/.test(albumId)){renderPhotos([],"شناسهٔ آلبوم معتبر نیست.");return}try{const session=await getSession();csrfToken=session.csrfToken||"";if(session.authenticated){document.getElementById("memberTools").style.display="grid";const role=session.user?.role;if(session.user?.isSuperuser||["photographer","director_actor","general_supervisor","women_supervisor"].includes(role))document.getElementById("uploadTool").style.display="block"}await loadPhotos()}catch(e){renderPhotos([],"دریافت آلبوم ممکن نشد. لطفاً بعداً دوباره تلاش کنید.");console.error(e)}}
 document.getElementById("similarityForm").addEventListener("submit",async e=>{e.preventDefault();const btn=e.currentTarget.querySelector("button");btn.disabled=true;message("در حال جستجوی تصاویر مشابه...");try{const r=await fetch(API_BASE+"/gallery/"+albumId+"/search/",{method:"POST",body:new FormData(e.currentTarget),credentials:"include",headers:{"X-CSRFToken":csrfToken}});const d=await r.json();if(!r.ok)throw Error(d.error||"جستجو ناموفق بود.");renderPhotos(d.photos,"هیچ تصویر مشابهی در این آلبوم پیدا نشد.");message("جستجو به پایان رسید.")}catch(err){message(err.message)}finally{btn.disabled=false}});
 document.getElementById("photoUploadForm").addEventListener("submit",async e=>{e.preventDefault();const btn=e.currentTarget.querySelector("button");btn.disabled=true;message("در حال بارگذاری تصویر...");try{const r=await fetch(API_BASE+"/gallery/"+albumId+"/photos/",{method:"POST",body:new FormData(e.currentTarget),credentials:"include",headers:{"X-CSRFToken":csrfToken}});const d=await r.json();if(!r.ok)throw Error(d.error||"بارگذاری تصویر ناموفق بود.");e.currentTarget.reset();await loadPhotos();message(d.message||"تصویر اضافه شد.")}catch(err){message(err.message)}finally{btn.disabled=false}});
