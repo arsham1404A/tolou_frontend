@@ -286,6 +286,25 @@
             border: 1px solid #00ffcc;
             color: #00ffcc;
         }
+    
+        /* نمایش حرفه‌ای تصاویر آلبوم */
+        .photos-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;align-items:start}
+        .photo-card{position:relative;min-width:0;aspect-ratio:4/3;background:#080b09;border:1px solid rgba(229,197,131,.18);border-radius:10px;overflow:hidden;cursor:zoom-in}
+        .photo-card:hover{border-color:#E5C583;transform:translateY(-2px);box-shadow:0 10px 28px #0009}
+        .photo-img{display:block;width:100%;height:100%;object-fit:cover;border:0;transition:transform .35s ease}
+        .photo-card:hover .photo-img{transform:scale(1.045)}
+        .photo-caption{position:absolute;inset:auto 0 0;padding:24px 12px 10px;text-align:right;font-size:12px;color:#fff;background:linear-gradient(transparent,#000b)}
+        .lightbox-modal{padding:64px 76px 76px;background:rgba(0,0,0,.97);touch-action:pan-y}
+        .lightbox-stage{display:flex;align-items:center;justify-content:center;width:100%;height:100%;min-height:0;position:relative}
+        .lightbox-content{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;border:0;border-radius:3px;box-shadow:0 12px 55px #000;user-select:none;-webkit-user-drag:none}
+        .lightbox-close{position:fixed;top:14px;left:22px;z-index:3;width:44px;height:44px;border:1px solid #ffffff35;border-radius:50%;background:#151515;color:#fff;font-size:28px;line-height:1;display:grid;place-items:center}
+        .lightbox-nav{position:fixed;top:50%;transform:translateY(-50%);z-index:3;width:48px;height:58px;border:1px solid #ffffff35;border-radius:12px;background:#151515c9;color:#fff;font-size:32px;cursor:pointer}
+        .lightbox-nav:hover,.lightbox-close:hover{background:#E5C583;color:#111}
+        .lightbox-prev{right:18px}.lightbox-next{left:18px}
+        .lightbox-footer{position:fixed;bottom:12px;left:0;right:0;display:flex;align-items:center;justify-content:center;gap:18px;color:#ddd;font-size:13px}
+        .lightbox-counter{color:#E5C583;font-variant-numeric:tabular-nums}
+        @media(max-width:640px){.photos-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.photo-card{border-radius:7px}.lightbox-modal{padding:60px 8px 76px}.lightbox-nav{width:38px;height:48px;font-size:26px;background:#111b}.lightbox-prev{right:5px}.lightbox-next{left:5px}.lightbox-content{max-width:100%;max-height:100%}.lightbox-close{top:9px;left:9px;width:40px;height:40px}.lightbox-footer{bottom:15px}}
+
     </style>
 <link rel="stylesheet" href="assets/css/motion.css"></head>
 <body>
@@ -299,15 +318,22 @@
  <div id="pageMessage" class="msg" style="display:none"></div>
  <div class="photos-grid" id="photosGrid"><div class="no-photo">در حال بارگذاری تصاویر...</div></div>
 </div>
-<div id="lightboxModal" class="lightbox-modal" onclick="closeLightbox()"><span class="lightbox-close">&times;</span><img class="lightbox-content" id="lightboxImg"><div class="lightbox-caption" id="lightboxCaption"></div></div>
+<div id="lightboxModal" class="lightbox-modal" onclick="if(event.target===this)closeLightbox()"><button class="lightbox-close" type="button" aria-label="بستن" onclick="closeLightbox()">&times;</button><button class="lightbox-nav lightbox-prev" type="button" aria-label="تصویر قبلی" onclick="event.stopPropagation();changeLightbox(-1)">&#8249;</button><div class="lightbox-stage"><img class="lightbox-content" id="lightboxImg" alt="نمایش کامل تصویر"></div><button class="lightbox-nav lightbox-next" type="button" aria-label="تصویر بعدی" onclick="event.stopPropagation();changeLightbox(1)">&#8250;</button><div class="lightbox-footer"><span class="lightbox-caption" id="lightboxCaption"></span><span class="lightbox-counter" id="lightboxCounter"></span></div></div>
 <script>
 const API_BASE="https://tolou-app.onrender.com/api";
 let albumId=null,csrfToken="",albumTitle="";
 function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function message(t){const el=document.getElementById("pageMessage");el.style.display="block";el.textContent=t}
-function openLightbox(src,caption){document.getElementById("lightboxModal").style.display="flex";document.getElementById("lightboxImg").src=src;document.getElementById("lightboxCaption").textContent=caption||""}
-function closeLightbox(){document.getElementById("lightboxModal").style.display="none"}
-function renderPhotos(photos,emptyText){const grid=document.getElementById("photosGrid");grid.innerHTML=photos?.length?photos.map(p=>'<div class="photo-card" data-src="'+esc(p.image)+'" data-caption="'+esc(p.caption||albumTitle)+'">'+(p.image?'<img src="'+esc(p.image)+'" alt="تصویر گالری" class="photo-img">':'')+(p.caption?'<div class="photo-caption">'+esc(p.caption)+'</div>':'')+'</div>').join(""):'<div class="no-photo">'+esc(emptyText)+'</div>';grid.querySelectorAll(".photo-card").forEach(card=>card.addEventListener("click",()=>openLightbox(card.dataset.src,card.dataset.caption)))}
+let lightboxPhotos=[],lightboxIndex=0,touchStartX=0;
+function paintLightbox(){const p=lightboxPhotos[lightboxIndex];if(!p)return;const img=document.getElementById("lightboxImg");img.src=p.image;img.alt=p.caption||albumTitle;document.getElementById("lightboxCaption").textContent=p.caption||albumTitle;document.getElementById("lightboxCounter").textContent=(lightboxIndex+1)+" / "+lightboxPhotos.length}
+function openLightbox(index){lightboxIndex=index;paintLightbox();document.getElementById("lightboxModal").style.display="flex";document.body.style.overflow="hidden"}
+function changeLightbox(step){if(!lightboxPhotos.length)return;lightboxIndex=(lightboxIndex+step+lightboxPhotos.length)%lightboxPhotos.length;paintLightbox()}
+function closeLightbox(){document.getElementById("lightboxModal").style.display="none";document.body.style.overflow=""}
+function renderPhotos(photos,emptyText){const grid=document.getElementById("photosGrid");lightboxPhotos=(photos||[]).filter(p=>p.image);grid.innerHTML=lightboxPhotos.length?lightboxPhotos.map((p,i)=>'<button type="button" class="photo-card" data-index="'+i+'" aria-label="نمایش تصویر '+(i+1)+'"><img src="'+esc(p.image)+'" alt="'+esc(p.caption||albumTitle||"تصویر گالری")+'" class="photo-img" loading="lazy">'+(p.caption?'<span class="photo-caption">'+esc(p.caption)+'</span>':'')+'</button>').join(""):'<div class="no-photo">'+esc(emptyText)+'</div>';grid.querySelectorAll(".photo-card").forEach(card=>card.addEventListener("click",()=>openLightbox(Number(card.dataset.index))))}
+document.addEventListener("keydown",e=>{if(document.getElementById("lightboxModal").style.display!=="flex")return;if(e.key==="Escape")closeLightbox();if(e.key==="ArrowLeft")changeLightbox(1);if(e.key==="ArrowRight")changeLightbox(-1)});
+const lightboxElement=document.getElementById("lightboxModal");
+lightboxElement.addEventListener("touchstart",e=>{touchStartX=e.changedTouches[0].screenX},{passive:true});
+lightboxElement.addEventListener("touchend",e=>{const delta=e.changedTouches[0].screenX-touchStartX;if(Math.abs(delta)>45)changeLightbox(delta<0?1:-1)},{passive:true});
 async function getSession(){const r=await fetch(API_BASE+"/session/",{credentials:"include"});if(!r.ok)throw Error("وضعیت ورود قابل بررسی نیست.");return r.json()}
 async function loadPhotos(){const r=await fetch(API_BASE+"/gallery/"+albumId+"/");if(!r.ok)throw Error("دریافت تصاویر آلبوم ناموفق بود.");const d=await r.json();albumTitle=d.album.title;document.getElementById("albumTitle").textContent=albumTitle;document.title="گالری طلوع | "+albumTitle;renderPhotos(d.photos,"هنوز عکسی به این آلبوم اضافه نشده است.")}
 const localAlbums={paradise:{title:"بانوی بهشت",description:"آرشیو تصاویر اجرای نمایش بانوی بهشت",photos:[{"image":"assets/plays/paradise/IMG_20261223_032428_293.jpg","caption":"بانوی بهشت"},{"image":"assets/plays/paradise/IMG_20261223_032513_659.jpg","caption":"بانوی بهشت"},{"image":"assets/plays/paradise/IMG_20261225_010915_743.jpg","caption":"بانوی بهشت"},{"image":"assets/plays/paradise/IMG_20261225_010923_325.jpg","caption":"بانوی بهشت"},{"image":"assets/plays/paradise/IMG_20261225_010934_980.jpg","caption":"بانوی بهشت"},{"image":"assets/plays/paradise/IMG_20261225_010939_970.jpg","caption":"بانوی بهشت"},{"image":"assets/plays/paradise/IMG_20261225_010942_801.jpg","caption":"بانوی بهشت"},{"image":"assets/plays/paradise/IMG_20261225_010948_574.jpg","caption":"بانوی بهشت"},{"image":"assets/plays/paradise/IMG_20261225_010955_258.jpg","caption":"بانوی بهشت"},{"image":"assets/plays/paradise/IMG_20261225_011018_752.jpg","caption":"بانوی بهشت"},{"image":"assets/plays/paradise/IMG_20261225_011022_188.jpg","caption":"بانوی بهشت"},{"image":"assets/plays/paradise/IMG_20261225_011028_342.jpg","caption":"بانوی بهشت"},{"image":"assets/plays/paradise/IMG_20261225_011047_041.jpg","caption":"بانوی بهشت"},{"image":"assets/plays/paradise/mohammad-salehfar.jpg","caption":"بانوی بهشت"}]}};
@@ -315,7 +341,7 @@ async function init(){const params=new URLSearchParams(location.search);const lo
 document.getElementById("similarityForm").addEventListener("submit",async e=>{e.preventDefault();const btn=e.currentTarget.querySelector("button");btn.disabled=true;message("در حال جستجوی تصاویر مشابه...");try{const r=await fetch(API_BASE+"/gallery/"+albumId+"/search/",{method:"POST",body:new FormData(e.currentTarget),credentials:"include",headers:{"X-CSRFToken":csrfToken}});const d=await r.json();if(!r.ok)throw Error(d.error||"جستجو ناموفق بود.");renderPhotos(d.photos,"هیچ تصویر مشابهی در این آلبوم پیدا نشد.");message("جستجو به پایان رسید.")}catch(err){message(err.message)}finally{btn.disabled=false}});
 document.getElementById("photoUploadForm").addEventListener("submit",async e=>{e.preventDefault();const btn=e.currentTarget.querySelector("button");btn.disabled=true;message("در حال بارگذاری تصویر...");try{const r=await fetch(API_BASE+"/gallery/"+albumId+"/photos/",{method:"POST",body:new FormData(e.currentTarget),credentials:"include",headers:{"X-CSRFToken":csrfToken}});const d=await r.json();if(!r.ok)throw Error(d.error||"بارگذاری تصویر ناموفق بود.");e.currentTarget.reset();await loadPhotos();message(d.message||"تصویر اضافه شد.")}catch(err){message(err.message)}finally{btn.disabled=false}});
 document.getElementById("resetPhotos").addEventListener("click",async()=>{try{await loadPhotos();document.getElementById("pageMessage").style.display="none"}catch(e){message(e.message)}});
-document.addEventListener("keydown",e=>{if(e.key==="Escape")closeLightbox()});init();
+init();
 </script>
 <script src="assets/js/motion.js" defer></script></body>
 </html>
