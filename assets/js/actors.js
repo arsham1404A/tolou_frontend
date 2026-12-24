@@ -18,23 +18,23 @@
   let active=0,filter="همه",query="",renderToken=0,motionTimer=0,imageLoadToken=0;
   root.className="ultimate-squad";
   root.innerHTML=`
-    <div class="squad-topline"><span>TOLOU • ULTIMATE SQUAD</span><span class="live-pill"><i></i> CLUB SELECTION</span></div>
+    <div class="squad-topline"><span>گروه فرهنگی هنری مذهبی طلوع</span><span class="live-pill"><i></i> انتخاب هنرمند</span></div>
     <div class="squad-heading"><div><small>مدیریت هنرمندان و عوامل</small><h2>ترکیب ستارگان طلوع</h2><p>هنرمند را انتخاب کن؛ کارت را بچرخان و جزئیات نقش و سوابقش را ببین.</p></div><div class="squad-count"><b id="squadNumber">00</b><span>هنرمند</span></div></div>
     <div class="squad-toolbar"><div class="squad-filters" id="squadFilters"></div><label class="squad-search"><span>⌕</span><input id="squadSearch" placeholder="نام، نقش یا گروه..." autocomplete="off"></label></div>
     <div class="squad-layout"><div class="squad-stage">
       <div class="stage-grid"></div><div class="stage-orbit orbit-a"></div><div class="stage-orbit orbit-b"></div>
-      <div class="stage-label"><span>CHARACTER SELECT</span><span id="stageIndex"></span></div>
+      <div class="stage-label"><span>انتخاب شخصیت</span><span id="stageIndex"></span></div>
       <button class="stage-arrow stage-prev" type="button" aria-label="نفر قبلی">‹</button>
       <div class="character-platform"><i></i><i></i><i></i></div>
       <div class="character-entry" id="characterEntry">
         <div class="character-aura"></div><div class="character-art"><img id="playerImage" alt=""><span id="playerFallback" hidden>؟</span></div>
-        <div class="character-nameplate"><small id="playerGroup">TOLOU TEAM</small><h2 id="playerName"></h2><p id="playerRole"></p></div>
+        <div class="character-nameplate"><small id="playerGroup">گروه طلوع</small><h2 id="playerName"></h2><p id="playerRole"></p></div>
       </div>
       <button class="stage-arrow stage-next" type="button" aria-label="نفر بعدی">›</button>
-      <div class="stage-hint">CHARACTER LOCKED IN <span id="stageHintRole"></span></div>
-    </div><aside class="squad-roster"><div class="roster-head"><div><small>THE CLUB</small><h3>فهرست انتخاب</h3></div><span id="rosterTotal">00</span></div><div class="roster-list" id="rosterList"></div></aside></div>
-    <section class="actor-bio-panel"><div class="actor-bio-heading"><small>ARTIST PROFILE</small><h3>بیوگرافی هنرمند</h3></div><p id="playerBio">برای مشاهدهٔ سوابق، یک هنرمند را انتخاب کنید.</p></section>
-    <div class="squad-bottom"><span>✦ THE TOLOU FAMILY</span><span>یک گروه، روایت‌های بی‌شمار</span></div>`;
+      <div class="stage-hint">هنرمند منتخب <span id="stageHintRole"></span></div>
+    </div><aside class="squad-roster"><div class="roster-head"><div><small>گروه طلوع</small><h3>فهرست انتخاب</h3></div><span id="rosterTotal">00</span></div><div class="roster-list" id="rosterList"></div></aside></div>
+    <section class="actor-bio-panel"><div class="actor-bio-heading"><small>معرفی هنرمند</small><h3>بیوگرافی هنرمند</h3></div><p id="playerBio">برای مشاهدهٔ سوابق، یک هنرمند را انتخاب کنید.</p></section>
+    <div class="squad-bottom"><span>✦ خانواده طلوع</span><span>یک گروه، روایت‌های بی‌شمار</span></div>`;
   search.hidden=true;count.hidden=true;
   const $=selector=>root.querySelector(selector.startsWith("#")||selector.startsWith(".")?selector:"#"+selector);
   const filters=["همه",...new Set(players.map(p=>p.group).filter(Boolean))];
@@ -81,7 +81,7 @@
       $("playerBio").textContent="برای مشاهدهٔ بیوگرافی، یک هنرمند را انتخاب کنید.";
       img.style.display="none";fallback.hidden=true;return;
     }
-    $("playerName").textContent=clean(p.name);$("playerGroup").textContent=p.group||"TOLOU TEAM";
+    $("playerName").textContent=clean(p.name);$("playerGroup").textContent=p.group||"گروه طلوع";
     $("playerRole").textContent=p.role||p.group||"عضو گروه طلوع";
     $("playerBio").textContent=p.bio||"بیوگرافی این هنرمند هنوز ثبت نشده است.";
     $("stageHintRole").textContent=p.group||"";
