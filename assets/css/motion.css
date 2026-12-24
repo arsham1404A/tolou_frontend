@@ -262,3 +262,11 @@ body>.topbar{z-index:8}
 @media(prefers-reduced-motion:reduce){
  .ultimate-squad *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
+
+/* تصویر بالاتر، متن مستقل و ثابت */
+.ultimate-squad .character-art{bottom:clamp(72px,14%,125px);contain:layout paint}
+.ultimate-squad .character-art #playerImage{object-position:center bottom;backface-visibility:hidden;transform:translateZ(0);transition:opacity .2s ease}
+.ultimate-squad .character-nameplate{z-index:5;pointer-events:none;background:linear-gradient(transparent,rgba(0,0,0,.92));padding-top:22px}
+.ultimate-squad .roster-avatar img{object-fit:cover;object-position:center 25%}
+.ultimate-squad .squad-stage{contain:layout paint;isolation:isolate}
+@media(max-width:600px){.ultimate-squad .character-art{bottom:90px}}
