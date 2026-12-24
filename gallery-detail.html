@@ -344,10 +344,20 @@
           .lightbox-footer{bottom:15px}
         }
 
-    </style>
+    
+        /* Full-screen image viewer override */
+        .lightbox-modal{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;height:100dvh!important;z-index:2147483000!important;display:none;align-items:center;justify-content:center;overflow:hidden;padding:0!important;background:rgba(0,0,0,.98)!important}
+        .lightbox-modal[aria-hidden="false"]{display:flex!important}
+        .lightbox-stage{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;display:flex!important;align-items:center!important;justify-content:center!important;padding:54px 58px!important}
+        .lightbox-content{display:block!important;width:auto!important;height:auto!important;max-width:100%!important;max-height:100%!important;object-fit:contain!important;border:0!important;border-radius:0!important}
+        .lightbox-caption,.photo-caption{display:none!important}
+        .lightbox-footer{pointer-events:none}
+        @media(max-width:640px){.lightbox-stage{padding:52px 42px!important}.lightbox-content{max-width:100%!important;max-height:100%!important}}
+
+</style>
 <link rel="stylesheet" href="assets/css/motion.css"></head>
 <body>
-<header><div class="logo-area"><img src="assets/images/logo.png" alt="لوگو طلوع"><h1>گالری طلوع</h1></div><a href="gallery.html" class="back-btn">← بازگشت به آلبوم‌ها</a></header>
+<header><div class="logo-area"><img src="assets/images/logo_transparent.png" alt="لوگو طلوع" onerror="this.onerror=null;this.src='assets/logo.png'"><h1>گالری طلوع</h1></div><a href="gallery.html" class="back-btn">← بازگشت به آلبوم‌ها</a></header>
 <div class="container">
  <div class="album-title-box"><h2 id="albumTitle">در حال دریافت آلبوم...</h2><p id="albumDescription">تصاویر و لحظات ثبت شده این آلبوم</p></div>
  <div id="memberTools" class="tools-wrapper" style="display:none">
@@ -364,11 +374,17 @@ let albumId=null,csrfToken="",albumTitle="";
 function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function message(t){const el=document.getElementById("pageMessage");el.style.display="block";el.textContent=t}
 let lightboxPhotos=[],lightboxIndex=0,touchStartX=0;
-function paintLightbox(){const p=lightboxPhotos[lightboxIndex];if(!p)return;const img=document.getElementById("lightboxImg");img.src=p.image;img.alt=p.caption||albumTitle;document.getElementById("lightboxCaption").textContent=p.caption||albumTitle;document.getElementById("lightboxCounter").textContent=(lightboxIndex+1)+" / "+lightboxPhotos.length}
-function openLightbox(index){lightboxIndex=index;paintLightbox();document.getElementById("lightboxModal").style.display="flex";document.body.style.overflow="hidden"}
+function paintLightbox(){const p=lightboxPhotos[lightboxIndex];if(!p)return;const img=document.getElementById("lightboxImg");img.src=p.image;img.alt=p.caption||albumTitle;document.getElementById("lightboxCaption").textContent="";document.getElementById("lightboxCounter").textContent=(lightboxIndex+1)+" / "+lightboxPhotos.length}
+function openLightbox(index){lightboxIndex=index;paintLightbox();document.getElementById("lightboxModal").style.display="flex";document.getElementById("lightboxModal").setAttribute("aria-hidden","false");document.body.style.overflow="hidden"}
 function changeLightbox(step){if(!lightboxPhotos.length)return;lightboxIndex=(lightboxIndex+step+lightboxPhotos.length)%lightboxPhotos.length;paintLightbox()}
-function closeLightbox(){document.getElementById("lightboxModal").style.display="none";document.body.style.overflow=""}
-function renderPhotos(photos,emptyText){const grid=document.getElementById("photosGrid");lightboxPhotos=(photos||[]).filter(p=>p.image);grid.innerHTML=lightboxPhotos.length?lightboxPhotos.map((p,i)=>'<button type="button" class="photo-card" data-index="'+i+'" aria-label="نمایش تصویر '+(i+1)+'"><img src="'+esc(p.image)+'" alt="'+esc(p.caption||albumTitle||"تصویر گالری")+'" class="photo-img" loading="lazy">'+(p.caption?'<span class="photo-caption">'+esc(p.caption)+'</span>':'')+'</button>').join(""):'<div class="no-photo">'+esc(emptyText)+'</div>';grid.querySelectorAll(".photo-card").forEach(card=>card.addEventListener("click",()=>openLightbox(Number(card.dataset.index))))}
+function closeLightbox(){document.getElementById("lightboxModal").style.display="none";document.getElementById("lightboxModal").setAttribute("aria-hidden","true");document.body.style.overflow=""}
+function renderPhotos(photos,emptyText){
+ const grid=document.getElementById("photosGrid");
+ lightboxPhotos=(photos||[]).filter(p=>p.image);
+ grid.innerHTML=lightboxPhotos.length
+ ? lightboxPhotos.map((p,i)=>'<button type="button" class="photo-card" data-index="'+i+'" aria-label="نمایش تصویر '+(i+1)+'"><img src="'+esc(p.image)+'" alt="تصویر گالری '+(i+1)+'" class="photo-img" loading="lazy"></button>').join("")
+ : '<div class="no-photo">'+esc(emptyText)+'</div>';
+}
 document.addEventListener("keydown",e=>{if(document.getElementById("lightboxModal").style.display!=="flex")return;if(e.key==="Escape")closeLightbox();if(e.key==="ArrowLeft")changeLightbox(1);if(e.key==="ArrowRight")changeLightbox(-1)});
 const lightboxElement=document.getElementById("lightboxModal");
 lightboxElement.addEventListener("touchstart",e=>{touchStartX=e.changedTouches[0].screenX},{passive:true});
