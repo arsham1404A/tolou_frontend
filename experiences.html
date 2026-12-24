@@ -14,6 +14,48 @@ body{background:radial-gradient(ellipse at 50% 0,#123d26 0,transparent 45%),#080
 const API="https://tolou-app.onrender.com/api",form=document.getElementById("experienceForm"),msg=document.getElementById("expMessage"),feed=document.getElementById("experienceFeed");
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 async function loadFeed(){try{const r=await fetch(API+"/experiences/",{cache:"no-store"}),d=await r.json();if(!r.ok)throw Error();feed.innerHTML=d.items?.length?d.items.map(x=>'<article class="exp-post"><img loading="lazy" src="'+esc(x.image)+'" alt="عکس اجرای طلوع"><div><b>'+esc(x.name)+'</b><p>'+esc(x.experience)+'</p></div></article>').join(""):'<div class="exp-empty">هنوز تجربه‌ای منتشر نشده است. اولین روایت را ثبت کنید.</div>'}catch{feed.innerHTML='<div class="exp-empty">دریافت روایت‌ها ممکن نشد؛ بعداً دوباره تلاش کنید.</div>'}}
-form.addEventListener("submit",async e=>{e.preventDefault();const button=form.querySelector("button"),file=form.elements.image.files[0];if(!file||file.size>8*1024*1024){msg.textContent="لطفاً یک عکس معتبر حداکثر ۸ مگابایت انتخاب کنید.";return}button.disabled=true;msg.textContent="در حال ارسال…";const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),45000);try{const r=await fetch(API+"/experiences/create/",{method:"POST",body:new FormData(form),signal:controller.signal});let d={};try{d=await r.json()}catch{}if(!r.ok)throw Error(d.error||("ارسال انجام نشد (کد "+r.status+")."));form.reset();msg.textContent=d.message||"تجربه ثبت شد و پس از بررسی مدیر منتشر می‌شود.";await loadFeed()}catch(err){msg.textContent=err.name==="AbortError"?"پاسخ سرور بیش از ۴۵ ثانیه طول کشید. احتمالاً سرور بیدارشدن یا ذخیره عکس را کامل نکرد؛ دوباره تلاش کن.":"ارسال به سرور نرسید یا اتصال قطع شد. اینترنت را بررسی کن و دوباره تلاش کن."}finally{clearTimeout(timeout);button.disabled=false}});
+async function optimizePhoto(file){
+  if(!file || !file.type.startsWith("image/") || !("createImageBitmap" in window)) return file;
+  let bitmap;
+  try{bitmap=await createImageBitmap(file)}catch{return file}
+  try{
+    const maxSide=1600,scale=Math.min(1,maxSide/Math.max(bitmap.width,bitmap.height));
+    const width=Math.max(1,Math.round(bitmap.width*scale)),height=Math.max(1,Math.round(bitmap.height*scale));
+    const canvas=document.createElement("canvas");canvas.width=width;canvas.height=height;
+    const context=canvas.getContext("2d",{alpha:false});context.drawImage(bitmap,0,0,width,height);
+    const blob=await new Promise(resolve=>canvas.toBlob(resolve,"image/jpeg",.82));
+    if(!blob || blob.size>=file.size) return file;
+    const base=(file.name||"experience").replace(/\.[^.]+$/,"");
+    return new File([blob],base+".jpg",{type:"image/jpeg",lastModified:Date.now()});
+  }finally{bitmap.close?.()}
+}
+form.addEventListener("submit",async e=>{
+  e.preventDefault();
+  const button=form.querySelector("button"),originalFile=form.elements.image.files[0];
+  if(!originalFile || originalFile.size>8*1024*1024){msg.textContent="لطفاً یک عکس معتبر حداکثر ۸ مگابایت انتخاب کنید.";return}
+  button.disabled=true;msg.textContent="در حال آماده‌سازی عکس…";
+  const controller=new AbortController();let timedOut=false;
+  const timeout=setTimeout(()=>{timedOut=true;controller.abort()},120000);
+  const slowNotice=setTimeout(()=>{msg.textContent="سرور در حال پاسخ‌گویی است؛ به‌دلیل احتمال خواب بودن سرور ممکن است کمی بیشتر طول بکشد. صفحه را نبندید."},18000);
+  try{
+    const optimized=await optimizePhoto(originalFile);
+    const data=new FormData(form);data.set("image",optimized,optimized.name||originalFile.name);
+    msg.textContent=optimized.size<originalFile.size?"عکس بهینه شد؛ در حال ارسال…":"در حال ارسال تجربه…";
+    const r=await fetch(API+"/experiences/create/",{method:"POST",body:data,signal:controller.signal});
+    let result={};try{result=await r.json()}catch{}
+    if(!r.ok)throw new Error(result.error||("ارسال انجام نشد (کد "+r.status+")."));
+    form.reset();
+    msg.textContent=(result.message||"تجربه ثبت شد و پس از بررسی مدیر منتشر می‌شود.")+(result.id?" کد پیگیری: "+result.id:"");
+    await loadFeed();
+  }catch(err){
+    if(timedOut || err.name==="AbortError"){
+      msg.textContent="پاسخ سرور در مهلت مقرر نرسید. ممکن است ثبت انجام شده باشد؛ برای جلوگیری از ثبت تکراری، فعلاً دوباره ارسال نکنید و ابتدا پنل مدیریت را بررسی کنید.";
+    }else if(err.message){
+      msg.textContent=err.message+" اطلاعات فرم پاک نشده است.";
+    }else{
+      msg.textContent="ارتباط با سرور قطع شد؛ ممکن است درخواست ثبت شده باشد. پیش از ارسال دوباره، پنل مدیریت را بررسی کنید.";
+    }
+  }finally{clearTimeout(timeout);clearTimeout(slowNotice);button.disabled=false}
+});
 loadFeed();
 </script></body></html>
