@@ -270,3 +270,14 @@ body>.topbar{z-index:8}
 .ultimate-squad .roster-avatar img{object-fit:cover;object-position:center 25%}
 .ultimate-squad .squad-stage{contain:layout paint;isolation:isolate}
 @media(max-width:600px){.ultimate-squad .character-art{bottom:90px}}
+
+
+/* Performance-first motion defaults */
+html{scroll-behavior:smooth}
+body{perspective:none!important;transform-style:flat!important}
+#tolou-motion-canvas,.motion-cursor-glow{display:none!important}
+[data-motion-reveal]{opacity:0;transform:translateY(12px);filter:none;transition:opacity .34s ease,transform .34s ease}
+[data-motion-reveal].motion-visible{opacity:1;transform:none;filter:none}
+[data-motion-tilt]{will-change:auto;transform:none!important}
+@media(max-width:700px){[data-motion-reveal]{transform:translateY(8px);transition-duration:.28s}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}[data-motion-reveal]{opacity:1;transform:none;transition:none}}
