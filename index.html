@@ -75,6 +75,14 @@
     <div class="footer-bottomline"><span>© تمامی حقوق برای گروه طلوع محفوظ است.</span><span>روایت ادامه دارد <b>✦</b></span></div>
   </div>
 </footer>
+<nav class="home-fixed-bar" aria-label="دسترسی اصلی"><a href="index.html"><span>⌂</span><small>خانه</small></a><a href="plays.html"><span>🎭</span><small>نمایشنامه‌ها</small></a><a href="actors.html"><span>♙</span><small>هنرمندان</small></a><a href="gallery.html"><span>▧</span><small>آلبوم</small></a><a href="experiences.html"><span>✦</span><small>تجربه‌ها</small></a></nav>
+<style>
+.home-fixed-bar{position:fixed;z-index:1000;inset:auto 0 0;display:flex;justify-content:space-around;align-items:center;min-height:64px;padding:7px 8px calc(7px + env(safe-area-inset-bottom));background:rgba(5,15,9,.94);border-top:1px solid rgba(89,230,143,.35);box-shadow:0 -12px 35px #0008;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);direction:rtl}
+.home-fixed-bar a{min-width:0;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:#d9f9e4;text-decoration:none;transition:color .2s,transform .2s}
+.home-fixed-bar a:active{transform:translateY(-2px);color:#72f5a2}.home-fixed-bar a span{font-size:21px;line-height:1}.home-fixed-bar a small{font-size:10px;white-space:nowrap}
+body{padding-bottom:calc(78px + env(safe-area-inset-bottom))}
+@media(min-width:800px){.home-fixed-bar{max-width:680px;left:50%;right:auto;transform:translateX(-50%);bottom:14px;border:1px solid #59e68f55;border-radius:18px}.home-fixed-bar a small{font-size:11px}}
+</style>
 
 <script>
 const toggle=document.getElementById('navToggle'),nav=document.getElementById('topLinks');
