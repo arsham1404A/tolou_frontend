@@ -5,11 +5,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>آرشیو نمایشنامه‌ها | گروه تئاتر طلوع</title>
+    <link rel="icon" type="image/png" href="assets/images/logo_transparent.png">
     <link href="https://cdn.jsdelivr.net/npm/vazirmatn@33.0.3/Vazirmatn-font-face.css" rel="stylesheet" />
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Vazirmatn', sans-serif; }
         body { background: #050907; color: #fff; min-height: 100vh; padding: 40px 20px; }
         
+        .plays-brand{max-width:850px;margin:0 auto 24px;text-align:center}.plays-brand a{display:inline-flex;align-items:center;gap:12px;color:#eaffef;text-decoration:none;font-weight:700}.plays-brand img{width:54px;height:54px;object-fit:contain;border-radius:50%;filter:drop-shadow(0 0 10px #00ff6655)}
         .header-title { text-align: center; color: #00ff66; margin-bottom: 40px; text-shadow: 0 0 10px rgba(0,255,102,0.4); }
         .plays-container { max-width: 850px; margin: 0 auto; display: flex; flex-direction: column; gap: 40px; }
         
@@ -117,7 +119,7 @@
 <link rel="stylesheet" href="assets/css/motion.css"></head>
 <body>
 
-    <h1 class="header-title">🎭 آرشیو نمایشنامه‌های گروه طلوع</h1>
+    <header class="plays-brand"><a href="index.html"><img src="assets/images/logo_transparent.png" alt="لوگوی گروه طلوع"><span>گروه فرهنگی هنری مذهبی طلوع</span></a></header><h1 class="header-title">🎭 آرشیو نمایشنامه‌های گروه طلوع</h1>
 
     <div class="plays-container" id="playsContainer"><p style="text-align:center;color:#888;padding:40px">در حال دریافت آرشیو نمایشنامه‌ها...</p></div>
 
@@ -136,11 +138,13 @@ const curated=[
 ["فزت","از آغاز زندگی تا شهادت امیرالمؤمنین علیه‌السلام؛ روایتی از یک عمر عدالت و ایمان.","«فُزت» روایتی نمایشی از زندگی امیرالمؤمنین، امام علی علیه‌السلام است؛ از آغاز زندگی و دوران همراهی با پیامبر اکرم صلی‌الله‌علیه‌وآله تا رخدادهای مهم سال‌های پس از رحلت پیامبر و سرانجام شهادت آن حضرت. این اثر تلاش می‌کند بخش‌هایی از زندگی پربرکت ایشان را در قالب صحنه‌هایی پیوسته بازنمایی کند و مخاطب را با فرازهایی از تاریخ صدر اسلام، مسئولیت‌های دشوار، عدالت‌خواهی، دانش، شجاعت و مظلومیت آن امام همراه سازد. عنوان «فزت» یادآور نگاه عمیق آن حضرت به رستگاری است؛ نگاهی که معنای پیروزی را فراتر از کامیابی ظاهری می‌برد و آن را در وفاداری به حق و انجام مسئولیت الهی جست‌وجو می‌کند. نمایش با مرور این مسیر زندگی، مخاطب را به تأمل درباره سیره و میراث شخصیتی دعوت می‌کند که عدالت و حقیقت‌جویی از برجسته‌ترین نشانه‌های نام اوست."],
 ["روایت عشق","روایتی مستقل با نگاهی تازه به حماسه کربلا و همان جهان نمایشی مجموعه «آیینه در غبار».","«روایت عشق» از جهان موضوعی و نمایشی مجموعه «آیینه در غبار» الهام می‌گیرد، اما با عنوان و پرداختی مستقل، دریچه‌ای دیگر به حماسه کربلا می‌گشاید. این اثر نیز به روایت لحظه‌هایی از ایثار، وفاداری، دلدادگی و پایداری می‌پردازد و یاد شخصیت‌هایی را زنده می‌کند که در واقعه عاشورا هر یک به شکلی درخشان معنای پایبندی به عهد را نشان دادند. در این روایت، عشق صرفاً احساسی شخصی نیست؛ نیرویی است که در انتخاب، وفاداری و ایستادن کنار حقیقت معنا پیدا می‌کند. «روایت عشق» مخاطب را به بازخوانی انسانی و عاطفی واقعه کربلا دعوت می‌کند؛ روایتی که در آن هر صحنه می‌تواند یادآور پیوند عمیق ایمان و مسئولیت باشد. این نمایش از نظر موضوع با مجموعه «آیینه در غبار» هم‌خانواده است، اما قرار است تجربه‌ای متفاوت از همان فضای حماسی و معنوی ارائه کند."]
 ];const posterFiles=["file_0000000037bc91f496771dfde77a974e.png","poster_banoye_behesht.png","poster_fazt.png","revayat_eshgh_poster-6.png"];
+const posterFiles=["file_0000000037bc91f496771dfde77a974e.png","poster_banoye_behesht.png","poster_fazt.png","revayat_eshgh_poster-6.png"];
 function showCurated(){
  const box=document.getElementById("playsContainer");
- box.innerHTML=curated.map((p,i)=>'<article class="play-card"><div class="media-box poster-slot"><img class="play-poster" src="assets/plays/'+posterFiles[i]+'" alt="پوستر نمایش '+esc(p[0])+'" loading="lazy"></div><div class="play-info"><h2>'+esc(p[0])+'</h2><p class="short-desc">'+esc(p[1])+'</p><div class="full-desc" id="curated-'+i+'">'+esc(p[2])+'</div><button class="more-btn" onclick="toggleDesc(\\'curated-'+i+'\\',this)">توضیحات بیشتر ▼</button></div></article>').join("");
+ box.innerHTML=curated.map((p,i)=>'<article class="play-card"><div class="media-box poster-slot"><img class="play-poster" src="assets/plays/'+posterFiles[i]+'" alt="پوستر نمایش '+esc(p[0])+'" loading="lazy"></div><div class="play-info"><h2>'+esc(p[0])+'</h2><p class="short-desc">'+esc(p[1])+'</p><div class="full-desc" id="curated-'+i+'">'+esc(p[2])+'</div><button class="more-btn" type="button" data-desc="curated-'+i+'">توضیحات بیشتر ▼</button></div></article>').join("");
 }
 showCurated();
+document.getElementById("playsContainer").addEventListener("click",event=>{const btn=event.target.closest("[data-desc]");if(btn)toggleDesc(btn.dataset.desc,btn);});
 </script>
 <script src="assets/js/motion.js" defer></script></body>
 </html>
