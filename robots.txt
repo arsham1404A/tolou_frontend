@@ -1,5 +1,3 @@
 User-agent: *
 Allow: /
-Disallow: /login.html
-Disallow: /support.html
 Sitemap: https://tlouart.ir/sitemap.xml
