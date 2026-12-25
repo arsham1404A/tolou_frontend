@@ -437,80 +437,115 @@ body:not(.home-v2) button:hover,body:not(.home-v2) .btn:hover{transform:translat
 }
 
 
-/* FOZT poster size correction: reduce rendered dimensions to one tenth */
+/* Upcoming performance feature — responsive poster presentation */
+.home-shell .fozt-feature{
+  position:relative;
+  isolation:isolate;
+  width:min(100% - 32px, 980px);
+  margin:28px auto 42px;
+  padding:30px 20px 24px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:14px;
+  overflow:hidden;
+  border:1px solid rgba(214,177,104,.2);
+  border-radius:22px;
+  background:
+    radial-gradient(ellipse at 50% 35%, rgba(166,119,53,.16), transparent 58%),
+    linear-gradient(145deg, rgba(28,24,20,.96), rgba(13,13,13,.98));
+  box-shadow:0 18px 48px rgba(0,0,0,.24), inset 0 1px 0 rgba(255,255,255,.035);
+}
+.home-shell .fozt-feature-heading{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:5px;
+  text-align:center;
+}
+.home-shell .fozt-feature-kicker{
+  color:#c8a66a;
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:.08em;
+}
+.home-shell .fozt-feature-heading h2{
+  margin:0;
+  color:#f5ead7;
+  font-size:clamp(22px,3vw,30px);
+  font-weight:850;
+  line-height:1.4;
+}
+.home-shell .fozt-feature-rule{
+  display:block;
+  width:46px;
+  height:2px;
+  margin-top:5px;
+  border-radius:2px;
+  background:linear-gradient(90deg, transparent, #c8a66a, transparent);
+}
+.home-shell .fozt-poster-stage{
+  width:min(100%, 310px);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:10px;
+  border:1px solid rgba(214,177,104,.22);
+  border-radius:12px;
+  background:rgba(0,0,0,.28);
+  box-shadow:0 12px 30px rgba(0,0,0,.25);
+}
 .home-shell .fozt-feature .fozt-poster{
-  width:clamp(15px,2.8vw,26px)!important;
-  max-width:10%!important;
-  max-height:none!important;
-  height:auto!important;
+  display:block;
+  width:100%;
+  max-width:260px;
+  height:auto;
+  aspect-ratio:2 / 3;
+  object-fit:contain;
+  object-position:center;
+  margin:0 auto;
+  border:0;
+  border-radius:5px;
+  box-shadow:0 8px 24px rgba(0,0,0,.28);
+}
+.home-shell .fozt-feature .fozt-soon{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:38px;
+  margin:0;
+  padding:5px 22px;
+  border:1px solid rgba(220,184,113,.38);
+  border-radius:999px;
+  color:#f0c978;
+  -webkit-text-fill-color:#f0c978;
+  background:rgba(190,145,73,.09);
+  font-family:var(--font),sans-serif;
+  font-size:clamp(17px,2.4vw,21px);
+  font-weight:800;
+  line-height:1.5;
+  text-align:center;
 }
 @media(max-width:620px){
+  .home-shell .fozt-feature{
+    width:calc(100% - 24px);
+    margin:20px auto 30px;
+    padding:22px 14px 19px;
+    gap:12px;
+    border-radius:17px;
+  }
+  .home-shell .fozt-poster-stage{
+    width:min(100%, 250px);
+    padding:8px;
+  }
   .home-shell .fozt-feature .fozt-poster{
-    width:clamp(15px,6.2vw,22px)!important;
-    max-width:10%!important;
+    width:100%;
+    max-width:220px;
+    aspect-ratio:2 / 3;
+    height:auto;
   }
 }
-
-
-/* Further reduce the Fozt poster to one tenth of its current rendered size */
-.home-shell .fozt-feature .fozt-poster{
-  width:clamp(1.5px,0.28vw,2.6px)!important;
-  max-width:1%!important;
-}
-@media(max-width:620px){
-  .home-shell .fozt-feature .fozt-poster{
-    width:clamp(1.5px,0.62vw,2.2px)!important;
-    max-width:1%!important;
-  }
-}
-
-
-/* Make the Fozt poster one hundred times smaller than its current size */
-.home-shell .fozt-feature .fozt-poster{
-  width:clamp(0.015px,0.0028vw,0.026px)!important;
-  max-width:0.01%!important;
-}
-@media(max-width:620px){
-  .home-shell .fozt-feature .fozt-poster{
-    width:clamp(0.015px,0.0062vw,0.022px)!important;
-    max-width:0.01%!important;
-  }
-}
-
-
-/* Final Fozt poster layout: vertical 1:2 ratio at a readable responsive size */
-.home-shell .fozt-feature .fozt-poster{
-  display:block!important;
-  width:clamp(150px,28vw,260px)!important;
-  max-width:100%!important;
-  height:auto!important;
-  aspect-ratio:1 / 2!important;
-  max-height:none!important;
-  object-fit:cover!important;
-  object-position:center!important;
-}
-@media(max-width:620px){
-  .home-shell .fozt-feature .fozt-poster{
-    width:min(62vw,220px)!important;
-    max-width:100%!important;
-    aspect-ratio:1 / 2!important;
-    height:auto!important;
-    max-height:none!important;
-    object-fit:cover!important;
-  }
-}
-
-
-/* Fozt poster: 1000x smaller than the current 1:2 display size */
-.home-shell .fozt-feature .fozt-poster{
-  width:clamp(0.15px,0.028vw,0.26px)!important;
-  max-width:0.1%!important;
-  aspect-ratio:1 / 2!important;
-}
-@media(max-width:620px){
-  .home-shell .fozt-feature .fozt-poster{
-    width:clamp(0.15px,0.062vw,0.22px)!important;
-    max-width:0.1%!important;
-    aspect-ratio:1 / 2!important;
-  }
+@media(prefers-reduced-motion:reduce){
+  .home-shell .fozt-feature .fozt-poster{transition:none}
 }
