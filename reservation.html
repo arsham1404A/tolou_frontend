@@ -250,12 +250,12 @@
             const xAxis = (window.innerWidth / 2 - e.pageX) / 25;
             const yAxis = (window.innerHeight / 2 - e.pageY) / 25;
             
-            container.style.transform = rotateY(${xAxis}deg) rotateX(${-yAxis}deg);
+            container.style.transform = `rotateY(${xAxis}deg) rotateX(${-yAxis}deg)`;
         });
 
         // وقتی موس بیرون رفت، فرم به حالت اول برگرده
         document.addEventListener('mouseleave', () => {
-            container.style.transform = rotateY(0deg) rotateX(0deg);
+            container.style.transform = `rotateY(0deg) rotateX(0deg)`;
             container.style.transition = 'transform 0.5s ease';
         });
 
