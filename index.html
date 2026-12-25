@@ -51,6 +51,10 @@
       <span class="mini-label"><i></i> به خانهٔ طلوع خوش آمدید</span>
       <h1>گروه فرهنگی هنری<br><em>طلوع</em></h1>
       <p>گروهی مستقل با رویکرد فرهنگی و مذهبی؛ روایت ایمان و فرهنگ با زبان هنر و تئاتر</p>
+      <section id="memberAccount" class="member-account" hidden aria-live="polite">
+        <strong id="memberGreeting"></strong>
+        <div id="memberPanelLinks" class="member-panel-links"></div>
+      </section>
     </div>
     <div class="welcome-stamp">T<br><small>TOLOU<br>ART GROUP</small></div>
   </section>
@@ -120,10 +124,37 @@ body{padding-bottom:calc(112px + env(safe-area-inset-bottom))!important}
 @media(max-width:420px){.home-fixed-bar{width:calc(100% - 18px);bottom:calc(10px + env(safe-area-inset-bottom))!important;padding:7px 5px;border-radius:19px}.home-fixed-bar a small{font-size:9px}.home-fixed-bar a span{font-size:19px}}
 @media(prefers-reduced-motion:reduce){.home-fixed-bar a{transition:none}}
 </style>
+<style>
+.member-account{margin-top:22px;padding:14px 16px;border:1px solid rgba(89,230,143,.35);border-radius:14px;background:rgba(5,20,12,.78);max-width:560px}
+.member-account strong{display:block;color:#a6f2bf;margin-bottom:10px;font-size:15px}
+.member-panel-links{display:flex;flex-wrap:wrap;gap:8px}
+.member-panel-links a{display:inline-flex;padding:8px 13px;border-radius:9px;background:#d7b66b;color:#172016;text-decoration:none;font-size:13px;font-weight:700}
+.member-account[hidden]{display:none}
+</style>
 
 <script>
 const toggle=document.getElementById('navToggle'),nav=document.getElementById('topLinks');
 toggle?.addEventListener('click',()=>{const open=nav.classList.toggle('is-open');toggle.setAttribute('aria-expanded',String(open));});
+(async()=>{
+  try{
+    const response=await fetch("https://tolou-app.onrender.com/api/session/",{credentials:"include"});
+    if(!response.ok)return;
+    const session=await response.json();
+    if(!session.authenticated||!session.user)return;
+    const user=session.user;
+    const account=document.getElementById("memberAccount");
+    const greeting=document.getElementById("memberGreeting");
+    const links=document.getElementById("memberPanelLinks");
+    const backstage=document.querySelector(".backstage");
+    account.hidden=false;
+    greeting.textContent="خوش آمدید، "+(user.name||"عضو طلوع")+"؛ ورود شما به سامانه فعال است.";
+    if(backstage){backstage.href="profile.html";backstage.textContent="حساب کاربری";}
+    const addLink=(label,href)=>{const a=document.createElement("a");a.href=href;a.textContent=label;links.appendChild(a);};
+    if(user.role==="director_actor")addLink("پنل کارگردان","director-panel.html");
+    if(["general_supervisor","women_supervisor"].includes(user.role)||user.isSuperuser)addLink("پنل سرپرست","supervisor-panel.html");
+    if(user.role==="actor"||user.role==="technical_manager")addLink("پنل بازیگر","actor-panel.html");
+  }catch(_){}
+})();
 </script>
 
 <script src="assets/js/motion.js" defer></script></body></html>
