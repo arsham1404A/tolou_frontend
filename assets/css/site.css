@@ -463,3 +463,16 @@ body:not(.home-v2) button:hover,body:not(.home-v2) .btn:hover{transform:translat
     max-width:1%!important;
   }
 }
+
+
+/* Make the Fozt poster one hundred times smaller than its current size */
+.home-shell .fozt-feature .fozt-poster{
+  width:clamp(0.015px,0.0028vw,0.026px)!important;
+  max-width:0.01%!important;
+}
+@media(max-width:620px){
+  .home-shell .fozt-feature .fozt-poster{
+    width:clamp(0.015px,0.0062vw,0.022px)!important;
+    max-width:0.01%!important;
+  }
+}
