@@ -450,3 +450,6 @@ body:not(.home-v2) button:hover,body:not(.home-v2) .btn:hover{transform:translat
 }
 
 .fozt-poster:before{z-index:1}.fozt-status,.fozt-poster-info{z-index:2}
+
+/* CLS: reserve space for artist cards while the interactive roster initializes */
+.actors-page #actors{min-height:1080px}.actors-page .actors-index-copy{padding:18px 20px;line-height:2;color:#c5d4ca}.actors-page .actors-index-copy h2{color:#d9f9e4;margin:0 0 10px}.actors-page .actors-index-copy ul{padding-right:22px;margin-top:12px}.actors-page .actors-index-copy li{margin:0 0 12px}@media(max-width:850px){.actors-page #actors{min-height:1550px}}
