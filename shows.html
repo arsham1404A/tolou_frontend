@@ -1,107 +1,120 @@
-
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
-<head><link rel="icon" type="image/png" href="assets/images/logo_transparent.png">
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>سامانه جامع تئاتر طلوع | آخرین اجراها و آرشیو</title>
-    <link href="https://cdn.jsdelivr.net/npm/vazirmatn@33.0.3/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
-    <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Vazirmatn', Tahoma, sans-serif;
-        }
-        body {
-            background-color: #000000;
-            color: #ffffff;
-            min-height: 100vh;
-            padding: 30px 20px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
-        .container {
-            max-width: 1000px;
-            width: 100%;
-            display: flex;
-            flex-direction: column;
-            gap: 25px;
-        }
-        .page-title {
-            font-size: 20px;
-            color: #E5C583;
-            text-align: center;
-            margin-bottom: 10px;
-            font-weight: 700;
-        }
-        .shows-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 20px;
-        }
-        .show-card {
-            background: #090E0B;
-            border: 1px solid rgba(82, 183, 136, 0.3);
-            border-radius: 16px;
-            overflow: hidden;
-            display: flex;
-            flex-direction: column;
-            transition: 0.3s;
-        }
-        .show-card:hover {
-            border-color: #52B788;
-            transform: translateY(-4px);
-            box-shadow: 0 10px 25px rgba(0,0,0,0.6);
-        }
-        .show-img {
-            width: 100%;
-            height: 220px;
-            object-fit: cover;
-        }
-        .show-info {
-            padding: 20px;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-        .show-info h3 {
-            font-size: 16px;
-            color: #52B788;
-        }
-        .show-info p {
-            font-size: 12px;
-            color: #94A3B8;
-        }
-        .back-link {
-            color: #94A3B8;
-            text-decoration: none;
-            font-size: 13px;
-            text-align: center;
-            margin-top: 20px;
-            transition: color 0.3s;
-        }
-        .back-link:hover {
-            color: #fff;
-        }
-    </style>
-<link rel="stylesheet" href="assets/css/motion.css"></head>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#050907">
+  <meta name="description" content="آرشیو پوسترها و اجراهای گذشته گروه فرهنگی هنری مذهبی طلوع در سال ۱۴۰۵.">
+  <title>آرشیو اجراها | گروه فرهنگی هنری مذهبی طلوع</title>
+  <link rel="icon" type="image/png" href="assets/images/logo_transparent.png">
+  <link href="https://cdn.jsdelivr.net/npm/vazirmatn@33.0.3/Vazirmatn-font-face.css" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/motion.css">
+  <style>
+    :root{color-scheme:dark;--bg:#050907;--panel:#0b120e;--line:rgba(101,190,133,.22);--green:#70d99a;--gold:#e5c583;--muted:#a3afa7}
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -15%,rgba(42,105,66,.22),transparent 55%),var(--bg);color:#f5f7f5;font-family:Vazirmatn,Tahoma,sans-serif;padding:26px 18px 48px}
+    a{color:inherit}
+    .wrap{width:min(1120px,100%);margin:auto}
+    .brand{display:flex;justify-content:center;margin:0 auto 26px}
+    .brand a{display:flex;align-items:center;gap:12px;text-decoration:none;color:#eff9f1;font-weight:700}
+    .brand img{width:48px;height:48px;object-fit:contain}
+    .intro{text-align:center;margin:10px auto 28px}
+    .eyebrow{display:inline-block;color:var(--green);font-size:12px;letter-spacing:.3px;border:1px solid var(--line);border-radius:999px;padding:6px 13px;background:#0b1710}
+    h1{font-size:clamp(25px,4vw,36px);color:var(--gold);margin:14px 0 8px}
+    .intro p{color:var(--muted);font-size:14px;line-height:1.9;margin:0}
+    .toolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin:26px 0 18px}
+    .filters{display:flex;gap:8px;flex-wrap:wrap}
+    .filter{font:inherit;font-size:12px;color:#dce8df;background:#0c1510;border:1px solid var(--line);border-radius:999px;padding:8px 14px;cursor:pointer}
+    .filter[aria-pressed=true]{background:#173b26;border-color:#5bbd7e;color:#b9f4cc}
+    .count{font-size:12px;color:var(--muted)}
+    .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+    .card{min-width:0;overflow:hidden;border:1px solid var(--line);border-radius:18px;background:linear-gradient(160deg,rgba(17,29,21,.98),rgba(7,12,9,.98));box-shadow:0 12px 30px #0005;transition:transform .2s,border-color .2s}
+    .card:hover{transform:translateY(-4px);border-color:rgba(112,217,154,.55)}
+    .poster{display:block;width:100%;aspect-ratio:3/4;background:#020403;overflow:hidden;cursor:zoom-in}
+    .poster img{display:block;width:100%;height:100%;object-fit:contain;transition:transform .35s}
+    .card:hover .poster img{transform:scale(1.025)}
+    .details{padding:16px 17px 18px}
+    .date{display:inline-flex;color:var(--gold);font-size:12px;background:rgba(229,197,131,.09);border:1px solid rgba(229,197,131,.2);padding:5px 10px;border-radius:999px;margin-bottom:10px}
+    h2{font-size:17px;color:#eaf5ed;margin:0 0 8px}
+    .place{font-size:12px;color:var(--muted);line-height:1.9;margin:0}
+    .place strong{color:#c4d5c9;font-weight:600}
+    .empty{display:none;text-align:center;color:var(--muted);padding:35px;grid-column:1/-1}
+    .back{display:inline-flex;margin:32px auto 0;color:#b8c8bd;text-decoration:none;font-size:13px;border:1px solid var(--line);border-radius:999px;padding:10px 18px}
+    .back:hover{color:#fff;border-color:var(--green)}
+    .footer{text-align:center;color:#718077;font-size:11px;margin-top:22px}
+    @media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:540px){body{padding:20px 12px 36px}.grid{grid-template-columns:1fr;gap:15px}.card{display:grid;grid-template-columns:minmax(0,42%) 1fr;align-items:stretch}.poster{height:100%;min-height:190px;aspect-ratio:auto}.details{padding:14px 12px}.details h2{font-size:15px}.place{font-size:11px}.toolbar{align-items:flex-start}.intro p{font-size:13px}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}
+  </style>
+</head>
 <body>
-
-    <div class="container">
-        <h2 class="page-title">🎬 آرشیو آخرین اجراها و تیزرها</h2>
-
-        <div class="shows-grid" id="showsGrid"><p style="text-align:center;color:#94A3B8;grid-column:1/-1">در حال دریافت آرشیو اجراها...</p></div>
-
-        <a href="index.html" class="back-link">← بازگشت به صفحه اصلی</a>
-    </div>
-
-<script>
-const API_BASE="https://tolou-app.onrender.com/api";
-function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-async function loadShows(){const grid=document.getElementById("showsGrid");try{const r=await fetch(API_BASE+"/past-shows/");if(!r.ok)throw Error("HTTP "+r.status);const d=await r.json();grid.innerHTML=d.shows?.length?d.shows.map(s=>'<div class="show-card">'+(s.image?'<img src="'+esc(s.image)+'" alt="'+esc(s.title)+'" class="show-img">':'')+'<div class="show-info"><h3>'+esc(s.title)+'</h3>'+(s.showDate?'<p>📅 تاریخ اجرا: '+new Date(s.showDate).toLocaleString("fa-IR")+'</p>':'')+'</div></div>').join(""):'<p style="text-align:center;color:#94A3B8;grid-column:1/-1">هنوز اجرایی در آرشیو ثبت نشده است.</p>'}catch(e){grid.innerHTML='<p style="text-align:center;color:#94A3B8;grid-column:1/-1">دریافت آرشیو اجراها ناموفق بود.</p>';console.error(e)}}
-loadShows();
-</script>
-<script src="assets/js/motion.js" defer></script></body>
+  <main class="wrap">
+    <header class="brand"><a href="index.html"><img src="assets/images/logo_transparent.png" alt="لوگوی طلوع"><span>گروه فرهنگی هنری مذهبی طلوع</span></a></header>
+    <section class="intro">
+      <span class="eyebrow">از خاطرهٔ صحنه تا آرشیو ماندگار</span>
+      <h1>آرشیو آخرین اجراها</h1>
+      <p>پوسترها و اطلاعات اجراهای گروه طلوع در سال ۱۴۰۵؛<br>هر اجرا، بخشی از مسیر هنری ماست.</p>
+    </section>
+    <section class="toolbar" aria-label="فیلتر اجراها">
+      <div class="filters">
+        <button class="filter" type="button" data-filter="all" aria-pressed="true">همهٔ اجراها</button>
+        <button class="filter" type="button" data-filter="banoye" aria-pressed="false">بانوی بهشت</button>
+        <button class="filter" type="button" data-filter="ayene" aria-pressed="false">آیینه در غبار</button>
+      </div>
+      <span class="count" id="resultCount">۷ اجرا</span>
+    </section>
+    <section class="grid" id="showsGrid" aria-live="polite">
+      <article class="card" data-play="banoye">
+        <a class="poster" href="assets/plays/posters/banoye-behesht-shamabad-22-aban.jpg" target="_blank" rel="noopener" aria-label="مشاهدهٔ بزرگ پوستر بانوی بهشت، شم‌آباد"><img src="assets/plays/posters/banoye-behesht-shamabad-22-aban.jpg" alt="پوستر اجرای بانوی بهشت در شم‌آباد، ۲۲ آبان ۱۴۰۵" loading="lazy"></a>
+        <div class="details"><span class="date">۲۲ آبان ۱۴۰۵</span><h2>بانوی بهشت</h2><p class="place"><strong>محل اجرا:</strong> روستای شم‌آباد</p></div>
+      </article>
+      <article class="card" data-play="banoye">
+        <a class="poster" href="assets/plays/posters/banoye-behesht-kashefi-18-aban.jpg" target="_blank" rel="noopener" aria-label="مشاهدهٔ بزرگ پوستر بانوی بهشت، سالن کاشفی"><img src="assets/plays/posters/banoye-behesht-kashefi-18-aban.jpg" alt="پوستر اجرای بانوی بهشت در سالن کاشفی، ۱۸ آبان ۱۴۰۵" loading="lazy"></a>
+        <div class="details"><span class="date">۱۸ آبان ۱۴۰۵</span><h2>بانوی بهشت</h2><p class="place"><strong>محل اجرا:</strong> سالن آمفی‌تئاتر کاشفی، وزارت ارشاد اسلامی، سبزوار</p></div>
+      </article>
+      <article class="card" data-play="banoye">
+        <a class="poster" href="assets/plays/posters/banoye-behesht-soltanabad-13-aban.jpg" target="_blank" rel="noopener" aria-label="مشاهدهٔ بزرگ پوستر بانوی بهشت، سلطان‌آباد"><img src="assets/plays/posters/banoye-behesht-soltanabad-13-aban.jpg" alt="پوستر اجرای بانوی بهشت در سلطان‌آباد، ۱۳ آبان ۱۴۰۵" loading="lazy"></a>
+        <div class="details"><span class="date">۱۳ آبان ۱۴۰۵</span><h2>بانوی بهشت</h2><p class="place"><strong>محل اجرا:</strong> شهر سلطان‌آباد</p></div>
+      </article>
+      <article class="card" data-play="banoye">
+        <a class="poster" href="assets/plays/posters/banoye-behesht-kashefi-1-aban.jpg" target="_blank" rel="noopener" aria-label="مشاهدهٔ بزرگ پوستر بانوی بهشت، ۱ آبان"><img src="assets/plays/posters/banoye-behesht-kashefi-1-aban.jpg" alt="پوستر اجرای بانوی بهشت در سالن کاشفی، ۱ آبان ۱۴۰۵" loading="lazy"></a>
+        <div class="details"><span class="date">۱ آبان ۱۴۰۵</span><h2>بانوی بهشت</h2><p class="place"><strong>محل اجرا:</strong> سالن آمفی‌تئاتر کاشفی، وزارت ارشاد اسلامی، سبزوار</p></div>
+      </article>
+      <article class="card" data-play="ayene">
+        <a class="poster" href="assets/plays/posters/ayene-dar-ghobar-mashhad-masjed-zeynab-22-mordad.jpg" target="_blank" rel="noopener" aria-label="مشاهدهٔ بزرگ پوستر آیینه در غبار، مسجد حضرت زینب"><img src="assets/plays/posters/ayene-dar-ghobar-mashhad-masjed-zeynab-22-mordad.jpg" alt="پوستر اجرای آیینه در غبار در مسجد حضرت زینب مشهد، ۲۲ مرداد ۱۴۰۵" loading="lazy"></a>
+        <div class="details"><span class="date">۲۲ مرداد ۱۴۰۵</span><h2>آیینه در غبار</h2><p class="place"><strong>محل اجرا:</strong> مسجد حضرت زینب، مشهد</p></div>
+      </article>
+      <article class="card" data-play="ayene">
+        <a class="poster" href="assets/plays/posters/ayene-dar-ghobar-mashhad-pol-fajr-20-mordad.jpg" target="_blank" rel="noopener" aria-label="مشاهدهٔ بزرگ پوستر آیینه در غبار، پل فجر"><img src="assets/plays/posters/ayene-dar-ghobar-mashhad-pol-fajr-20-mordad.jpg" alt="پوستر اجرای آیینه در غبار در تقاطع پل فجر مشهد، ۲۰ مرداد ۱۴۰۵" loading="lazy"></a>
+        <div class="details"><span class="date">۲۰ مرداد ۱۴۰۵</span><h2>آیینه در غبار</h2><p class="place"><strong>محل اجرا:</strong> تقاطع پل فجر، مشهد</p></div>
+      </article>
+      <article class="card" data-play="ayene">
+        <a class="poster" href="assets/plays/posters/ayene-dar-ghobar-karbala-mowkeb-emam-reza-8-mordad.jpg" target="_blank" rel="noopener" aria-label="مشاهدهٔ بزرگ پوستر آیینه در غبار، موکب امام رضا"><img src="assets/plays/posters/ayene-dar-ghobar-karbala-mowkeb-emam-reza-8-mordad.jpg" alt="پوستر اجرای آیینه در غبار در موکب امام رضا، ۸ مرداد ۱۴۰۵" loading="lazy"></a>
+        <div class="details"><span class="date">۸ مرداد ۱۴۰۵</span><h2>آیینه در غبار</h2><p class="place"><strong>محل اجرا:</strong> کشور عراق، کربلای معلی، موکب امام رضا، شهرستان خوشاب</p></div>
+      </article>
+      <p class="empty" id="emptyState">اجرایی با این فیلتر پیدا نشد.</p>
+    </section>
+    <div style="text-align:center"><a class="back" href="index.html">← بازگشت به صفحهٔ اصلی</a></div>
+    <footer class="footer">گروه فرهنگی هنری مذهبی طلوع · روایت ادامه دارد</footer>
+  </main>
+  <script>
+    const buttons=[...document.querySelectorAll(".filter")];
+    const cards=[...document.querySelectorAll(".card")];
+    const count=document.getElementById("resultCount");
+    const empty=document.getElementById("emptyState");
+    buttons.forEach(button=>button.addEventListener("click",()=>{
+      const filter=button.dataset.filter;
+      let visible=0;
+      buttons.forEach(b=>b.setAttribute("aria-pressed",String(b===button)));
+      cards.forEach(card=>{
+        const show=filter==="all"||card.dataset.play===filter;
+        card.hidden=!show;
+        if(show)visible++;
+      });
+      count.textContent=visible+" اجرا";
+      empty.style.display=visible?"none":"block";
+    }));
+  </script>
+  <script src="assets/js/motion.js" defer></script>
+</body>
 </html>
