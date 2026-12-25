@@ -162,47 +162,109 @@
         <a href="index.html" class="back-link">← بازگشت به صفحه اصلی</a>
     </div>
 
-    <!-- اسکریپت پیشرفته افکت سه‌بعدی و کپی شماره کارت -->
     <script>
-        function copyCardNumber() {
-            const cardNum = "6104338673743064"; // شماره کارت دقیق و درست
-            navigator.clipboard.writeText(cardNum).then(() => {
-                const btn = document.querySelector('.copy-btn');
-                btn.innerHTML = "شماره کارت کپی شد! ✅";
-                btn.style.background = "linear-gradient(135deg, #E5C583, #d4a373)";
-                
-                setTimeout(() => {
-                    btn.innerHTML = "📋 کپی کردن شماره کارت";
-                    btn.style.background = "linear-gradient(135deg, #059669, #52B788)";
-                }, 3000);
-            }).catch(err => {
-                alert("کپی کردن با خطا مواجه شد.");
-            });
+    const container = document.getElementById('tiltCard');
+    const cardImage = document.getElementById('cardImage');
+    const cardNumber = document.getElementById('cardNumber');
+    const copyButton = document.querySelector('.copy-btn');
+
+    function copyCardNumber() {
+      const value = cardNumber.textContent.trim();
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(value).then(() => {
+          copyButton.textContent = 'شماره کارت کپی شد! ✓';
+          setTimeout(() => copyButton.textContent = '📋 کپی کردن شماره کارت', 2500);
+        }).catch(() => window.prompt('شماره کارت را کپی کنید:', value));
+      } else {
+        window.prompt('شماره کارت را کپی کنید:', value);
+      }
+    }
+
+    // حذف زمینهٔ سفیدِ متصل به لبه‌ها؛ بخش سفید خود کارت حفظ می‌شود.
+    cardImage.addEventListener('load', () => {
+      try {
+        const canvas = document.createElement('canvas');
+        const ctx = canvas.getContext('2d', { willReadFrequently: true });
+        canvas.width = cardImage.naturalWidth;
+        canvas.height = cardImage.naturalHeight;
+        ctx.drawImage(cardImage, 0, 0);
+        const frame = ctx.getImageData(0, 0, canvas.width, canvas.height);
+        const px = frame.data, w = canvas.width, h = canvas.height;
+        const seen = new Uint8Array(w * h);
+        const queue = new Int32Array(w * h);
+        let head = 0, tail = 0;
+        const isBackground = i => {
+          const p = i * 4, rr = px[p], gg = px[p + 1], bb = px[p + 2];
+          return rr > 238 && gg > 238 && bb > 238 &&
+            Math.max(rr, gg, bb) - Math.min(rr, gg, bb) < 18;
+        };
+        const add = i => {
+          if (i < 0 || i >= w * h || seen[i] || !isBackground(i)) return;
+          seen[i] = 1; queue[tail++] = i;
+        };
+        for (let x = 0; x < w; x++) { add(x); add((h - 1) * w + x); }
+        for (let y = 0; y < h; y++) { add(y * w); add(y * w + w - 1); }
+        while (head < tail) {
+          const i = queue[head++], p = i * 4;
+          px[p + 3] = 0;
+          const x = i % w;
+          if (x > 0) add(i - 1);
+          if (x < w - 1) add(i + 1);
+          if (i >= w) add(i - w);
+          if (i < w * (h - 1)) add(i + w);
         }
+        ctx.putImageData(frame, 0, 0);
+        cardImage.src = canvas.toDataURL('image/png');
+        cardImage.classList.add('background-removed');
+      } catch (error) {
+        console.warn('Transparent background processing was unavailable:', error);
+      }
+    }, { once: true });
 
-        // افکت سه‌بعدی Tilt Effect برای باکس و کارت
-        const container = document.getElementById('tiltCard');
-
-        document.addEventListener('mousemove', (e) => {
-            const xAxis = (window.innerWidth / 2 - e.pageX) / 20;
-            const yAxis = (window.innerHeight / 2 - e.pageY) / 20;
-            
-            container.style.transform = `rotateY(${xAxis}deg) rotateX(${-yAxis}deg);`
-        });
-
-        document.addEventListener('mouseleave', () => {
-            container.style.transform =` rotateY(0deg) rotateX(0deg);`
-            container.style.transition = 'transform 0.5s ease';
-        });
-
-        container.addEventListener('mouseenter', () => {
-            container.style.transition = 'none';
-        });
+    let dragging = false, lastX = 0, lastY = 0;
+    let rotateX = 0, rotateY = 0;
+    const renderTilt = () => {
+      container.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+    };
+    container.addEventListener('pointerdown', event => {
+      dragging = true;
+      lastX = event.clientX; lastY = event.clientY;
+      container.setPointerCapture(event.pointerId);
+      container.style.transition = 'none';
+    });
+    container.addEventListener('pointermove', event => {
+      if (!dragging) return;
+      const dx = event.clientX - lastX, dy = event.clientY - lastY;
+      lastX = event.clientX; lastY = event.clientY;
+      rotateY = Math.max(-22, Math.min(22, rotateY + dx * 0.55));
+      rotateX = Math.max(-18, Math.min(18, rotateX - dy * 0.45));
+      renderTilt();
+    });
+    const releaseCard = () => {
+      if (!dragging) return;
+      dragging = false;
+      container.style.transition = 'transform .65s cubic-bezier(.2,.8,.2,1), box-shadow .3s ease';
+      rotateX = 0; rotateY = 0; renderTilt();
+    };
+    container.addEventListener('pointerup', releaseCard);
+    container.addEventListener('pointercancel', releaseCard);
+    container.addEventListener('lostpointercapture', releaseCard);
+    container.addEventListener('keydown', event => {
+      const step = 5;
+      if (event.key === 'ArrowLeft') rotateY -= step;
+      else if (event.key === 'ArrowRight') rotateY += step;
+      else if (event.key === 'ArrowUp') rotateX += step;
+      else if (event.key === 'ArrowDown') rotateX -= step;
+      else if (event.key === 'Escape') { rotateX = 0; rotateY = 0; }
+      else return;
+      event.preventDefault();
+      rotateX = Math.max(-18, Math.min(18, rotateX));
+      rotateY = Math.max(-22, Math.min(22, rotateY));
+      renderTilt();
+    });
+    container.tabIndex = 0;
+    container.setAttribute('aria-label', 'برای چرخاندن کارت، آن را لمس کنید و بکشید؛ با کلیدهای جهت‌نما هم قابل کنترل است.');
     </script>
 
-<script>
-function copyCardNumber(){const n=document.getElementById("cardNumber").textContent;navigator.clipboard.writeText(n).then(()=>{const b=document.querySelector(".copy-btn");b.innerHTML="شماره کارت کپی شد! ✅";b.style.background="linear-gradient(135deg, #E5C583, #d4a373)";setTimeout(()=>{b.innerHTML="📋 کپی کردن شماره کارت";b.style.background="linear-gradient(135deg, #059669, #52B788)"},3000)}).catch(()=>alert("کپی کردن با خطا مواجه شد."))}
-const container=document.getElementById("tiltCard");document.addEventListener("mousemove",e=>{const x=(window.innerWidth/2-e.pageX)/20,y=(window.innerHeight/2-e.pageY)/20;container.style.transform='rotateY('+x+'deg) rotateX('+(-y)+'deg)'});document.addEventListener("mouseleave",()=>{container.style.transform="rotateY(0deg) rotateX(0deg)";container.style.transition="transform .5s ease"});container.addEventListener("mouseenter",()=>container.style.transition="none");
-</script>
 <script src="assets/js/motion.js" defer></script></body>
 </html>
