@@ -150,7 +150,7 @@ toggle?.addEventListener('click',()=>{const open=nav.classList.toggle('is-open')
     greeting.textContent="خوش آمدید، "+(user.name||"عضو طلوع")+"؛ ورود شما به سامانه فعال است.";
     if(backstage){backstage.href="profile.html";backstage.textContent="حساب کاربری";}
     const addLink=(label,href)=>{const a=document.createElement("a");a.href=href;a.textContent=label;links.appendChild(a);};
-    if(user.role==="director_actor"||user.isSuperuser)addLink("پنل کارگردان","director-panel.html");
+    if(user.role==="director_actor")addLink("پنل کارگردان","director-panel.html");
     if(["general_supervisor","women_supervisor"].includes(user.role)||user.isSuperuser)addLink("پنل سرپرست","supervisor-panel.html");
     if(user.role==="actor"||user.role==="technical_manager")addLink("پنل بازیگر","actor-panel.html");
   }catch(_){}
