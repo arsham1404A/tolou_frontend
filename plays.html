@@ -147,7 +147,7 @@ const curated=[
 ];const posterFiles=["1000069813.png","1000069798.png","1000069799.png","1000069807.png"];
 function showCurated(){
  const box=document.getElementById("playsContainer");
- box.innerHTML=curated.map((p,i)=>'<article class="play-card"><div class="media-box poster-slot"><img class="play-poster" src="assets/plays/'+posterFiles[i]+'" alt="پوستر نمایش '+esc(p[0])+'" loading="lazy"></div><div class="play-info"><h2>'+esc(p[0])+'</h2><p class="short-desc">'+esc(p[1])+'</p><div class="full-desc" id="curated-'+i+'">'+esc(p[2])+'</div><button class="more-btn" type="button" data-desc="curated-'+i+'">توضیحات بیشتر ▼</button></div></article>').join("");
+ box.innerHTML=curated.map((p,i)=>'<article class="play-card"><div class="media-box poster-slot"><img class="play-poster" src="assets/plays/'+posterFiles[i]+'" alt="پوستر نمایش '+esc(p[0])+'" loading="eager" fetchpriority="high" decoding="async"></div><div class="play-info"><h2>'+esc(p[0])+'</h2><p class="short-desc">'+esc(p[1])+'</p><div class="full-desc" id="curated-'+i+'">'+esc(p[2])+'</div><button class="more-btn" type="button" data-desc="curated-'+i+'">توضیحات بیشتر ▼</button></div></article>').join("");
 }
 showCurated();
 document.getElementById("playsContainer").addEventListener("click",event=>{const btn=event.target.closest("[data-desc]");if(btn)toggleDesc(btn.dataset.desc,btn);});
