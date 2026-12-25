@@ -435,3 +435,18 @@ body:not(.home-v2) button:hover,body:not(.home-v2) .btn:hover{transform:translat
 @media(prefers-reduced-motion:reduce){
   .home-shell .fozt-feature .fozt-poster{transition:none}
 }
+
+
+/* FOZT poster size correction: reduce rendered dimensions to one tenth */
+.home-shell .fozt-feature .fozt-poster{
+  width:clamp(15px,2.8vw,26px)!important;
+  max-width:10%!important;
+  max-height:none!important;
+  height:auto!important;
+}
+@media(max-width:620px){
+  .home-shell .fozt-feature .fozt-poster{
+    width:clamp(15px,6.2vw,22px)!important;
+    max-width:10%!important;
+  }
+}
