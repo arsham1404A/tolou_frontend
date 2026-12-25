@@ -252,3 +252,102 @@ body:not(.home-v2) button:hover,body:not(.home-v2) .btn:hover{transform:translat
   .fozt-word{font-size:clamp(70px,19vw,108px)!important}
 }
 @media(prefers-reduced-motion:reduce){.fozt-word:after{animation:none!important}}
+
+
+/* اصلاح دقیق تایپوگرافی فزت: اعراب بالای ز، جوهر قرمز و عنوان طلایی */
+.fozt-feature{
+  max-width:900px!important;
+  margin:12px auto 30px!important;
+  padding:34px 12px 28px!important;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:10px!important;
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+}
+.fozt-word{
+  position:relative!important;
+  display:inline-block!important;
+  direction:rtl!important;
+  margin:0!important;
+  padding:12px 20px 24px!important;
+  font-family:var(--font)!important;
+  font-size:clamp(82px,16vw,150px)!important;
+  font-weight:950!important;
+  line-height:1.35!important;
+  letter-spacing:0!important;
+  color:#b50919!important;
+  background:linear-gradient(180deg,#ff5260 0%,#d20b25 28%,#a50018 67%,#65000d 100%)!important;
+  -webkit-background-clip:text!important;
+  background-clip:text!important;
+  -webkit-text-fill-color:transparent!important;
+  text-shadow:0 3px 0 rgba(80,0,8,.7),0 8px 18px rgba(0,0,0,.8),0 0 25px rgba(210,0,25,.4)!important;
+  filter:drop-shadow(0 5px 5px rgba(0,0,0,.65));
+}
+.fozt-z{position:relative!important;display:inline-block!important}
+.fozt-waw{
+  position:absolute!important;
+  display:block!important;
+  top:-.30em!important;
+  left:50%!important;
+  transform:translateX(-50%)!important;
+  font-size:.38em!important;
+  font-weight:900!important;
+  line-height:1!important;
+  color:#f02b3b!important;
+  -webkit-text-fill-color:#f02b3b!important;
+  text-shadow:0 1px 5px rgba(160,0,15,.8)!important;
+}
+.fozt-word:after{
+  content:""!important;
+  position:absolute!important;
+  right:25%!important;
+  bottom:0!important;
+  width:10px!important;
+  height:29px!important;
+  border-radius:0 0 8px 8px!important;
+  background:linear-gradient(180deg,#e51b32 0%,#a60018 65%,rgba(100,0,12,0) 100%)!important;
+  box-shadow:13px -7px 0 -3px #c90020,-17px -10px 0 -4px #b50919,30px -3px 0 -5px #8f0014!important;
+  filter:drop-shadow(0 3px 3px rgba(0,0,0,.6))!important;
+  animation:foztInkRun 2.8s ease-in-out infinite!important;
+}
+.fozt-word:before{
+  content:""!important;
+  position:absolute!important;
+  left:24%!important;
+  bottom:10px!important;
+  width:5px!important;
+  height:15px!important;
+  border-radius:0 0 6px 6px!important;
+  background:linear-gradient(#d20b25,#79000e)!important;
+  box-shadow:0 5px 8px rgba(150,0,20,.25)!important;
+  animation:foztInkRun 3.4s ease-in-out infinite reverse!important;
+}
+.fozt-soon{
+  display:block!important;
+  margin:0 auto!important;
+  padding:2px 14px!important;
+  border:0!important;
+  color:#f0c45b!important;
+  -webkit-text-fill-color:#f0c45b!important;
+  font-size:clamp(18px,2.7vw,24px)!important;
+  font-weight:850!important;
+  letter-spacing:0!important;
+  line-height:1.8!important;
+  text-align:center!important;
+  text-shadow:0 1px 2px #4b3107,0 0 9px rgba(240,196,91,.5),0 0 18px rgba(210,160,50,.24)!important;
+}
+@keyframes foztInkRun{
+  0%,100%{transform:scaleY(.82);opacity:.88}
+  55%{transform:scaleY(1.22);opacity:1}
+}
+@media(max-width:620px){
+ .fozt-feature{padding:24px 10px 20px!important}
+ .fozt-word{font-size:clamp(74px,20vw,112px)!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .fozt-word:before,.fozt-word:after{animation:none!important}
+}
