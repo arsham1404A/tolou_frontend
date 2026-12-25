@@ -408,3 +408,30 @@ body:not(.home-v2) button:hover,body:not(.home-v2) .btn:hover{transform:translat
 @media(prefers-reduced-motion:reduce){
  .home-shell .fozt-feature .fozt-word:before,.home-shell .fozt-feature .fozt-word:after{animation:none!important}
 }
+
+
+/* FOZT poster — responsive, compact and image-led */
+.home-shell .fozt-feature{
+  width:100%; max-width:900px; margin:18px auto 38px; padding:24px 12px 20px;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  gap:8px; background:transparent; border:0; box-shadow:none; overflow:visible;
+}
+.home-shell .fozt-feature .fozt-poster{
+  display:block; width:clamp(150px,28vw,260px); max-width:100%; height:auto;
+  max-height:320px; object-fit:contain; object-position:center;
+  margin:0 auto; border:0; border-radius:3px; box-shadow:0 12px 34px rgba(0,0,0,.28);
+}
+.home-shell .fozt-feature .fozt-soon{
+  display:block; margin:4px auto 0; padding:0 12px; color:#f0c45b;
+  -webkit-text-fill-color:#f0c45b; font-family:var(--font),sans-serif;
+  font-size:clamp(20px,3vw,27px); font-weight:800; line-height:1.6;
+  text-align:center; text-shadow:0 1px 3px #4b3107,0 0 12px rgba(240,196,91,.25);
+}
+@media(max-width:620px){
+  .home-shell .fozt-feature{margin:12px auto 26px;padding:18px 8px 16px;gap:7px}
+  .home-shell .fozt-feature .fozt-poster{width:min(62vw,220px);max-height:270px}
+  .home-shell .fozt-feature .fozt-soon{font-size:clamp(19px,5.5vw,24px);margin-top:3px}
+}
+@media(prefers-reduced-motion:reduce){
+  .home-shell .fozt-feature .fozt-poster{transition:none}
+}
