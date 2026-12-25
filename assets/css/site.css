@@ -408,3 +408,43 @@ body:not(.home-v2) button:hover,body:not(.home-v2) .btn:hover{transform:translat
 @media(prefers-reduced-motion:reduce){
  .home-shell .fozt-feature .fozt-word:before,.home-shell .fozt-feature .fozt-word:after{animation:none!important}
 }
+
+
+/* Home poster — mirrors the existing Django poster-card template */
+.next-show{max-width:900px;margin:0 auto 28px}
+.fozt-poster{
+  position:relative;width:100%;height:420px;min-height:320px;
+  background:#122b20 url('../images/fozt/fozt.jpg') center 32%/cover no-repeat;
+  border-radius:18px;border:2px solid #52b788;overflow:hidden;
+  display:flex;align-items:flex-end;
+  box-shadow:0 15px 35px rgba(0,0,0,.8),0 0 32px rgba(69,223,137,.08);
+}
+.fozt-poster:before{
+  content:"";position:absolute;inset:0;z-index:1;
+  background:linear-gradient(180deg,rgba(0,0,0,.12) 5%,rgba(0,0,0,.05) 42%,rgba(0,0,0,.88) 100%);
+}
+.fozt-status{
+  position:absolute;top:18px;right:18px;z-index:3;
+  display:flex;align-items:center;gap:9px;flex-wrap:wrap;
+  max-width:calc(100% - 36px);
+  padding:9px 16px;border:1px solid rgba(82,183,136,.55);
+  border-radius:30px;background:rgba(0,0,0,.78);
+  color:#fff;backdrop-filter:blur(7px);font-size:12px;font-weight:700;
+}
+.fozt-status .live-dot{width:9px;height:9px;flex:0 0 9px;border-radius:50%;background:#45df89;box-shadow:0 0 10px #45df89;animation:pulse 1.2s infinite}
+.fozt-countdown{font-variant-numeric:tabular-nums;direction:rtl;color:#caffdc;white-space:nowrap}
+.fozt-poster-info{
+  position:relative;z-index:2;width:100%;padding:28px 30px 24px;
+  background:linear-gradient(to top,rgba(0,0,0,.96),rgba(0,0,0,.45),transparent);
+}
+.fozt-poster-info h2{margin:0 0 5px;color:#e5c583;font-size:clamp(25px,4vw,36px);font-weight:800}
+.fozt-poster-info p{margin:0;color:#e1e9e3;font-size:12px}
+@media(max-width:620px){
+  .next-show{margin:0 auto 22px}
+  .fozt-poster{height:420px;min-height:360px;background-position:center 28%;border-radius:15px}
+  .fozt-status{top:12px;right:12px;max-width:calc(100% - 24px);gap:7px;padding:8px 11px;font-size:10px}
+  .fozt-countdown{font-size:10px}
+  .fozt-poster-info{padding:24px 19px 19px}
+  .fozt-poster-info h2{font-size:29px}
+  .fozt-poster-info p{font-size:10px}
+}
