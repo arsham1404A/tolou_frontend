@@ -351,3 +351,60 @@ body:not(.home-v2) button:hover,body:not(.home-v2) .btn:hover{transform:translat
 @media(prefers-reduced-motion:reduce){
  .fozt-word:before,.fozt-word:after{animation:none!important}
 }
+
+
+/* FINAL FOZT HERO OVERRIDE — larger type and independent waw */
+.home-shell .fozt-feature{
+  display:flex!important; flex-direction:column!important; align-items:center!important;
+  justify-content:center!important; gap:0!important; width:100%!important; max-width:none!important;
+  min-height:0!important; height:auto!important; margin:22px auto 42px!important;
+  padding:44px 12px 34px!important; overflow:visible!important;
+  background:transparent!important; border:0!important; box-shadow:none!important;
+}
+.home-shell .fozt-feature .fozt-word{
+  position:relative!important; display:block!important; direction:rtl!important;
+  width:max-content!important; max-width:100%!important; margin:0!important;
+  padding:20px 34px 38px!important;
+  font-family:var(--font),serif!important; font-size:clamp(150px,25vw,230px)!important;
+  font-weight:950!important; line-height:1.12!important; letter-spacing:0!important;
+  color:#b00018!important; -webkit-text-fill-color:#b00018!important;
+  background:none!important; -webkit-background-clip:border-box!important; background-clip:border-box!important;
+  text-shadow:0 2px 0 #65000c,0 6px 12px rgba(0,0,0,.75),0 0 24px rgba(190,0,25,.35)!important;
+  filter:drop-shadow(0 5px 5px rgba(0,0,0,.55))!important;
+}
+.home-shell .fozt-feature .fozt-z{position:relative!important;display:inline-block!important}
+.home-shell .fozt-feature .fozt-waw{
+  position:absolute!important; display:block!important; top:-.57em!important; left:50%!important;
+  z-index:5!important; transform:translateX(-50%)!important;
+  width:auto!important; height:auto!important; margin:0!important; padding:0!important;
+  font-family:var(--font),serif!important; font-size:.43em!important; font-weight:900!important;
+  line-height:1!important; color:#d71930!important; -webkit-text-fill-color:#d71930!important;
+  text-shadow:0 2px 5px rgba(110,0,12,.7)!important;
+}
+.home-shell .fozt-feature .fozt-word:before,
+.home-shell .fozt-feature .fozt-word:after{
+  content:""!important; position:absolute!important; display:block!important; z-index:2!important;
+  bottom:10px!important; width:9px!important; border-radius:0 0 9px 9px!important;
+  background:linear-gradient(180deg,#d71930 0%,#8d0013 72%,rgba(90,0,10,0) 100%)!important;
+  box-shadow:0 4px 8px rgba(120,0,15,.3)!important; transform-origin:top!important;
+}
+.home-shell .fozt-feature .fozt-word:before{right:28%!important;height:34px!important;animation:foztFinalDrip 2.8s ease-in-out infinite!important}
+.home-shell .fozt-feature .fozt-word:after{left:27%!important;height:24px!important;animation:foztFinalDrip 3.3s ease-in-out infinite reverse!important}
+.home-shell .fozt-feature .fozt-soon{
+  display:block!important; width:max-content!important; max-width:100%!important;
+  margin:12px auto 0!important; padding:0 14px!important; border:0!important;
+  color:#f2c65f!important; -webkit-text-fill-color:#f2c65f!important;
+  font-family:var(--font),serif!important; font-size:clamp(38px,7vw,62px)!important;
+  font-weight:900!important; line-height:1.35!important; letter-spacing:0!important;
+  text-align:center!important; text-shadow:0 2px 3px #4b3107,0 0 12px rgba(242,198,95,.48)!important;
+}
+@keyframes foztFinalDrip{0%,100%{transform:scaleY(.75);opacity:.85}55%{transform:scaleY(1.25);opacity:1}}
+@media(max-width:620px){
+ .home-shell .fozt-feature{margin:12px auto 28px!important;padding:30px 6px 24px!important}
+ .home-shell .fozt-feature .fozt-word{font-size:clamp(116px,30vw,166px)!important;padding:20px 24px 32px!important}
+ .home-shell .fozt-feature .fozt-waw{font-size:.42em!important;top:-.57em!important}
+ .home-shell .fozt-feature .fozt-soon{font-size:clamp(34px,9vw,46px)!important;margin-top:8px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .home-shell .fozt-feature .fozt-word:before,.home-shell .fozt-feature .fozt-word:after{animation:none!important}
+}
