@@ -182,51 +182,73 @@ body:not(.home-v2) button:hover,body:not(.home-v2) .btn:hover{transform:translat
 @media(prefers-reduced-motion:reduce){.fozt-title,.fozt-title:after{animation:none!important}}
 
 
-/* اصلاح اندازه پوستر فزت؛ بدون تأثیر بر چیدمان سایر بخش‌ها */
+
+/* طراحی تایپوگرافی فزت با افکت قرمز چکنده */
 .fozt-feature{
-  display:block!important;
-  width:calc(100% - 32px)!important;
-  max-width:520px!important;
+  display:flex!important;
+  width:100%!important;
+  max-width:100%!important;
   min-width:0!important;
-  height:auto!important;
   min-height:0!important;
-  margin:0 auto 28px!important;
-  padding:0!important;
+  height:auto!important;
+  margin:12px auto 30px!important;
+  padding:34px 12px 28px!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:10px!important;
   overflow:visible!important;
   background:transparent!important;
   border:0!important;
   box-shadow:none!important;
 }
-.fozt-poster-art{
-  position:static!important;
-  display:block!important;
-  width:100%!important;
-  height:auto!important;
-  max-height: min(72vh, 680px)!important;
-  min-height:0!important;
-  object-fit:contain!important;
-  object-position:center!important;
-  background:transparent!important;
-  z-index:auto!important;
-  border-radius:10px;
-  box-shadow:0 12px 32px rgba(0,0,0,.32);
+.fozt-word{
+  position:relative;
+  display:inline-block;
+  margin:0!important;
+  padding:0 12px 18px!important;
+  color:#b50919!important;
+  font-size:clamp(76px,15vw,142px)!important;
+  font-weight:950!important;
+  line-height:1.35!important;
+  letter-spacing:0!important;
+  text-shadow:0 2px 0 #5c0009,0 5px 12px rgba(0,0,0,.8),0 0 24px rgba(190,0,22,.35)!important;
+  filter:drop-shadow(0 5px 4px rgba(0,0,0,.65));
+}
+.fozt-word:after{
+  content:"";
+  position:absolute;
+  right:24%;
+  bottom:0;
+  width:9px;
+  height:25px;
+  border-radius:0 0 7px 7px;
+  background:linear-gradient(180deg,#c40b1c 0%,#8d0010 78%,rgba(141,0,16,0) 100%);
+  box-shadow:12px -5px 0 -3px #a90014,-16px -9px 0 -4px #b50919;
+  filter:drop-shadow(0 2px 2px rgba(0,0,0,.55));
+  animation:foztRedDrip 3.2s ease-in-out infinite;
 }
 .fozt-soon{
   display:block!important;
   width:max-content;
   max-width:100%;
-  margin:13px auto 0!important;
-  padding:2px 12px!important;
+  margin:0 auto!important;
+  padding:0 12px!important;
   border:0!important;
-  color:#e7bd63!important;
-  font-size:clamp(16px,2.4vw,21px)!important;
+  color:#d5a843!important;
+  font-size:clamp(17px,2.5vw,22px)!important;
   font-weight:800!important;
   letter-spacing:0!important;
-  line-height:1.6!important;
-  text-shadow:0 1px 5px rgba(0,0,0,.65),0 0 10px rgba(218,173,83,.28)!important;
+  line-height:1.7!important;
+  text-shadow:0 1px 5px rgba(0,0,0,.7),0 0 10px rgba(218,173,83,.25)!important;
   text-align:center;
 }
-@media(max-width:620px){
-  .fozt-feature{width:calc(100% - 28px)!important;max-width:420px!important;margin-bottom:22px!important}
-  .fozt-poster-art{max-height:68vh!important;border-radius:8px}
+@keyframes foztRedDrip{
+  0%,100%{height:20px;opacity:.9}
+  55%{height:32px;opacity:1}
 }
+@media(max-width:620px){
+  .fozt-feature{padding:24px 10px 20px!important;margin:8px auto 22px!important}
+  .fozt-word{font-size:clamp(70px,19vw,108px)!important}
+}
+@media(prefers-reduced-motion:reduce){.fozt-word:after{animation:none!important}}
