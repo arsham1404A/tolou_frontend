@@ -64,6 +64,7 @@
         }
 
         .hanging-frame {
+            aspect-ratio: 280 / 195;
             background: rgba(9, 14, 11, 0.92);
             border: 2px solid rgba(0, 255, 102, 0.6);
             border-radius: 16px;
@@ -96,6 +97,7 @@
         }
 
         .hanging-frame img {
+            display: block;
             width: 100%;
             height: 100%;
             object-fit: cover;
@@ -193,7 +195,7 @@
             .hanging-frame {
                 height: auto;
                 min-height: 0;
-                aspect-ratio: 4 / 3;
+                aspect-ratio: 280 / 195;
             }
             .history-main-layout,
             .frames-column,
@@ -205,6 +207,7 @@
                 overflow: visible;
             }
         }
+    @media (max-width: 1024px) { [data-motion-reveal] { opacity: 1 !important; transform: none !important; filter: none !important; } }
     </style>
 <link rel="stylesheet" href="assets/css/motion.css"></head>
 <body id="bodyContainer">
@@ -267,6 +270,7 @@
         const layout = document.getElementById('mainLayout');
 
         document.addEventListener('mousemove', (e) => {
+            if (window.matchMedia('(max-width: 1024px)').matches) return;
             const xAxis = (window.innerWidth / 2 - e.pageX) / 35;
             const yAxis = (window.innerHeight / 2 - e.pageY) / 35;
             
