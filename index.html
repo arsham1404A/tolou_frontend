@@ -27,6 +27,22 @@
 
   
 
+  <section class="next-show" aria-label="اجرای بعدی">
+    <div class="poster-card fozt-poster" data-countdown-target="">
+      <div class="status-badge fozt-status">
+        <span class="live-dot" aria-hidden="true"></span>
+        <span class="fozt-status-label">به‌زودی</span>
+        <span class="fozt-countdown" id="foztCountdown" aria-live="polite">-- روز · --:--:--</span>
+      </div>
+      <div class="poster-info fozt-poster-info">
+        <div>
+          <h2>فزت</h2>
+          <p>فزتُ و ربّ الکعبه | گروه فرهنگی هنری مذهبی طلوع</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <a class="actors-feature" href="actors.html">
     <span class="actors-spark">✧</span>
     <span class="actors-copy"><strong>بیوگرافی و رزومه بازیگران گروه طلوع</strong><small>با هنرمندان و اعضای خانوادهٔ طلوع آشنا شوید</small></span>
@@ -92,4 +108,32 @@ const toggle=document.getElementById('navToggle'),nav=document.getElementById('t
 toggle?.addEventListener('click',()=>{const open=nav.classList.toggle('is-open');toggle.setAttribute('aria-expanded',String(open));});
 </script>
 
+<script>
+(()=> {
+  const card=document.querySelector('.fozt-poster');
+  const output=document.getElementById('foztCountdown');
+  const label=document.querySelector('.fozt-status-label');
+  if(!card||!output||!label)return;
+  const raw=card.dataset.countdownTarget;
+  const target=raw?new Date(raw).getTime():NaN;
+  if(!Number.isFinite(target)){
+    label.textContent='به‌زودی';
+    output.textContent='-- روز · --:--:--';
+    return;
+  }
+  const pad=n=>String(n).padStart(2,'0');
+  const render=()=>{
+    const left=Math.max(0,target-Date.now());
+    const days=Math.floor(left/86400000);
+    const hours=Math.floor(left%86400000/3600000);
+    const minutes=Math.floor(left%3600000/60000);
+    const seconds=Math.floor(left%60000/1000);
+    output.textContent=days+' روز · '+pad(hours)+':'+pad(minutes)+':'+pad(seconds);
+    if(left<=0){label.textContent='زمان اجرا فرا رسیده';clearInterval(timer);}
+  };
+  label.textContent='شمارش معکوس';
+  render();
+  const timer=setInterval(render,1000);
+})();
+</script>
 <script src="assets/js/motion.js" defer></script></body></html>
