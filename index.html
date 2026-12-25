@@ -59,23 +59,7 @@
 
 
 
-  <section class="next-show" aria-label="اجرای بعدی" id="nextShowSection">
-    <div class="poster-card fozt-poster" data-countdown-target="">
-      <img class="fozt-poster-art" id="homeShowPoster" alt="پوستر اجرای بعدی گروه فرهنگی هنری طلوع" hidden>
-      <div class="fozt-poster-shade" aria-hidden="true"></div>
-      <div class="status-badge fozt-status">
-        <span class="live-dot" aria-hidden="true"></span>
-        <span class="fozt-status-label" id="homeShowStatus">در حال دریافت...</span>
-        <span class="fozt-countdown" id="foztCountdown" aria-live="polite">-- روز · --:--:--</span>
-      </div>
-      <div class="poster-info fozt-poster-info">
-        <div>
-          <h2 id="homeShowTitle">اجرای بعدی طلوع</h2>
-          <p id="homeShowSubtitle">گروه فرهنگی هنری مذهبی طلوع</p>
-        </div>
-      </div>
-    </div>
-  </section>
+
 
   <a class="actors-feature" href="actors.html">
     <span class="actors-spark">✧</span>
@@ -142,63 +126,4 @@ const toggle=document.getElementById('navToggle'),nav=document.getElementById('t
 toggle?.addEventListener('click',()=>{const open=nav.classList.toggle('is-open');toggle.setAttribute('aria-expanded',String(open));});
 </script>
 
-<script>
-(async()=>{
-  const API='https://tolou-app.onrender.com/api/home/';
-  const section=document.getElementById('nextShowSection');
-  const card=document.querySelector('.fozt-poster');
-  const poster=document.getElementById('homeShowPoster');
-  const title=document.getElementById('homeShowTitle');
-  const subtitle=document.getElementById('homeShowSubtitle');
-  const output=document.getElementById('foztCountdown');
-  const label=document.getElementById('homeShowStatus');
-  if(!section||!card||!poster||!title||!subtitle||!output||!label)return;
-  let timer=null;
-  const pad=n=>String(n).padStart(2,'0');
-  function startCountdown(value){
-    if(timer)clearInterval(timer);
-    const target=value?new Date(value).getTime():NaN;
-    if(!Number.isFinite(target)){
-      label.textContent='به‌زودی';
-      output.textContent='زمان اجرا اعلام نشده';
-      card.dataset.countdownTarget='';
-      return;
-    }
-    card.dataset.countdownTarget=value;
-    const render=()=>{
-      const left=Math.max(0,target-Date.now());
-      const days=Math.floor(left/86400000);
-      const hours=Math.floor(left%86400000/3600000);
-      const minutes=Math.floor(left%3600000/60000);
-      const seconds=Math.floor(left%60000/1000);
-      output.textContent=days+' روز · '+pad(hours)+':'+pad(minutes)+':'+pad(seconds);
-      if(left<=0){label.textContent='زمان اجرا فرا رسیده';clearInterval(timer);}
-    };
-    label.textContent='شمارش معکوس';
-    render();
-    timer=setInterval(render,1000);
-  }
-  try{
-    const response=await fetch(API,{cache:'no-store'});
-    if(!response.ok)throw new Error('HTTP '+response.status);
-    const data=await response.json();
-    const banner=data.banner;
-    if(!banner){section.hidden=true;return;}
-    title.textContent=banner.title||'اجرای بعدی طلوع';
-    subtitle.textContent='گروه فرهنگی هنری مذهبی طلوع';
-    if(banner.image){
-      const separator=banner.image.includes('?')?'&':'?';
-      poster.src=banner.image+separator+'v='+Date.now();
-      poster.hidden=false;
-    }else{
-      poster.hidden=true;
-    }
-    startCountdown(banner.showDate);
-  }catch(error){
-    label.textContent='اطلاعات اجرا در دسترس نیست';
-    output.textContent='لطفاً بعداً دوباره تلاش کنید';
-    console.error('Home show data could not be loaded:',error);
-  }
-})();
-</script>
 <script src="assets/js/motion.js" defer></script></body></html>
