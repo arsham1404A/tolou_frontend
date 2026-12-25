@@ -499,3 +499,18 @@ body:not(.home-v2) button:hover,body:not(.home-v2) .btn:hover{transform:translat
     object-fit:cover!important;
   }
 }
+
+
+/* Fozt poster: 1000x smaller than the current 1:2 display size */
+.home-shell .fozt-feature .fozt-poster{
+  width:clamp(0.15px,0.028vw,0.26px)!important;
+  max-width:0.1%!important;
+  aspect-ratio:1 / 2!important;
+}
+@media(max-width:620px){
+  .home-shell .fozt-feature .fozt-poster{
+    width:clamp(0.15px,0.062vw,0.22px)!important;
+    max-width:0.1%!important;
+    aspect-ratio:1 / 2!important;
+  }
+}
