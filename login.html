@@ -284,6 +284,47 @@
       *,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
     }
 
+    
+    /* Stable, edge-to-edge authentication screen */
+    html, body { width:100%; min-height:100%; margin:0; }
+    body {
+      min-height:100vh; min-height:100svh; min-height:100dvh;
+      padding:0; display:flex; align-items:stretch; justify-content:stretch;
+      overflow-x:hidden; overflow-y:auto;
+    }
+    .auth-container {
+      width:100%; max-width:none; height:auto; min-height:100vh;
+      min-height:100svh; min-height:100dvh; border-radius:0;
+      opacity:1; transform:none; animation:none;
+      box-shadow:none; border-left:0; border-right:0;
+    }
+    .auth-brand, .auth-form-side { animation:none; }
+    .auth-form-side { justify-content:center; }
+    .brand-header, .brand-quote, .msg { animation:none; }
+    .text-input, .submit-btn, .back-link { transition:none; }
+    .text-input:focus, .submit-btn:hover { transform:none; }
+    .msg { animation:none; }
+    *, *::before, *::after {
+      animation:none !important; transition:none !important;
+      scroll-behavior:auto !important;
+    }
+    @media (max-width:700px) {
+      body { align-items:stretch; justify-content:stretch; padding:0; }
+      .auth-container {
+        width:100%; max-width:none; min-height:100vh;
+        min-height:100svh; min-height:100dvh; height:auto;
+        border-radius:0; flex-direction:column;
+      }
+      .auth-brand { flex:none; min-height:155px; }
+      .auth-form-side {
+        flex:1; width:100%; padding:clamp(22px,6vh,42px) clamp(20px,6vw,32px);
+        justify-content:center;
+      }
+      .form-header h2 { font-size:clamp(22px,6vw,28px); }
+      .text-input { min-height:54px; font-size:16px; }
+      .submit-btn { min-height:56px; }
+    }
+
     </style>
 </head>
 <body>
@@ -330,9 +371,74 @@
     </div>
 
 <script>
-const API_BASE="https://tolou-app.onrender.com/api";
-async function getCsrf(){const r=await fetch(API_BASE+"/session/",{credentials:"include"});if(!r.ok)throw Error("ارتباط با سرور برقرار نشد.");const d=await r.json();return d.csrfToken}
-document.getElementById("loginForm").addEventListener("submit",async e=>{e.preventDefault();const form=e.currentTarget,msg=document.getElementById("formMessage"),btn=form.querySelector('button[type="submit"]');msg.style.display="block";msg.textContent="در حال ارسال...";if(btn)btn.disabled=true;try{const csrf=await getCsrf(),data=new FormData(form);const r=await fetch(API_BASE+"/auth/login/",{method:"POST",body:data,credentials:"include",headers:{"X-CSRFToken":csrf}});const d=await r.json();if(!r.ok)throw Error(d.error||"ارسال اطلاعات ناموفق بود.");msg.textContent=d.message||"عملیات با موفقیت انجام شد.";form.reset();if("login"==="login"){msg.textContent="ورود موفق بود؛ انتقال به پروفایل...";setTimeout(()=>location.href="profile.html",700)}}catch(err){msg.textContent=err.message||"خطا در ارتباط با سرور."}finally{if(btn)btn.disabled=false}});
+const API_BASE = "https://tolou-app.onrender.com/api";
+
+async function readApiJson(response) {
+  const raw = await response.text();
+  let data;
+  try {
+    data = JSON.parse(raw);
+  } catch {
+    if (response.status === 403) {
+      throw new Error("نشست امنیتی معتبر نیست یا منقضی شده است. صفحه را تازه‌سازی کنید و دوباره وارد شوید.");
+    }
+    if (raw.trim().startsWith("<")) {
+      throw new Error("سرور به‌جای پاسخ JSON، صفحه HTML برگرداند (خطای " + response.status + "). لطفاً چند لحظه بعد دوباره تلاش کنید.");
+    }
+    throw new Error("پاسخ سرور قابل‌خواندن نیست (خطای " + response.status + ").");
+  }
+  if (!response.ok || data.ok === false) {
+    throw new Error(data.error || data.message || ("درخواست ناموفق بود (خطای " + response.status + ")."));
+  }
+  return data;
+}
+
+async function getCsrf() {
+  const response = await fetch(API_BASE + "/session/", {
+    credentials: "include",
+    headers: { "Accept": "application/json" }
+  });
+  const data = await readApiJson(response);
+  if (!data.csrfToken) throw new Error("دریافت شناسه امنیتی انجام نشد. صفحه را تازه‌سازی کنید.");
+  return data.csrfToken;
+}
+
+document.getElementById("loginForm").addEventListener("submit", async event => {
+  event.preventDefault();
+  const form = event.currentTarget;
+  const message = document.getElementById("formMessage");
+  const button = form.querySelector('button[type="submit"]');
+  message.style.display = "block";
+  message.className = "msg";
+  message.textContent = "در حال بررسی اطلاعات...";
+  if (button) button.disabled = true;
+
+  try {
+    const csrf = await getCsrf();
+    const response = await fetch(API_BASE + "/auth/login/", {
+      method: "POST",
+      body: new FormData(form),
+      credentials: "include",
+      headers: {
+        "Accept": "application/json",
+        "X-CSRFToken": csrf
+      }
+    });
+    const data = await readApiJson(response);
+    message.className = "msg success";
+    message.textContent = "ورود موفق بود؛ در حال انتقال...";
+    const role = data.user && data.user.role;
+    const destination = ["director_actor", "general_supervisor"].includes(role)
+      ? "index.html"
+      : "profile.html";
+    setTimeout(() => { location.href = destination; }, 500);
+  } catch (error) {
+    message.className = "msg error";
+    message.textContent = error.message || "خطا در ارتباط با سرور.";
+  } finally {
+    if (button) button.disabled = false;
+  }
+});
 </script>
 
 <script src="/assets/js/onesignal-config.js?v=20261226" defer></script><script src="/assets/js/push-notifications.js?v=20261226" defer></script>
