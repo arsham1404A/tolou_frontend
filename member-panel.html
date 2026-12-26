@@ -11,13 +11,13 @@ header{display:flex;align-items:center;justify-content:space-between;padding:18p
 .brand{color:#8de0a8;text-decoration:none;font-weight:800;font-size:20px}.actions{display:flex;gap:10px;align-items:center}.actions a,.actions button{border:1px solid #315b40;border-radius:10px;background:#102319;color:#d9f3e0;padding:9px 13px;text-decoration:none;font:inherit;cursor:pointer}
 main{width:min(1100px,calc(100% - 28px));margin:28px auto 70px}.welcome{background:linear-gradient(135deg,#10251a,#0b1710);border:1px solid #28543a;border-radius:18px;padding:24px;margin-bottom:20px}
 .kicker{color:#88d9a1;font-size:13px}.welcome h1{font-size:clamp(23px,5vw,34px);margin:7px 0}.welcome p{color:#b4cabb;margin:0}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}.card{background:#0d1b12;border:1px solid #254832;border-radius:15px;padding:18px;min-width:0}.card h2{font-size:17px;margin:0 0 12px;color:#a8e7b9}.card p,.muted{color:#aabdaf;font-size:13px;line-height:1.9}.item{padding:10px 0;border-top:1px solid #1e3828}.item:first-of-type{border-top:0}.item strong{display:block;color:#f0fff2}.item small{color:#aabdaf;line-height:1.8}.empty{color:#93a99a;padding:8px 0;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}.card{background:#0d1b12;border:1px solid #254832;border-radius:15px;padding:18px;min-width:0}.card h2{font-size:17px;margin:0 0 12px;color:#a8e7b9}.card p,.muted{color:#aabdaf;font-size:13px;line-height:1.9}.item{padding:10px 0;border-top:1px solid #1e3828}.item:first-of-type{border-top:0}.item strong{display:block;color:#f0fff2}.item small{color:#aabdaf;line-height:1.8}.notice-badge{display:inline-flex;min-width:20px;height:20px;align-items:center;justify-content:center;border-radius:20px;background:#d84b4b;color:white;font-size:11px;font-weight:800;margin-right:5px;padding:0 5px}.notice-new{border-right:3px solid #79d99a;padding-right:10px}.empty{color:#93a99a;padding:8px 0;font-size:13px}
 #status{padding:22px;text-align:center;color:#a8e7b9}button:disabled{opacity:.5}
 @media(max-width:520px){header{padding:14px}.actions a,.actions button{font-size:12px;padding:8px}.welcome{padding:19px}}
 </style>
 </head>
 <body>
-<header><a class="brand" href="/">طلوع | پنل اعضا</a><div class="actions"><a href="/">صفحه اصلی</a><button id="logoutBtn" type="button">خروج</button></div></header>
+<header><a class="brand" href="/">طلوع | پنل اعضا</a><div class="actions"><button id="notificationBell" type="button" aria-label="رفتن به اعلان‌ها">🔔 <span id="notificationCount" class="notice-badge" hidden>0</span></button><a href="/">صفحه اصلی</a><button id="logoutBtn" type="button">خروج</button></div></header>
 <main><section class="welcome"><span class="kicker">فضای اختصاصی اعضای گروه</span><h1 id="greeting">در حال بارگذاری پنل…</h1><p id="roleLabel">لطفاً چند لحظه صبر کنید.</p></section><div id="status" role="status">در حال دریافت اطلاعات حساب…</div><section id="cards" class="grid" hidden></section></main>
 <script>
 const API="https://tolou-app.onrender.com/api";
@@ -80,23 +80,53 @@ function buildSettingsForm(settings){
    if(next.value)payload.set("new_password",next.value);
    const result=await api("/profile/settings/update/",{method:"POST",body:payload,headers:{"X-CSRFToken":csrfToken}});
    status.textContent=result.message||"تنظیمات ذخیره شد.";
-   if(window.OneSignalDeferred){
-    window.OneSignalDeferred.push(async function(OneSignal){
-     try{
-      if(enabled.checked) await OneSignal.User.addTag("tolou_notifications_enabled","true");
-      else await OneSignal.User.removeTag("tolou_notifications_enabled");
-     }catch(_){}
-    });
-   }
    current.value="";next.value="";
   }catch(error){status.textContent=error.message||"ذخیره تنظیمات ناموفق بود."}
   finally{submit.disabled=false}
  });
  box.appendChild(form);
- box.appendChild(el("p","muted","اعلان‌های این بخش داخل پنل نمایش داده می‌شوند. اعلان مستقیم مرورگر هنوز به راه‌اندازی کلیدهای OneSignal نیاز دارد."));
+ box.appendChild(el("p","muted","با فعال‌بودن این گزینه، اعلان‌های تمرین در همین پنل و هنگام حضور شما در سایت نمایش داده می‌شوند."));
  return box;
 }
 
+let notificationPanel=null;
+async function refreshNotifications(){
+ try{
+  const result=await api("/notifications/");
+  const count=Number(result.unreadCount||0);
+  const badge=$("notificationCount");
+  badge.textContent=count>99?"99+":String(count);
+  badge.hidden=count===0;
+  if(!notificationPanel){
+   notificationPanel=el("section","card");notificationPanel.id="notificationsPanel";
+   const heading=el("div","");heading.style.display="flex";heading.style.justifyContent="space-between";heading.style.alignItems="center";
+   heading.appendChild(el("h2","","اعلان‌های طلوع"));
+   const markAll=el("button","actions","همه خوانده شد");markAll.type="button";
+   markAll.addEventListener("click",async()=>{
+    markAll.disabled=true;
+    try{await api("/notifications/read/",{method:"POST",body:new URLSearchParams({all:"true"}),headers:{"X-CSRFToken":csrfToken}});await refreshNotifications();}
+    catch(e){markAll.disabled=false;}
+   });
+   heading.appendChild(markAll);notificationPanel.appendChild(heading);
+   notificationPanel.appendChild(el("div","",""));notificationPanel.lastChild.id="notificationItems";
+   $("cards").prepend(notificationPanel);
+  }
+  const list=$("notificationItems");list.replaceChildren();
+  if(!result.notifications||!result.notifications.length){list.appendChild(el("div","empty","فعلاً اعلان تازه‌ای ندارید."));return;}
+  result.notifications.forEach(item=>{
+   const row=el("div","item"+(item.is_read?"":" notice-new"));
+   const title=el("strong","",item.title);row.appendChild(title);
+   row.appendChild(el("small","",item.message||""));
+   if(!item.is_read)row.appendChild(el("small","muted","خوانده‌نشده · برای علامت‌گذاری کلیک کنید"));
+   row.addEventListener("click",async()=>{
+    if(item.is_read)return;
+    try{await api("/notifications/read/",{method:"POST",body:new URLSearchParams({notification_id:item.id}),headers:{"X-CSRFToken":csrfToken}});await refreshNotifications();}
+    catch(_){}
+   });
+   list.appendChild(row);
+  });
+ }catch(error){/* Panel content remains usable if notifications are temporarily unavailable. */}
+}
 async function load(){
  try{
   const session=await api("/session/");csrfToken=session.csrfToken||"";
@@ -130,11 +160,13 @@ async function load(){
   }catch(e){cards.appendChild(card("تنظیمات حساب",[],e.message));}
   if(!cards.children.length)cards.appendChild(card("پنل اعضا",[], "حساب شما فعال است. بخش‌های اختصاصی نقش شما به‌زودی در همین صفحه تکمیل می‌شود."));
   cards.hidden=false;$("status").hidden=true;
+  await refreshNotifications();
  }catch(e){$("status").textContent=e.message||"خطا در دریافت اطلاعات حساب."}
 }
+$("notificationBell").addEventListener("click",()=>{if(notificationPanel)notificationPanel.scrollIntoView({behavior:"smooth",block:"center"});});
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)refreshNotifications();});
+setInterval(()=>{if(!document.hidden&&document.getElementById("cards")&&!document.getElementById("cards").hidden)refreshNotifications();},30000);
 $("logoutBtn").addEventListener("click",async()=>{const b=$("logoutBtn");b.disabled=true;try{await api("/auth/logout/",{method:"POST",headers:{"X-CSRFToken":csrfToken}});location.href="/login.html"}catch(e){$("status").hidden=false;$("status").textContent=e.message;b.disabled=false}});
 load();
 </script>
-<script src="/assets/js/onesignal-config.js?v=20261226" defer></script>
-<script src="/assets/js/push-notifications.js?v=20261226" defer></script>
 </body></html>
