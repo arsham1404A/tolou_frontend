@@ -1,0 +1,25 @@
+{
+  "name": "گروه فرهنگی هنری مذهبی طلوع",
+  "short_name": "طلوع",
+  "lang": "fa-IR",
+  "dir": "rtl",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#080c09",
+  "theme_color": "#080c09",
+  "icons": [
+    {
+      "src": "/assets/images/logo_transparent.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/images/logo_transparent.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
