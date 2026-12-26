@@ -79,7 +79,16 @@ function buildSettingsForm(settings){
    if(current.value)payload.set("current_password",current.value);
    if(next.value)payload.set("new_password",next.value);
    const result=await api("/profile/settings/update/",{method:"POST",body:payload,headers:{"X-CSRFToken":csrfToken}});
-   status.textContent=result.message||"تنظیمات ذخیره شد.";current.value="";next.value="";
+   status.textContent=result.message||"تنظیمات ذخیره شد.";
+   if(window.OneSignalDeferred){
+    window.OneSignalDeferred.push(async function(OneSignal){
+     try{
+      if(enabled.checked) await OneSignal.User.addTag("tolou_notifications_enabled","true");
+      else await OneSignal.User.removeTag("tolou_notifications_enabled");
+     }catch(_){}
+    });
+   }
+   current.value="";next.value="";
   }catch(error){status.textContent=error.message||"ذخیره تنظیمات ناموفق بود."}
   finally{submit.disabled=false}
  });
