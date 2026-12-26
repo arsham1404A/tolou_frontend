@@ -53,6 +53,9 @@
           return;
         }
         await oneSignalInstance.User.PushSubscription.optIn();
+        if (oneSignalInstance.User.PushSubscription.optedIn) {
+          await oneSignalInstance.User.addTag("tolou_notifications_enabled", "true");
+        }
         status.textContent = oneSignalInstance.User.PushSubscription.optedIn
           ? "اعلان‌های طلوع برای این دستگاه فعال شد."
           : "فعال‌سازی کامل نشد؛ اجازه اعلان مرورگر را بررسی کنید.";
@@ -72,6 +75,7 @@
     oneSignalInstance = OneSignal;
     render();
     if (OneSignal.User.PushSubscription.optedIn) {
+      try { await OneSignal.User.addTag("tolou_notifications_enabled", "true"); } catch (_) {}
       button.textContent = "اعلان‌ها فعال است";
       status.textContent = "این دستگاه عضو اعلان‌های طلوع است.";
     }
