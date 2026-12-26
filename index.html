@@ -58,7 +58,7 @@
 <header class="topbar">
   <a class="brand" href="index.html"><img src="assets/images/logo_transparent.png" alt="نشان طلوع"><span><b>طلوع</b><small>گروه فرهنگی هنری مذهبی</small></span></a>
   <nav class="top-links" id="topLinks"><a href="index.html" class="selected">صفحه اصلی</a><a href="history.html">تاریخچه</a><a href="reservation.html">رزرو اجرا</a><a href="support.html">کمک به گروه</a></nav>
-  <a class="backstage" href="login.html">ورود / پشت‌صحنه <span>⚡</span></a>
+  <a class="backstage" id="backstageLink" href="login.html">ورود / پشت‌صحنه <span>⚡</span></a>
   <button class="nav-toggle" id="navToggle" aria-label="باز کردن منو" aria-expanded="false">☰</button>
 </header>
 <main class="home-shell">
@@ -144,4 +144,21 @@ toggle?.addEventListener('click',()=>{const open=nav.classList.toggle('is-open')
 
 <script src="assets/js/motion.js" defer></script>
 <script src="/assets/js/onesignal-config.js?v=20261226" defer></script><script src="/assets/js/push-notifications.js?v=20261226" defer></script>
+
+<script>
+(async function(){
+  const link=document.getElementById("backstageLink");
+  if(!link)return;
+  try{
+    const r=await fetch("https://tolou-app.onrender.com/api/session/",{credentials:"include",headers:{Accept:"application/json"}});
+    if(!r.ok)return;
+    const d=await r.json();
+    if(d.authenticated){
+      link.href="/member-panel.html";
+      link.innerHTML="پنل من <span>⚡</span>";
+      link.setAttribute("aria-label","ورود به پنل کاربری");
+    }
+  }catch(e){/* Keep the public login link when the API is unavailable. */}
+})();
+</script>
 </body></html>
