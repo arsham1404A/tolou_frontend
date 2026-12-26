@@ -1,9 +1,8 @@
 (function () {
   "use strict";
-  var appId = window.TOLOU_ONESIGNAL_APP_ID;
-  if (!appId || !/^[0-9a-f-]{36}$/i.test(appId)) return;
-
-  window.OneSignalDeferred = window.OneSignalDeferred || [];
+  function initialize(appId) {
+    if (!appId || !/^[0-9a-f-]{36}$/i.test(appId)) return;
+    window.OneSignalDeferred = window.OneSignalDeferred || [];
   var sdk = document.createElement("script");
   sdk.src = "https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js";
   sdk.defer = true;
@@ -77,4 +76,14 @@
       status.textContent = "این دستگاه عضو اعلان‌های طلوع است.";
     }
   });
+  }
+  var appId = window.TOLOU_ONESIGNAL_APP_ID;
+  if (appId) {
+    initialize(appId);
+  } else {
+    fetch("https://tolou-app.onrender.com/api/push-config/", {cache:"no-store"})
+      .then(function (response) { return response.ok ? response.json() : {}; })
+      .then(function (config) { if (config.appId) initialize(config.appId); })
+      .catch(function () {});
+  }
 })();
