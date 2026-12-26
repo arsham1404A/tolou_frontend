@@ -427,11 +427,7 @@ document.getElementById("loginForm").addEventListener("submit", async event => {
     const data = await readApiJson(response);
     message.className = "msg success";
     message.textContent = "ورود موفق بود؛ در حال انتقال...";
-    const role = data.user && data.user.role;
-    const destination = ["director_actor", "general_supervisor"].includes(role)
-      ? "index.html"
-      : "profile.html";
-    setTimeout(() => { location.href = destination; }, 500);
+    setTimeout(() => { location.href = "/"; }, 500);
   } catch (error) {
     message.className = "msg error";
     message.textContent = error.message || "خطا در ارتباط با سرور.";
