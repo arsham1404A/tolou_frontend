@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,follow">
+<title>پنل اعضای طلوع</title>
+<link href="https://cdn.jsdelivr.net/npm/vazirmatn@33.0.3/Vazirmatn-font-face.css" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#07100b;color:#edf6ef;font-family:Vazirmatn,Tahoma,sans-serif;min-height:100vh}
+header{display:flex;align-items:center;justify-content:space-between;padding:18px max(18px,calc((100vw - 1100px)/2));border-bottom:1px solid #244531;background:#0b1710;position:sticky;top:0;z-index:5}
+.brand{color:#8de0a8;text-decoration:none;font-weight:800;font-size:20px}.actions{display:flex;gap:10px;align-items:center}.actions a,.actions button{border:1px solid #315b40;border-radius:10px;background:#102319;color:#d9f3e0;padding:9px 13px;text-decoration:none;font:inherit;cursor:pointer}
+main{width:min(1100px,calc(100% - 28px));margin:28px auto 70px}.welcome{background:linear-gradient(135deg,#10251a,#0b1710);border:1px solid #28543a;border-radius:18px;padding:24px;margin-bottom:20px}
+.kicker{color:#88d9a1;font-size:13px}.welcome h1{font-size:clamp(23px,5vw,34px);margin:7px 0}.welcome p{color:#b4cabb;margin:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}.card{background:#0d1b12;border:1px solid #254832;border-radius:15px;padding:18px;min-width:0}.card h2{font-size:17px;margin:0 0 12px;color:#a8e7b9}.card p,.muted{color:#aabdaf;font-size:13px;line-height:1.9}.item{padding:10px 0;border-top:1px solid #1e3828}.item:first-of-type{border-top:0}.item strong{display:block;color:#f0fff2}.item small{color:#aabdaf;line-height:1.8}.empty{color:#93a99a;padding:8px 0;font-size:13px}
+#status{padding:22px;text-align:center;color:#a8e7b9}button:disabled{opacity:.5}
+@media(max-width:520px){header{padding:14px}.actions a,.actions button{font-size:12px;padding:8px}.welcome{padding:19px}}
+</style>
+</head>
+<body>
+<header><a class="brand" href="/">طلوع | پنل اعضا</a><div class="actions"><a href="/">صفحه اصلی</a><button id="logoutBtn" type="button">خروج</button></div></header>
+<main><section class="welcome"><span class="kicker">فضای اختصاصی اعضای گروه</span><h1 id="greeting">در حال بارگذاری پنل…</h1><p id="roleLabel">لطفاً چند لحظه صبر کنید.</p></section><div id="status" role="status">در حال دریافت اطلاعات حساب…</div><section id="cards" class="grid" hidden></section></main>
+<script>
+const API="https://tolou-app.onrender.com/api";
+let csrfToken="";
+const $=id=>document.getElementById(id);
+function el(tag,cls,text){const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=String(text);return n}
+function card(title,items,emptyText){
+ const box=el("section","card");box.appendChild(el("h2","",title));
+ if(!items||!items.length){box.appendChild(el("div","empty",emptyText||"فعلاً موردی ثبت نشده است."));return box}
+ items.forEach(item=>{const row=el("div","item");row.appendChild(el("strong","",item.title||item.name||item.play||""));if(item.subtitle)row.appendChild(el("small","",item.subtitle));if(item.description)row.appendChild(el("small","",item.description));box.appendChild(row)});
+ return box;
+}
+async function api(path,options={}){
+ const r=await fetch(API+path,{credentials:"include",...options,headers:{Accept:"application/json",...(options.headers||{})}});
+ const raw=await r.text();let d;try{d=JSON.parse(raw)}catch{throw new Error("پاسخ سرور قابل‌خواندن نیست؛ لطفاً دوباره وارد شوید.")}
+ if(!r.ok||d.ok===false)throw new Error(d.error||"دریافت اطلاعات ناموفق بود.");return d;
+}
+async function load(){
+ try{
+  const session=await api("/session/");csrfToken=session.csrfToken||"";
+  if(!session.authenticated){location.replace("/login.html");return}
+  const user=session.user||{};$("greeting").textContent="خوش آمدی، "+(user.name||"عضو طلوع");
+  const roles={actor:"بازیگر",director_actor:"کارگردان / بازیگر",general_supervisor:"سرپرست کل",women_supervisor:"سرپرست بانوان",technical_manager:"مسئول فنی / بازیگر",logistics:"تدارکات",lighting:"مسئول نور و صوت",stage_manager:"مدیر صحنه",photographer:"عکاس"};
+  $("roleLabel").textContent=(roles[user.role]||"عضو گروه")+(user.roleDescription?" · "+user.roleDescription:"");
+  const data=await api("/panel/");const cards=$("cards");cards.replaceChildren();
+  if(data.assignedRoles)cards.appendChild(card("نقش‌های واگذارشده",data.assignedRoles.map(x=>({title:x.name,subtitle:x.play,description:x.description}))));
+  if(data.availableRoles)cards.appendChild(card("نقش‌های نمایشنامه‌ها",data.availableRoles.map(x=>({title:x.name,subtitle:x.play,description:x.description+(x.isFilled?" · تکمیل شده":" · قابل بررسی")})),"فعلاً نقشی ثبت نشده است."));
+  if(data.photos)cards.appendChild(card("عکس‌های من",data.photos.map(x=>({title:x.album,subtitle:x.caption})),"هنوز عکسی در آرشیو شخصی شما ثبت نشده است."));
+  if(data.plays)cards.appendChild(card("نمایشنامه‌ها",data.plays.map(x=>({title:x.title,description:x.shortDescription})),"نمایشنامه‌ای ثبت نشده است."));
+  if(data.auditions)cards.appendChild(card("درخواست‌های تست بازیگری",data.auditions.map(x=>({title:x.name,subtitle:x.interest,description:x.phone})),"درخواستی ثبت نشده است."));
+  if(data.members)cards.appendChild(card("اعضای گروه",data.members.map(x=>({title:x.name,subtitle:x.role,description:x.description})),"عضوی ثبت نشده است."));
+  if(data.reservations)cards.appendChild(card("درخواست‌های رزرو",data.reservations.map(x=>({title:x.name,subtitle:x.play,description:x.city})),"درخواستی ثبت نشده است."));
+  if(data.technicalIssues)cards.appendChild(card("گزارش‌های فنی",data.technicalIssues.map(x=>({title:x.title,subtitle:x.section,description:x.description})),"گزارشی ثبت نشده است."));
+  if(!cards.children.length)cards.appendChild(card("پنل اعضا",[], "حساب شما فعال است. بخش‌های اختصاصی نقش شما به‌زودی در همین صفحه تکمیل می‌شود."));
+  cards.hidden=false;$("status").hidden=true;
+ }catch(e){$("status").textContent=e.message||"خطا در دریافت اطلاعات حساب."}
+}
+$("logoutBtn").addEventListener("click",async()=>{const b=$("logoutBtn");b.disabled=true;try{await api("/auth/logout/",{method:"POST",headers:{"X-CSRFToken":csrfToken}});location.href="/login.html"}catch(e){$("status").hidden=false;$("status").textContent=e.message;b.disabled=false}});
+load();
+</script>
+</body></html>
