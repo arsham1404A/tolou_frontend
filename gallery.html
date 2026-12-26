@@ -272,5 +272,7 @@ async function loadAlbums(){const grid=document.getElementById("albumsGrid");ren
 function filterAlbums(){const q=document.getElementById("searchInput").value.toLowerCase().trim();document.querySelectorAll(".album-card").forEach(c=>c.style.display=c.querySelector("h3").textContent.toLowerCase().includes(q)?"flex":"none")}
 loadAlbums();
 </script>
-<script src="assets/js/motion.js" defer></script></body>
+<script src="assets/js/motion.js" defer></script>
+<script src="/assets/js/onesignal-config.js?v=20261226" defer></script><script src="/assets/js/push-notifications.js?v=20261226" defer></script>
+</body>
 </html>
