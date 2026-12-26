@@ -125,5 +125,6 @@ async function load(){
 }
 $("logoutBtn").addEventListener("click",async()=>{const b=$("logoutBtn");b.disabled=true;try{await api("/auth/logout/",{method:"POST",headers:{"X-CSRFToken":csrfToken}});location.href="/login.html"}catch(e){$("status").hidden=false;$("status").textContent=e.message;b.disabled=false}});
 load();
+<script src="/assets/js/onesignal-config.js?v=20261226" defer></script><script src="/assets/js/push-notifications.js?v=20261226" defer></script>
 </script>
 </body></html>
