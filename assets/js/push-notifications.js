@@ -43,7 +43,7 @@
       card.hidden = true;
       try { sessionStorage.setItem("tolouPushCardDismissed", "1"); } catch (_) {}
     });
-    if (sessionStorage.getItem("tolouPushCardDismissed") === "1") card.hidden = true;
+    try { if (sessionStorage.getItem("tolouPushCardDismissed") === "1") card.hidden = true; } catch (_) {}
     button.addEventListener("click", async function () {
       if (!oneSignalInstance) return;
       button.disabled = true;
