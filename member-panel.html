@@ -35,6 +35,59 @@ async function api(path,options={}){
  const raw=await r.text();let d;try{d=JSON.parse(raw)}catch{throw new Error("پاسخ سرور قابل‌خواندن نیست؛ لطفاً دوباره وارد شوید.")}
  if(!r.ok||d.ok===false)throw new Error(d.error||"دریافت اطلاعات ناموفق بود.");return d;
 }
+
+function buildRehearsalForm(){
+ const box=el("section","card");box.appendChild(el("h2","","ثبت تمرین جدید"));
+ const form=el("form","");form.style.display="grid";form.style.gap="10px";
+ const title=el("input","");title.name="title";title.placeholder="عنوان تمرین";title.required=true;
+ const date=el("input","");date.type="datetime-local";date.name="starts_at";date.required=true;
+ const location=el("input","");location.name="location";location.placeholder="محل تمرین";
+ const notes=el("textarea","");notes.name="notes";notes.placeholder="توضیحات و وسایل موردنیاز";
+ const submit=el("button","actions","ثبت و اطلاع‌رسانی به اعضا");submit.type="submit";
+ [title,date,location,notes,submit].forEach(node=>form.appendChild(node));
+ const status=el("small","muted","");
+ form.appendChild(status);
+ form.addEventListener("submit",async event=>{
+  event.preventDefault();submit.disabled=true;status.textContent="در حال ثبت برنامه...";
+  try{
+   const payload=new FormData(form);
+   payload.set("starts_at",new Date(date.value).toISOString());
+   payload.set("audience","all");
+   const result=await api("/rehearsals/create/",{method:"POST",body:payload,headers:{"X-CSRFToken":csrfToken}});
+   status.textContent=result.message||"تمرین ثبت شد.";
+   form.reset();load();
+  }catch(error){status.textContent=error.message||"ثبت تمرین انجام نشد."}
+  finally{submit.disabled=false}
+ });
+ box.appendChild(form);return box;
+}
+function buildSettingsForm(settings){
+ const box=el("section","card");box.appendChild(el("h2","","تنظیمات حساب"));
+ const form=el("form","");form.style.display="grid";form.style.gap="10px";
+ const label=el("label","","دریافت اعلان‌های تمرین در پنل");
+ const enabled=el("input","");enabled.type="checkbox";enabled.name="notifications_enabled";enabled.checked=settings.notificationsEnabled!==false;
+ label.prepend(enabled);
+ const current=el("input","");current.type="password";current.name="current_password";current.autocomplete="current-password";current.placeholder="رمز فعلی (فقط برای تغییر رمز)";
+ const next=el("input","");next.type="password";next.name="new_password";next.autocomplete="new-password";next.minLength=8;next.placeholder="رمز جدید، حداقل ۸ نویسه";
+ const submit=el("button","actions","ذخیره تنظیمات");submit.type="submit";
+ const status=el("small","muted","");
+ [label,current,next,submit,status].forEach(node=>form.appendChild(node));
+ form.addEventListener("submit",async event=>{
+  event.preventDefault();submit.disabled=true;status.textContent="در حال ذخیره...";
+  try{
+   const payload=new FormData();payload.set("notifications_enabled",enabled.checked?"true":"false");
+   if(current.value)payload.set("current_password",current.value);
+   if(next.value)payload.set("new_password",next.value);
+   const result=await api("/profile/settings/update/",{method:"POST",body:payload,headers:{"X-CSRFToken":csrfToken}});
+   status.textContent=result.message||"تنظیمات ذخیره شد.";current.value="";next.value="";
+  }catch(error){status.textContent=error.message||"ذخیره تنظیمات ناموفق بود."}
+  finally{submit.disabled=false}
+ });
+ box.appendChild(form);
+ box.appendChild(el("p","muted","اعلان‌های این بخش داخل پنل نمایش داده می‌شوند. اعلان مستقیم مرورگر هنوز به راه‌اندازی کلیدهای OneSignal نیاز دارد."));
+ return box;
+}
+
 async function load(){
  try{
   const session=await api("/session/");csrfToken=session.csrfToken||"";
@@ -51,6 +104,21 @@ async function load(){
   if(data.members)cards.appendChild(card("اعضای گروه",data.members.map(x=>({title:x.name,subtitle:x.role,description:x.description})),"عضوی ثبت نشده است."));
   if(data.reservations)cards.appendChild(card("درخواست‌های رزرو",data.reservations.map(x=>({title:x.name,subtitle:x.play,description:x.city})),"درخواستی ثبت نشده است."));
   if(data.technicalIssues)cards.appendChild(card("گزارش‌های فنی",data.technicalIssues.map(x=>({title:x.title,subtitle:x.section,description:x.description})),"گزارشی ثبت نشده است."));
+  try{
+   const schedule=await api("/rehearsals/");
+   cards.appendChild(card("تمرین‌ها و برنامه‌های گروه",(schedule.rehearsals||[]).map(x=>({
+    title:x.title,
+    subtitle:new Date(x.starts_at).toLocaleString("fa-IR")+" · "+(x.location||"محل اعلام نشده"),
+    description:[x.notes,x.created_by?"ثبت‌کننده: "+x.created_by:""].filter(Boolean).join(" · ")
+   })),"هنوز تمرینی ثبت نشده است."));
+  }catch(e){cards.appendChild(card("تمرین‌ها و برنامه‌های گروه",[],e.message));}
+  if(["director_actor","general_supervisor","women_supervisor"].includes(user.role)||user.isSuperuser){
+   cards.appendChild(buildRehearsalForm());
+  }
+  try{
+   const settings=await api("/profile/settings/");
+   cards.appendChild(buildSettingsForm(settings.settings||{}));
+  }catch(e){cards.appendChild(card("تنظیمات حساب",[],e.message));}
   if(!cards.children.length)cards.appendChild(card("پنل اعضا",[], "حساب شما فعال است. بخش‌های اختصاصی نقش شما به‌زودی در همین صفحه تکمیل می‌شود."));
   cards.hidden=false;$("status").hidden=true;
  }catch(e){$("status").textContent=e.message||"خطا در دریافت اطلاعات حساب."}
@@ -58,4 +126,6 @@ async function load(){
 $("logoutBtn").addEventListener("click",async()=>{const b=$("logoutBtn");b.disabled=true;try{await api("/auth/logout/",{method:"POST",headers:{"X-CSRFToken":csrfToken}});location.href="/login.html"}catch(e){$("status").hidden=false;$("status").textContent=e.message;b.disabled=false}});
 load();
 </script>
+<script src="/assets/js/onesignal-config.js?v=20261226" defer></script>
+<script src="/assets/js/push-notifications.js?v=20261226" defer></script>
 </body></html>
