@@ -58,7 +58,11 @@
     .archive-video video{display:block;width:100%;aspect-ratio:16/9;max-height:420px;object-fit:contain;background:#000;border-radius:9px}
     @media(max-width:600px){.video-archive{padding:15px}.video-list{grid-template-columns:1fr}}
 
-  </style>
+  
+/* Instagram-style immersive video viewer */
+.video-item{cursor:pointer;position:relative}.video-item video,.archive-video video{pointer-events:none;display:block;width:100%;aspect-ratio:16/9;max-height:520px;object-fit:contain;background:#000;border-radius:9px}.video-item:after,.archive-video:after{content:'▶';position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:#0009;border:1px solid #70d99a;color:#fff;font-size:23px;pointer-events:none}.archive-video{position:relative;cursor:pointer}
+.video-viewer{position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.97);display:none;align-items:center;justify-content:center;padding:76px 18px 90px}.video-viewer.is-open{display:flex}.viewer-panel{width:min(920px,100%);height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}.viewer-top{width:100%;display:flex;align-items:center;justify-content:space-between;color:#fff}.viewer-heading{font-size:17px;font-weight:700;color:#e5c583}.viewer-close,.viewer-nav{border:1px solid #ffffff35;background:#151515;color:#fff;border-radius:50%;width:42px;height:42px;font-size:22px;cursor:pointer}.viewer-video{display:block;width:100%;max-height:calc(100vh - 240px);aspect-ratio:16/9;object-fit:contain;background:#000}.viewer-caption{width:100%;max-width:760px;text-align:center;color:#e2e8e3;font-size:14px;line-height:2;padding:10px 14px;border-right:2px solid #70d99a;background:#ffffff08;border-radius:8px}.viewer-controls{display:flex;gap:18px;align-items:center}.viewer-counter{color:#aab7ad;font-size:12px;min-width:72px;text-align:center}@media(max-width:600px){.video-viewer{padding:68px 10px 24px}.viewer-video{max-height:calc(100vh - 230px);aspect-ratio:9/16}.viewer-heading{font-size:15px}.viewer-caption{font-size:13px}}
+</style>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -148,8 +152,8 @@
       <div class="video-date-group">
         <h3>اجرای ۸ آبان</h3>
         <div class="video-list">
-          <article class="archive-video"><video controls playsinline preload="metadata"><source src="/videos/latest-performances/8-aban/video-1.mp4" type="video/mp4">مرورگر شما از پخش ویدیو پشتیبانی نمی‌کند.</video><p class="video-caption">پس از روزهای دشوار، روایتِ ایستادگی و عدالت همچنان در دل تاریخ جاری است.</p></article>
-          <article class="archive-video"><video controls playsinline preload="metadata"><source src="/videos/latest-performances/8-aban/video-2.mp4" type="video/mp4">مرورگر شما از پخش ویدیو پشتیبانی نمی‌کند.</video><p class="video-caption">گاه تمامِ یک جهان در تمنای ماندنِ عزیزی خلاصه می‌شود؛ لحظه‌ای آکنده از مهر و اندوه.</p></article>
+          <article class="archive-video" role="button" tabindex="0" aria-label="پخش ویدیو از اجرای ۸ آبان"><video muted playsinline preload="metadata"><source src="/videos/latest-performances/8-aban/video-1.mp4" type="video/mp4">مرورگر شما از پخش ویدیو پشتیبانی نمی‌کند.</video><p class="video-caption">پس از روزهای دشوار، روایتِ ایستادگی و عدالت همچنان در دل تاریخ جاری است.</p></article>
+          <article class="archive-video" role="button" tabindex="0" aria-label="پخش ویدیو از اجرای ۱ آبان"><video muted playsinline preload="metadata"><source src="/videos/latest-performances/8-aban/video-2.mp4" type="video/mp4">مرورگر شما از پخش ویدیو پشتیبانی نمی‌کند.</video><p class="video-caption">گاه تمامِ یک جهان در تمنای ماندنِ عزیزی خلاصه می‌شود؛ لحظه‌ای آکنده از مهر و اندوه.</p></article>
         </div>
       </div>
       <div class="video-date-group">
@@ -181,7 +185,12 @@
       empty.style.display=visible?"none":"block";
     }));
   </script>
-  <script src="assets/js/motion.js" defer></script>
+  
+<div class="video-viewer" id="videoViewer" aria-hidden="true"><div class="viewer-panel"><div class="viewer-top"><span class="viewer-heading" id="viewerHeading"></span><button class="viewer-close" id="viewerClose" aria-label="بستن">×</button></div><video class="viewer-video" id="viewerVideo" controls playsinline></video><p class="viewer-caption" id="viewerCaption"></p><div class="viewer-controls"><button class="viewer-nav" id="viewerPrev" aria-label="ویدیوی قبلی">›</button><span class="viewer-counter" id="viewerCounter"></span><button class="viewer-nav" id="viewerNext" aria-label="ویدیوی بعدی">‹</button></div></div></div>
+<script>
+(()=>{const modal=document.getElementById('videoViewer');if(!modal)return;const player=document.getElementById('viewerVideo'),heading=document.getElementById('viewerHeading'),caption=document.getElementById('viewerCaption'),counter=document.getElementById('viewerCounter');let items=[],index=0;function collect(){items=[...document.querySelectorAll('.video-item,.archive-video')].map(el=>({el,src:el.querySelector('source')?.getAttribute('src'),group:el.closest('.video-date-group')?.querySelector('h3')?.textContent||el.closest('.play-card')?.querySelector('.play-info h2')?.textContent||'آرشیو ویدیوها',caption:el.querySelector('.video-caption')?.textContent||''})).filter(x=>x.src)}function show(n){if(!items.length)return;index=(n+items.length)%items.length;const x=items[index];player.pause();player.src=x.src;player.load();heading.textContent=x.group;caption.textContent=x.caption;counter.textContent=(index+1)+' از '+items.length;modal.classList.add('is-open');modal.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';player.play().catch(()=>{})}function close(){player.pause();player.removeAttribute('src');player.load();modal.classList.remove('is-open');modal.setAttribute('aria-hidden','true');document.body.style.overflow=''}document.addEventListener('click',e=>{const el=e.target.closest('.video-item,.archive-video');if(el){collect();const n=items.findIndex(x=>x.el===el);if(n>=0)show(n)}});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('is-open'))close();if(e.key==='ArrowRight'&&modal.classList.contains('is-open'))show(index-1);if(e.key==='ArrowLeft'&&modal.classList.contains('is-open'))show(index+1);if((e.key==='Enter'||e.key===' ')&&e.target.matches('.video-item,.archive-video')){e.preventDefault();e.target.click()}});document.getElementById('viewerClose').addEventListener('click',close);document.getElementById('viewerPrev').addEventListener('click',()=>show(index-1));document.getElementById('viewerNext').addEventListener('click',()=>show(index+1));modal.addEventListener('click',e=>{if(e.target===modal)close()});})();
+</script>
+<script src="assets/js/motion.js" defer></script>
 
 <script src="/assets/js/onesignal-config.js?v=20261226" defer></script><script src="/assets/js/push-notifications.js?v=20261226" defer></script>
 </body>
