@@ -355,15 +355,16 @@
 
             <div id="formMessage" class="msg" style="display:none"></div><form id="loginForm" method="POST">
                 
-                <div class="input-group">
+                <div class="input-group" id="phoneGroup">
                     <label for="phone_number">شماره همراه</label>
-                    <input type="text" id="phone_number" name="phone_number" class="text-input" placeholder="09123456789" required autocomplete="tel">
+                    <input type="tel" id="phone_number" name="phone_number" class="text-input" placeholder="09123456789" required autocomplete="tel">
                 </div>
-                <div class="input-group">
-                    <label for="password">رمز عبور اختصاصی</label>
-                    <input type="password" id="password" name="password" class="text-input" placeholder="رمز عبور خود را وارد کنید" required autocomplete="current-password">
+                <div id="codeGroup" hidden>
+                    <label for="code">کد شش‌رقمی تلگرام</label>
+                    <input id="code" name="code" class="text-input" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code">
+                    <p><a id="botLink" target="_blank" rel="noopener noreferrer">دریافت کد از ربات طلوع</a></p>
                 </div>
-                <button type="submit" class="submit-btn">ورود به پنل عوامل 🎭</button>
+                <button type="submit" class="submit-btn">دریافت کد ورود 🎭</button>
             </form>
 
             <a href="index.html" class="back-link">← بازگشت به صفحه اصلی سامانه</a>
@@ -403,37 +404,29 @@ async function getCsrf() {
   return data.csrfToken;
 }
 
+let challenge = null;
 document.getElementById("loginForm").addEventListener("submit", async event => {
   event.preventDefault();
-  const form = event.currentTarget;
-  const message = document.getElementById("formMessage");
-  const button = form.querySelector('button[type="submit"]');
-  message.style.display = "block";
-  message.className = "msg";
-  message.textContent = "در حال بررسی اطلاعات...";
-  if (button) button.disabled = true;
-
+  const form=event.currentTarget, message=document.getElementById("formMessage"), button=form.querySelector('button');
+  button.disabled=true; message.style.display="block"; message.className="msg";
   try {
-    const csrf = await getCsrf();
-    const response = await fetch(API_BASE + "/auth/login/", {
-      method: "POST",
-      body: new FormData(form),
-      credentials: "include",
-      headers: {
-        "Accept": "application/json",
-        "X-CSRFToken": csrf
-      }
-    });
-    const data = await readApiJson(response);
-    message.className = "msg success";
-    message.textContent = "ورود موفق بود؛ در حال انتقال...";
-    setTimeout(() => { location.href = "/"; }, 500);
-  } catch (error) {
-    message.className = "msg error";
-    message.textContent = error.message || "خطا در ارتباط با سرور.";
-  } finally {
-    if (button) button.disabled = false;
-  }
+    const csrf=await getCsrf();
+    const body=new URLSearchParams();
+    if(challenge){body.set("challenge",challenge);body.set("code",document.getElementById("code").value);}
+    else body.set("phone_number",document.getElementById("phone_number").value);
+    const response=await fetch(API_BASE+"/auth/telegram/"+(challenge?"verify/":"start/"),{method:"POST",body,credentials:"include",headers:{"X-CSRFToken":csrf}});
+    const data=await readApiJson(response);
+    if(challenge){location.href="/";return;}
+    challenge=data.challenge;
+    document.getElementById("phoneGroup").hidden=true;
+    document.getElementById("phone_number").required=false;
+    document.getElementById("codeGroup").hidden=false;
+    document.getElementById("code").required=true;
+    document.getElementById("botLink").href=data.botUrl;
+    button.textContent="تأیید کد و ورود";
+    message.textContent="ربات را باز کنید و پس از دریافت کد، آن را اینجا وارد کنید.";
+  }catch(error){message.className="msg error";message.textContent=error.message;}
+  finally{button.disabled=false;}
 });
 </script>
 
