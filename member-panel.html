@@ -2,6 +2,7 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="/manifest.json"><meta name="theme-color" content="#07100b">
 <meta name="robots" content="noindex,follow">
 <title>پنل اعضای طلوع</title>
 <link href="https://cdn.jsdelivr.net/npm/vazirmatn@33.0.3/Vazirmatn-font-face.css" rel="stylesheet">
@@ -103,6 +104,13 @@ function buildSettingsForm(settings){
 }
 
 let notificationPanel=null;
+async function setupPush(){
+ const box=el("section","card");box.appendChild(el("h2","","اعلان گوشی"));
+ const button=el("button","","فعال‌سازی اعلان گوشی");const status=el("p","muted","");box.append(button,status);$("cards").appendChild(box);
+ if(!("serviceWorker" in navigator)||!("PushManager" in window)){button.disabled=true;status.textContent="مرورگر شما از اعلان پشتیبانی نمی‌کند؛ در آیفون ابتدا سایت را به صفحه اصلی اضافه کنید.";return;}
+ const reg=await navigator.serviceWorker.register("/sw.js");let sub=await reg.pushManager.getSubscription();if(sub)button.textContent="غیرفعال‌سازی اعلان گوشی";
+ button.onclick=async()=>{button.disabled=true;try{if(sub){await api("/push/subscribe/",{method:"POST",body:JSON.stringify({subscription:sub.toJSON(),enabled:false}),headers:{"Content-Type":"application/json","X-CSRFToken":csrfToken}});await sub.unsubscribe();sub=null;button.textContent="فعال‌سازی اعلان گوشی";}else{if(await Notification.requestPermission()!=="granted")throw Error("اجازه اعلان داده نشد.");const k=await api("/push/key/");if(!k.publicKey)throw Error("سامانه اعلان هنوز آماده نیست.");const key=Uint8Array.from(atob(k.publicKey.replace(/-/g,"+").replace(/_/g,"/")+"=".repeat((4-k.publicKey.length%4)%4)),c=>c.charCodeAt(0));sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:key});await api("/push/subscribe/",{method:"POST",body:JSON.stringify({subscription:sub.toJSON()}),headers:{"Content-Type":"application/json","X-CSRFToken":csrfToken}});button.textContent="غیرفعال‌سازی اعلان گوشی";}status.textContent=sub?"اعلان گوشی فعال است.":"اعلان گوشی غیرفعال شد."; }catch(e){status.textContent=e.message||"فعال‌سازی انجام نشد.";}finally{button.disabled=false;}};
+}
 async function refreshNotifications(){
  try{
   const result=await api("/notifications/");
@@ -174,6 +182,7 @@ async function load(){
   if(!cards.children.length)cards.appendChild(card("پنل اعضا",[], "حساب شما فعال است. بخش‌های اختصاصی نقش شما به‌زودی در همین صفحه تکمیل می‌شود."));
   cards.hidden=false;$("status").hidden=true;
   await refreshNotifications();
+  setupPush().catch(()=>{});
  }catch(e){$("status").textContent=e.message||"خطا در دریافت اطلاعات حساب."}
 }
 $("notificationBell").addEventListener("click",()=>{if(notificationPanel)notificationPanel.scrollIntoView({behavior:"smooth",block:"center"});});
