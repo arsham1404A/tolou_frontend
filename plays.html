@@ -126,7 +126,7 @@
         .video-collection{margin-top:18px;padding-top:16px;border-top:1px solid rgba(0,255,102,.18)}
         .video-collection h3{color:#00ff9a;font-size:15px;margin-bottom:12px}
         .video-item{margin:0 0 16px;padding:12px;border:1px solid rgba(0,255,102,.18);border-radius:12px;background:#050a07}
-        .video-item h4{color:#e5c583;font-size:13px;font-weight:600;margin:0 0 9px}
+        .video-caption{color:#cbd8ce;font-size:13px;line-height:2;text-align:center;margin:11px 4px 2px;padding:8px 10px;border-right:2px solid #70d99a;background:rgba(112,217,154,.045);border-radius:8px}
         .video-item video{display:block;width:100%;max-height:520px;aspect-ratio:16/9;object-fit:contain;background:#000;border-radius:9px}
 
     </style>
@@ -231,7 +231,7 @@ const curatedVideos=[
 ];
 function showCurated(){
  const box=document.getElementById("playsContainer");
- box.innerHTML=curated.map((p,i)=>'<article class="play-card"><div class="media-box poster-slot"><img class="play-poster" src="assets/plays/'+posterFiles[i]+'" alt="پوستر نمایش '+esc(p[0])+'" loading="'+(i===0?"eager":"lazy")+'" '+(i===0?'fetchpriority="high"':"")+' decoding="async"></div><div class="play-info"><h2>'+esc(p[0])+'</h2><p class="short-desc">'+esc(p[1])+'</p>'+(curatedVideos[i].length?'<section class="video-collection" aria-label="ویدیوهای '+esc(p[0])+'"><h3>ویدیوهای این نمایش</h3>'+curatedVideos[i].map(v=>'<div class="video-item"><h4>'+esc(v.title)+'</h4><video controls playsinline preload="metadata"><source src="'+esc(v.src)+'" type="video/mp4">مرورگر شما از پخش ویدیو پشتیبانی نمی‌کند.</video></div>').join('')+'</section>':'')+'<div class="full-desc" id="curated-'+i+'">'+esc(p[2])+'</div><button class="more-btn" type="button" data-desc="curated-'+i+'">توضیحات بیشتر ▼</button></div></article>').join("");
+ box.innerHTML=curated.map((p,i)=>'<article class="play-card"><div class="media-box poster-slot"><img class="play-poster" src="assets/plays/'+posterFiles[i]+'" alt="پوستر نمایش '+esc(p[0])+'" loading="'+(i===0?"eager":"lazy")+'" '+(i===0?'fetchpriority="high"':"")+' decoding="async"></div><div class="play-info"><h2>'+esc(p[0])+'</h2><p class="short-desc">'+esc(p[1])+'</p>'+(curatedVideos[i].length?'<section class="video-collection" aria-label="ویدیوهای '+esc(p[0])+'">'+curatedVideos[i].map(v=>'<div class="video-item"><video controls playsinline preload="metadata"><source src="'+esc(v.src)+'" type="video/mp4">مرورگر شما از پخش ویدیو پشتیبانی نمی‌کند.</video><p class="video-caption">در مکتب ادب و وفاداری، بزرگی پیش از هر چیز در دلِ باوفا و نگاهِ سرشار از احترام معنا می‌شود.</p></div>').join('')+'</section>':'')+'<div class="full-desc" id="curated-'+i+'">'+esc(p[2])+'</div><button class="more-btn" type="button" data-desc="curated-'+i+'">توضیحات بیشتر ▼</button></div></article>').join("");
 }
 showCurated();
 document.getElementById("playsContainer").addEventListener("click",event=>{const btn=event.target.closest("[data-desc]");if(btn)toggleDesc(btn.dataset.desc,btn);});
