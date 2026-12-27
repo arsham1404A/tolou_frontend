@@ -122,6 +122,13 @@
             transition: color 0.3s;
         }
         .back-home:hover { color: #00ff66; }
+    
+        .video-collection{margin-top:18px;padding-top:16px;border-top:1px solid rgba(0,255,102,.18)}
+        .video-collection h3{color:#00ff9a;font-size:15px;margin-bottom:12px}
+        .video-item{margin:0 0 16px;padding:12px;border:1px solid rgba(0,255,102,.18);border-radius:12px;background:#050a07}
+        .video-item h4{color:#e5c583;font-size:13px;font-weight:600;margin:0 0 9px}
+        .video-item video{display:block;width:100%;max-height:520px;aspect-ratio:16/9;object-fit:contain;background:#000;border-radius:9px}
+
     </style>
 <link rel="stylesheet" href="assets/css/motion.css"><script type="application/ld+json">
 {
@@ -209,9 +216,22 @@ const curated=[
 ["فزت","از آغاز زندگی تا شهادت امیرالمؤمنین علیه‌السلام؛ روایتی از یک عمر عدالت و ایمان.","«فُزت» روایتی نمایشی از زندگی امیرالمؤمنین، امام علی علیه‌السلام است؛ از آغاز زندگی و دوران همراهی با پیامبر اکرم صلی‌الله‌علیه‌وآله تا رخدادهای مهم سال‌های پس از رحلت پیامبر و سرانجام شهادت آن حضرت. این اثر تلاش می‌کند بخش‌هایی از زندگی پربرکت ایشان را در قالب صحنه‌هایی پیوسته بازنمایی کند و مخاطب را با فرازهایی از تاریخ صدر اسلام، مسئولیت‌های دشوار، عدالت‌خواهی، دانش، شجاعت و مظلومیت آن امام همراه سازد. عنوان «فزت» یادآور نگاه عمیق آن حضرت به رستگاری است؛ نگاهی که معنای پیروزی را فراتر از کامیابی ظاهری می‌برد و آن را در وفاداری به حق و انجام مسئولیت الهی جست‌وجو می‌کند. نمایش با مرور این مسیر زندگی، مخاطب را به تأمل درباره سیره و میراث شخصیتی دعوت می‌کند که عدالت و حقیقت‌جویی از برجسته‌ترین نشانه‌های نام اوست."],
 ["روایت عشق","روایتی مستقل با نگاهی تازه به حماسه کربلا و همان جهان نمایشی مجموعه «آیینه در غبار».","«روایت عشق» از جهان موضوعی و نمایشی مجموعه «آیینه در غبار» الهام می‌گیرد، اما با عنوان و پرداختی مستقل، دریچه‌ای دیگر به حماسه کربلا می‌گشاید. این اثر نیز به روایت لحظه‌هایی از ایثار، وفاداری، دلدادگی و پایداری می‌پردازد و یاد شخصیت‌هایی را زنده می‌کند که در واقعه عاشورا هر یک به شکلی درخشان معنای پایبندی به عهد را نشان دادند. در این روایت، عشق صرفاً احساسی شخصی نیست؛ نیرویی است که در انتخاب، وفاداری و ایستادن کنار حقیقت معنا پیدا می‌کند. «روایت عشق» مخاطب را به بازخوانی انسانی و عاطفی واقعه کربلا دعوت می‌کند؛ روایتی که در آن هر صحنه می‌تواند یادآور پیوند عمیق ایمان و مسئولیت باشد. این نمایش از نظر موضوع با مجموعه «آیینه در غبار» هم‌خانواده است، اما قرار است تجربه‌ای متفاوت از همان فضای حماسی و معنوی ارائه کند."]
 ];const posterFiles=["1000069813.png","1000069798.png","1000069799.png","1000069807.png"];
+const curatedVideos=[
+ [
+  {title:"حضرت عباس و ادب",src:"/videos/plays/aineh-dar-ghobaar/video-1.mp4"},
+  {title:"کاروان نمادین محرم روستای ایزی",src:"/videos/plays/aineh-dar-ghobaar/video-2.mp4"},
+  {title:"امام حسین و عشق",src:"/videos/plays/aineh-dar-ghobaar/video-3.mp4"}
+ ],
+ [],
+ [],
+ [
+  {title:"حضرت عباس حماسی",src:"/videos/plays/revayat-eshgh/video-1.mp4"},
+  {title:"حضرت علی‌اصغر و امام حسین",src:"/videos/plays/revayat-eshgh/video-2.mp4"}
+ ]
+];
 function showCurated(){
  const box=document.getElementById("playsContainer");
- box.innerHTML=curated.map((p,i)=>'<article class="play-card"><div class="media-box poster-slot"><img class="play-poster" src="assets/plays/'+posterFiles[i]+'" alt="پوستر نمایش '+esc(p[0])+'" loading="'+(i===0?"eager":"lazy")+'" '+(i===0?'fetchpriority="high"':"")+' decoding="async"></div><div class="play-info"><h2>'+esc(p[0])+'</h2><p class="short-desc">'+esc(p[1])+'</p><div class="full-desc" id="curated-'+i+'">'+esc(p[2])+'</div><button class="more-btn" type="button" data-desc="curated-'+i+'">توضیحات بیشتر ▼</button></div></article>').join("");
+ box.innerHTML=curated.map((p,i)=>'<article class="play-card"><div class="media-box poster-slot"><img class="play-poster" src="assets/plays/'+posterFiles[i]+'" alt="پوستر نمایش '+esc(p[0])+'" loading="'+(i===0?"eager":"lazy")+'" '+(i===0?'fetchpriority="high"':"")+' decoding="async"></div><div class="play-info"><h2>'+esc(p[0])+'</h2><p class="short-desc">'+esc(p[1])+'</p>'+(curatedVideos[i].length?'<section class="video-collection" aria-label="ویدیوهای '+esc(p[0])+'"><h3>ویدیوهای این نمایش</h3>'+curatedVideos[i].map(v=>'<div class="video-item"><h4>'+esc(v.title)+'</h4><video controls playsinline preload="metadata"><source src="'+esc(v.src)+'" type="video/mp4">مرورگر شما از پخش ویدیو پشتیبانی نمی‌کند.</video></div>').join('')+'</section>':'')+'<div class="full-desc" id="curated-'+i+'">'+esc(p[2])+'</div><button class="more-btn" type="button" data-desc="curated-'+i+'">توضیحات بیشتر ▼</button></div></article>').join("");
 }
 showCurated();
 document.getElementById("playsContainer").addEventListener("click",event=>{const btn=event.target.closest("[data-desc]");if(btn)toggleDesc(btn.dataset.desc,btn);});

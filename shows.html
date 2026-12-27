@@ -46,6 +46,18 @@
     @media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
     @media(max-width:540px){body{padding:20px 12px 36px}.grid{grid-template-columns:1fr;gap:15px}.card{display:grid;grid-template-columns:minmax(0,42%) 1fr;align-items:stretch}.poster{height:100%;min-height:190px;aspect-ratio:auto}.details{padding:14px 12px}.details h2{font-size:15px}.place{font-size:11px}.toolbar{align-items:flex-start}.intro p{font-size:13px}}
     @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}
+  
+    .video-archive{margin:30px 0 12px;padding:22px;border:1px solid var(--line);border-radius:18px;background:rgba(9,17,12,.9)}
+    .video-archive>h2{color:var(--gold);font-size:21px;text-align:center;margin:0 0 8px}
+    .video-archive>p{color:var(--muted);font-size:13px;line-height:1.9;text-align:center;margin:0 0 22px}
+    .video-date-group{margin-top:22px}
+    .video-date-group h3{color:var(--green);font-size:16px;margin:0 0 12px}
+    .video-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+    .archive-video{min-width:0;padding:13px;border:1px solid var(--line);border-radius:13px;background:#050a07}
+    .archive-video h4{color:#e5c583;font-size:13px;margin:0 0 10px}
+    .archive-video video{display:block;width:100%;aspect-ratio:16/9;max-height:420px;object-fit:contain;background:#000;border-radius:9px}
+    @media(max-width:600px){.video-archive{padding:15px}.video-list{grid-template-columns:1fr}}
+
   </style>
 <script type="application/ld+json">
 {
@@ -129,6 +141,25 @@
       </article>
       <p class="empty" id="emptyState">اجرایی با این فیلتر پیدا نشد.</p>
     </section>
+
+    <section class="video-archive" aria-labelledby="recentVideosTitle">
+      <h2 id="recentVideosTitle">ویدیوهای اجراهای اخیر</h2>
+      <p>گزیده‌ای از لحظه‌های ثبت‌شدهٔ اجراهای گروه طلوع</p>
+      <div class="video-date-group">
+        <h3>اجرای ۸ آبان</h3>
+        <div class="video-list">
+          <article class="archive-video"><h4>امام علی و زندگی بعد از حضرت زهرا</h4><video controls playsinline preload="metadata"><source src="/videos/latest-performances/8-aban/video-1.mp4" type="video/mp4">مرورگر شما از پخش ویدیو پشتیبانی نمی‌کند.</video></article>
+          <article class="archive-video"><h4>التماس امام علی به حضرت زهرا برای ماندن</h4><video controls playsinline preload="metadata"><source src="/videos/latest-performances/8-aban/video-2.mp4" type="video/mp4">مرورگر شما از پخش ویدیو پشتیبانی نمی‌کند.</video></article>
+        </div>
+      </div>
+      <div class="video-date-group">
+        <h3>اجرای ۱ آبان</h3>
+        <div class="video-list">
+          <article class="archive-video"><h4>شروع شدن فاطمیه</h4><video controls playsinline preload="metadata"><source src="/videos/latest-performances/1-aban/video-1.mp4" type="video/mp4">مرورگر شما از پخش ویدیو پشتیبانی نمی‌کند.</video></article>
+        </div>
+      </div>
+    </section>
+
     <div style="text-align:center"><a class="back" href="index.html">← بازگشت به صفحهٔ اصلی</a></div>
     <footer class="footer">گروه فرهنگی هنری مذهبی طلوع · روایت ادامه دارد</footer>
   </main>
