@@ -40,7 +40,20 @@ function buildRehearsalForm(){
  const box=el("section","card");box.appendChild(el("h2","","ثبت تمرین جدید"));
  const form=el("form","");form.style.display="grid";form.style.gap="10px";
  const title=el("input","");title.name="title";title.placeholder="عنوان تمرین";title.required=true;
- const date=el("input","");date.type="datetime-local";date.name="starts_at";date.required=true;
+ const fmt=new Intl.DateTimeFormat("en-US-u-ca-persian-nu-latn",{year:"numeric",month:"numeric",day:"numeric",timeZone:"Asia/Tehran"});
+ const parts=d=>Object.fromEntries(fmt.formatToParts(d).map(p=>[p.type,Number(p.value)]));
+ const today=parts(new Date()), date=el("div","jalali-date");
+ const year=el("select",""),month=el("select",""),day=el("select",""),time=el("input","");
+ time.type="time";time.required=true;time.setAttribute("aria-label","ساعت تمرین");
+ const option=(select,value,label)=>{const o=el("option","",String(label));o.value=String(value);select.appendChild(o)};
+ for(let y=today.year;y<=today.year+10;y++)option(year,y,y.toLocaleString("fa-IR"));
+ ["فروردین","اردیبهشت","خرداد","تیر","مرداد","شهریور","مهر","آبان","آذر","دی","بهمن","اسفند"].forEach((m,i)=>option(month,i+1,m));
+ function gregorian(y,m,d){const start=Date.UTC(y+621,2,15);for(let i=0;i<380;i++){const ms=start+i*86400000,p=parts(new Date(ms));if(p.year===y&&p.month===m&&p.day===d)return new Date(ms).toISOString().slice(0,10)}return null}
+ function days(){const selected=day.value;day.replaceChildren();for(let d=1;d<=31;d++)if(gregorian(+year.value,+month.value,d))option(day,d,d.toLocaleString("fa-IR"));if([...day.options].some(o=>o.value===selected))day.value=selected}
+ year.value=today.year;month.value=today.month;days();day.value=today.day;year.onchange=days;month.onchange=days;
+ [year,month,day].forEach((n,i)=>n.setAttribute("aria-label",["سال شمسی","ماه شمسی","روز شمسی"][i]));
+ const label=el("label","","تاریخ شمسی و ساعت تمرین");[year,month,day,time].forEach(n=>date.appendChild(n));date.prepend(label);
+ const style=el("style",""," .jalali-date{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.jalali-date label,.jalali-date input{grid-column:1/-1}.jalali-date select{min-width:0;width:100%}");date.appendChild(style);
  const location=el("input","");location.name="location";location.placeholder="محل تمرین";
  const notes=el("textarea","");notes.name="notes";notes.placeholder="توضیحات و وسایل موردنیاز";
  const submit=el("button","actions","ثبت و اطلاع‌رسانی به اعضا");submit.type="submit";
@@ -51,7 +64,7 @@ function buildRehearsalForm(){
   event.preventDefault();submit.disabled=true;status.textContent="در حال ثبت برنامه...";
   try{
    const payload=new FormData(form);
-   payload.set("starts_at",new Date(date.value).toISOString());
+   payload.set("starts_at",new Date(gregorian(+year.value,+month.value,+day.value)+"T"+time.value+":00+03:30").toISOString());
    payload.set("audience","all");
    const result=await api("/rehearsals/create/",{method:"POST",body:payload,headers:{"X-CSRFToken":csrfToken}});
    status.textContent=result.message||"تمرین ثبت شد.";
@@ -147,7 +160,7 @@ async function load(){
    const schedule=await api("/rehearsals/");
    cards.appendChild(card("تمرین‌ها و برنامه‌های گروه",(schedule.rehearsals||[]).map(x=>({
     title:x.title,
-    subtitle:new Date(x.starts_at).toLocaleString("fa-IR")+" · "+(x.location||"محل اعلام نشده"),
+    subtitle:new Date(x.starts_at).toLocaleString("fa-IR",{timeZone:"Asia/Tehran",dateStyle:"full",timeStyle:"short"})+" · "+(x.location||"محل اعلام نشده"),
     description:[x.notes,x.created_by?"ثبت‌کننده: "+x.created_by:""].filter(Boolean).join(" · ")
    })),"هنوز تمرینی ثبت نشده است."));
   }catch(e){cards.appendChild(card("تمرین‌ها و برنامه‌های گروه",[],e.message));}
